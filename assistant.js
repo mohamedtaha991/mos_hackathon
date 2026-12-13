@@ -3,9 +3,9 @@
 // المفتاح يُقرأ من config.js (OPENROUTER_API_KEY). لا تشارك المفتاح مع أحد.
 (function(){
   const $ = id => document.getElementById(id);
-  const SPORTS = ["كرة قدم","سباحة","كرة سلة","كرة طائرة","تنس","تنس طاولة","بادل","لياقة بدنية","كمال أجسام","كروس فت","ملاكمة","تايكوندو","كاراتيه","جمباز","يوغا","بيلاتس","زومبا"];
+  const SPORTS = window.RD ? Object.values(RD.SPORT_COL) : ["كرة قدم","سباحة","كرة سلة","كرة طائرة","تنس","تنس طاولة","بادل","لياقة بدنية","كمال أجسام","كروس فت","ملاكمة","تايكوندو","كاراتيه","جمباز"];
   const AGES = ["أطفال","شباب","بالغون","كبار سن"];
-  const AMEN = ["مسبح","مواقف سيارات","غرف تبديل","ساونا","كافتيريا","واي فاي","مدرب شخصي","حصص جماعية","برامج غذائية","تدريب نسائي"];
+  const AMEN = ["مسبح","مواقف سيارات","غرف تبديل","خزائن","كافتيريا","منطقة أطفال","مدرب شخصي","حصص جماعية","برامج غذائية","تدريب نسائي","علاج طبيعي"];
   const history = [];
   let lastFilters = null, lastTotal = null;
 
@@ -21,6 +21,8 @@ ${dist}
  "gender":null,       // 1 رجالي، 2 نسائي
  "age":null,          // واحدة من: ${AGES.join("، ")}
  "needs":false,       // true لو يطلب منشآت مهيأة لذوي الإعاقة
+ "needType":null,     // لو حدد نوع الإعاقة: "إعاقة حركية" أو "صم" أو "مكفوفون"
+ "sector":null,       // "gov" لو طلب أندية حكومية، "priv" لو طلب قطاع خاص
  "amenities":[],      // من: ${AMEN.join("، ")}
  "city":null,         // اسم المدينة لو ذكرها
  "district":null,     // اسم حي لو ذكره (بدون كلمة حي)
@@ -83,7 +85,11 @@ ${lastFilters ? `آخر فلاتر مستخدمة: ${JSON.stringify(lastFilters)
     o.sport = sp ? (SPORTS.find(x => x === s(f.sport)) || SPORTS.find(x => x.includes(sp) || sp.includes(x.replace(/^ال/,""))) || (has(sp,"قدم") ? "كرة قدم" : has(sp,"سلة") ? "كرة سلة" : has(sp,"طائرة") ? "كرة طائرة" : has(sp,"جيم","لياق","رياضة بدنية") ? "لياقة بدنية" : has(sp,"سبا","مسبح") ? "سباحة" : null)) : null;
     const ag = s(f.age);
     o.age = ag ? (AGES.find(x => ag.includes(x)) || (has(ag,"طفل","أطفال","صغار","kids") ? "أطفال" : has(ag,"كبار","مسن") ? "كبار سن" : has(ag,"شاب","مراهق") ? "شباب" : has(ag,"بالغ","كبير") ? "بالغون" : null)) : null;
-    o.needs = f.needs === true || s(f.needs) === "true";
+    const nt = s(f.needType);
+    o.needType = has(nt,"حرك","كرسي","مقعد") ? "إعاقة حركية" : has(nt,"صم","سمع") ? "صم" : has(nt,"كفيف","مكفوف","بصر","عمى") ? "مكفوفون" : null;
+    o.needs = f.needs === true || s(f.needs) === "true" || !!o.needType;
+    const sc = s(f.sector);
+    o.sector = has(sc,"gov","حكوم","عام") ? "gov" : has(sc,"priv","خاص") ? "priv" : null;
     o.amenities = (Array.isArray(f.amenities) ? f.amenities : s(f.amenities) ? [f.amenities] : []).map(x => AMEN.find(y => s(x).includes(y) || y.includes(s(x)))).filter(Boolean);
     o.maxPrice = +String(f.maxPrice||"").replace(/[^\d.]/g,"") || null;
     o.limit = +f.limit || 20;
@@ -104,7 +110,9 @@ ${lastFilters ? `آخر فلاتر مستخدمة: ${JSON.stringify(lastFilters)
     if (f.sport) res = res.filter(a => dummyFor(a).sports.includes(f.sport));
     if (f.age) res = res.filter(a => dummyFor(a).ages.includes(f.age));
     if (f.needs) res = res.filter(a => dummyFor(a).needs);
-    (f.amenities||[]).forEach(x => { res = res.filter(a => dummyFor(a).amenities.includes(x) || dummyFor(a).services.includes(x)); });
+    if (f.needType) res = res.filter(a => (dummyFor(a).needs || "").includes(f.needType));
+    if (f.sector) res = res.filter(a => a.sectorType === (f.sector === "gov" ? 1 : 2));
+    (f.amenities||[]).forEach(x => { res = res.filter(a => dummyFor(a).amenities.some(y => y.includes(x)) || dummyFor(a).services.some(y => y.includes(x))); });
     if (f.maxPrice) res = res.filter(a => dummyFor(a).priceFrom <= f.maxPrice);
     const sort = f.sort === "auto" ? (S.me ? "nearest" : "name") : f.sort;
     if (sort === "nearest" && S.me) res.sort((x,y) => km(S.me,x) - km(S.me,y));

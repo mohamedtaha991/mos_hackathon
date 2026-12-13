@@ -29,7 +29,8 @@
   const nameSports = n => { const out = []; NAME_HINTS.forEach(([re, sp]) => { if (re.test(n || "") && !out.includes(sp)) out.push(sp); }); return out; };
 
   window.dummyFor = function(a){
-    if (a._dummy) return a._dummy;
+    const ver = window.RD ? RD.ver : 0;
+    if (a._dummy && a._dv === ver) return a._dummy;
     const r = rng(a.OBJECTID * 2654435761);
     const women = a.facilityGender === 2, cat = a.facilityCategory;
     let sports, ages, base, hours;
@@ -67,6 +68,13 @@
     const phone = "05X XXX " + String(Math.floor(r() * 1e4)).padStart(4, "0") + " (رقم تجريبي)";
     const offer = r() < .35 ? pick(r, OFFERS) : "";
     const res = { sports, ages, needs, hours, coaches, plans, priceFrom: base, amenities, services, phone, email: "info" + a.OBJECTID + "@example.com", offer, photos: [], edited: false };
+    // البيانات الموجودة في الطبقة الجديدة (الأعمار، التهيئة، المواعيد، الرياضات، المرافق، الأسعار، المدربون) تغطي على المولّدة هنا
+    const real = window.RD && RD.details(a);
+    if (real) {
+      Object.assign(res, real); res.real = true;
+      const m = res.plans.find(p => p.type === "شهري") || res.plans.slice().sort((x,y) => x.price - y.price)[0];
+      if (m) res.priceFrom = m.price;
+    }
     // بيانات حدّثها النادي من بوابة الأندية (portal.html) بتغطي على التجريبية
     try {
       const o = JSON.parse(localStorage.getItem("clubPortal:" + a.OBJECTID) || "null");
@@ -77,6 +85,7 @@
         res.edited = true;
       }
     } catch (e) {}
+    a._dv = ver;
     return a._dummy = res;
   };
 

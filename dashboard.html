@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
 <script src="config.js"></script>
+<script src="realdata.js"></script>
 <script src="dummy.js"></script>
 <script src="https://js.arcgis.com/4.31/"></script>
 <style>
@@ -444,7 +445,7 @@ html,body{height:100%}
 </div>
 
 <script>
-const LAYER_URL = "https://services9.arcgis.com/noXHGZ82Bb5FgsVc/arcgis/rest/services/MapSportsClubs_Hackathon/FeatureServer/0";
+const LAYER_URL = RD.FAC;   // الطبقة الجديدة SportsClubs_Hackathon3 (realdata.js)
 const CAT = {1:{n:"أكاديمية",pl:"أكاديميات",c:"#B8541A"},2:{n:"نادٍ",pl:"أندية",c:"#0E6B4F"},3:{n:"مركز",pl:"مراكز",c:"#1F4E8C"},100:{n:"غير معروف",pl:"غير معروف",c:"#8A8F8C"}};
 const GEN = {1:"رجالية",2:"نسائية",100:"غير معرّف"};
 const $ = id => document.getElementById(id);
@@ -454,15 +455,7 @@ let ALL = [];
 let dataReadyRes; const DATA_READY = new Promise(r => dataReadyRes = r);
 // تحميل كل المنشآت من الطبقة (نفس الحقول اللي بتستخدمها صفحة الخريطة)
 async function loadAll(){
-  const F = "OBJECTID,facilityName,facilityCategory,facilityGender,regionName,cityName,governorateName,districtName,streetName,licenseNumber";
-  let off = 0;
-  while (true) {
-    const j = await (await fetch(LAYER_URL + "/query?" + new URLSearchParams({ f:"json", where:"1=1", outFields:F, outSR:"4326", returnGeometry:"true", resultOffset:off, resultRecordCount:2000 }))).json();
-    if (j.error) throw new Error(j.error.message);
-    (j.features||[]).forEach(f => { const a = f.attributes; if (f.geometry) { a.lat = f.geometry.y; a.lon = f.geometry.x; } ALL.push(a); });
-    if (!j.exceededTransferLimit && (j.features||[]).length < 2000) break;
-    off += (j.features||[]).length;
-  }
+  (await RD.loadFacilities()).forEach(a => ALL.push(a));
 }
 // ===================== لوحة مؤشرات الوزارة: خريطة + السكان + الفجوات =====================
 // المعايير المستخدمة (افتراضات قابلة للتعديل). السكان وعدد المنشآت حقيقية من الطبقة.
@@ -549,7 +542,7 @@ const DASH = (() => {
   async function showKingdom(){
     D.level = "kingdom"; D.region = D.city = D.district = null;
     busyD("جارٍ تحميل المناطق…");
-    const regs = D.cache.reg || (D.cache.reg = await q(4, { where:"1=1", outFields:"REGION_ID,REGIONNAME_AR,POPULATION", maxAllowableOffset:"0.02" }));
+    const regs = D.cache.reg || (D.cache.reg = await q(8, { where:"1=1", outFields:"REGION_ID,REGIONNAME_AR,POPULATION", maxAllowableOffset:"0.02" }));
     regs.forEach(r => { r.list = ALL.filter(a => a.regionName === r.a.REGIONNAME_AR); r.s = stats(r.a.POPULATION, r.list); });
     clearAll();
     const per = regs.map(r => r.s.per10k);
@@ -563,7 +556,7 @@ const DASH = (() => {
   async function showRegion(r){
     D.level = "region"; D.region = r; D.city = D.district = null;
     busyD("جارٍ تحميل مدن " + r.a.REGIONNAME_AR + "…");
-    const cities = r.cities || (r.cities = await q(3, { where:"REGION_ID='" + r.a.REGION_ID + "'", outFields:"CITY_ID,CITYNAME_AR,POPULATION", maxAllowableOffset:"0.002" }));
+    const cities = r.cities || (r.cities = await q(2, { where:"REGION_ID='" + r.a.REGION_ID + "'", outFields:"CITY_ID,CITYNAME_AR,POPULATION", maxAllowableOffset:"0.002" }));
     cities.forEach(c => { c.list = r.list.filter(a => inB(a, c.bb) && pip(a.lon, a.lat, c.rings)); c.s = stats(c.a.POPULATION, c.list); });
     clearAll();
     L.poly.add(polyG(r, { lvl:"none" }, [255,255,255,0.15], [14,107,79,0.9]));
@@ -598,7 +591,7 @@ const DASH = (() => {
     busyD("جارٍ تحميل أحياء " + c.a.CITYNAME_AR + "…");
     if (!c.dists) {
       const [a,b,x,y] = c.bb;
-      const ds = await q(1, { where:"1=1", geometry:[a,b,x,y].join(","), geometryType:"esriGeometryEnvelope", inSR:"4326", spatialRel:"esriSpatialRelIntersects",
+      const ds = await q(10, { where:"1=1", geometry:[a,b,x,y].join(","), geometryType:"esriGeometryEnvelope", inSR:"4326", spatialRel:"esriSpatialRelIntersects",
         outFields:"DISTRICT_ID,DISTRICTNAME_AR,POPULATION", maxAllowableOffset:"0.0002" });
       c.dists = ds.filter(d => pip(d.c[0], d.c[1], c.rings));
       const left = c.list.slice();
@@ -648,13 +641,16 @@ const DASH = (() => {
       ["رجالي", list.filter(a => a.facilityGender === 1).length, "#1F4E8C", false],
       ["نسائي", list.filter(a => a.facilityGender === 2).length, "#B8541A", false],
       ["أطفال", list.filter(a => D(a).ages.includes("أطفال")).length, "#0E6B4F", true],
+      ["حكومي", list.filter(a => a.sectorType === 1).length, "#0B5D45", false],
       ["ذوو الإعاقة", list.filter(a => D(a).needs).length, "#5B3E8C", true],
-      ["الصم", list.filter(a => D(a).needs === "صم").length, "#2F6F73", true]
+      ["إعاقة حركية", list.filter(a => (D(a).needs||"").includes("حركية")).length, "#7A5BA8", true],
+      ["الصم", list.filter(a => (D(a).needs||"").includes("صم")).length, "#2F6F73", true],
+      ["المكفوفون", list.filter(a => (D(a).needs||"").includes("مكفوف")).length, "#3F7F9C", true]
     ];
     const max = Math.max(1, ...rows.map(r => r[1]));
     return `<div class="dsec"><h4>المنشآت حسب الفئة المستفيدة</h4><div class="bchart">${rows.map(([l,v,c,est]) =>
       `<div class="brow"><span class="bl">${l}${est ? ' <em>تجريبي</em>' : ""}</span><span class="bt"><i style="width:${Math.max(1.5, v/max*100)}%;background:${c}"></i></span><b>${fmt(v)}</b><small>${Math.round(v/n*100)}%</small></div>`).join("")}</div>
-      <div class="dnote">رجالي ونسائي من الطبقة الحقيقية. الأطفال وذوو الإعاقة والصم من البيانات التجريبية إلى حين نشر جداول الخدمات. وقد تُحتسب المنشأة الواحدة في أكثر من فئة.</div></div>`;
+      <div class="dnote">كل الأرقام من طبقة المنشآت. الجنس والقطاع بيانات فعلية، أما الأعمار والتهيئة لذوي الإعاقة فما زالت تجريبية في الطبقة. وقد تُحتسب المنشأة الواحدة في أكثر من فئة.</div></div>`;
   }
   function panel(o){
     const s = stats(o.pop, o.list), el = $("dPanel");

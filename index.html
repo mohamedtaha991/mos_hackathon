@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
 <script src="config.js"></script>
+<script src="realdata.js"></script>
 <script src="dummy.js"></script>
 <script src="photos.js"></script>
 <script src="assistant.js"></script>
@@ -538,7 +539,7 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 </div>
 
 <script>
-const LAYER_URL = "https://services9.arcgis.com/noXHGZ82Bb5FgsVc/arcgis/rest/services/MapSportsClubs_Hackathon/FeatureServer/0";
+const LAYER_URL = RD.FAC;   // الطبقة الجديدة SportsClubs_Hackathon3 (realdata.js)
 const CAT = {1:{n:"أكاديمية",pl:"أكاديميات",c:"#B8541A"},2:{n:"نادٍ",pl:"أندية",c:"#0E6B4F"},3:{n:"مركز",pl:"مراكز",c:"#1F4E8C"},100:{n:"غير معروف",pl:"غير معروف",c:"#8A8F8C"}};
 const GEN = {1:"رجالية",2:"نسائية",100:"غير معرّف"};
 const S = { q:"", region:"", city:"", cat:null, gender:null, sport:"", age:"", needs:false, amen:[], me:null, sel:null, panel:"main", prev:"main" };
@@ -573,8 +574,8 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
   layer = new FeatureLayer({ url: LAYER_URL, outFields:["*"],
     renderer:{type:"unique-value",field:"facilityCategory",defaultSymbol:sym("#8A8F8C"),
       uniqueValueInfos:[1,2,3].map(v=>({value:v,symbol:sym(CAT[v].c)}))} });
-  // طبقة حدود الأحياء (1): حدود خفيفة + أسماء الأحياء بلون داكن وهالة بيضاء
-  const districts = new FeatureLayer({ url: LAYER_URL.replace(/\/0$/, "/1"), outFields:["DISTRICTNAME_AR"], minScale:200000,
+  // طبقة حدود الأحياء (10): حدود خفيفة + أسماء الأحياء بلون داكن وهالة بيضاء
+  const districts = new FeatureLayer({ url: RD.DIST, outFields:["DISTRICTNAME_AR"], minScale:200000,
     renderer:{type:"simple",symbol:{type:"simple-fill",color:[0,0,0,0],outline:{color:[60,70,65,0.35],width:0.7}}},
     labelingInfo:[{ labelExpressionInfo:{ expression:"$feature.DISTRICTNAME_AR" }, labelPlacement:"always-horizontal", minScale:70000, maxScale:0, deconflictionStrategy:"static",
       symbol:{ type:"text", color:"#22302A", haloColor:"#ffffff", haloSize:2, font:{ size:12, weight:"bold" } } }],
@@ -745,16 +746,14 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
   G.zoomTo = (a) => view.goTo({ center:[a.lon,a.lat], zoom:16 }, {duration:600}).catch(()=>{});
   G.clear = () => { S.routeG = null; G.drawMe(); };
 
-  loadAll().then(() => { $("loading").style.display = "none"; initFilters(); render(); W.ready = true; dataReadyRes(); openFromHash(); })
+  loadAll().then(() => { $("loading").style.display = "none"; initFilters(); render(); W.ready = true; dataReadyRes(); openFromHash();
+      // جداول الرياضات والمرافق والأسعار والمدربين: بعد اكتمالها نعيد العرض بالبيانات الحقيقية
+      RD.loadTables().then(() => { if (S.advOpen) renderAdv(); else render(); renderHood(); if (S.panel === "search") renderSearch(); if (S.panel === "detail" && S.sel) select(S.sel); })
+        .catch(e => console.warn("تعذّر تحميل جداول التفاصيل", e)); })
     .catch(err => { $("loading").textContent = "تعذّر تحميل البيانات: " + err.message; });
 
   async function loadAll(){
-    const page = 2000; let start = 0;
-    while (true) {
-      const r = await layer.queryFeatures({ where:"1=1", outFields:["OBJECTID","facilityName","facilityCategory","facilityGender","regionName","cityName","governorateName","districtName","streetName","licenseNumber"], returnGeometry:true, start, num:page });
-      r.features.forEach(f => { const a = f.attributes; a.lat = f.geometry.latitude; a.lon = f.geometry.longitude; ALL.push(a); });
-      if (r.features.length < page) break; start += page;
-    }
+    (await RD.loadFacilities()).forEach(a => ALL.push(a));
   }
 });
 
@@ -867,7 +866,9 @@ function renderHood(){
 }
 // ===== البحث المتقدم (كروت بأيقونات) =====
 const ADV = { city:"", dist:"", range:"dist", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
-const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف تبديل":"🚿","ساونا":"🧖","كافتيريا":"☕","واي فاي":"📶","مدرب شخصي":"🧑‍🏫","حصص جماعية":"👥","برامج غذائية":"🥗","تدريب نسائي":"💪"};
+const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف تبديل":"🚿","خزائن":"🔐","كافتيريا":"☕","منطقة أطفال":"🧸","مدرب شخصي":"🧑‍🏫","حصص جماعية":"👥","برامج غذائية":"🥗","تدريب نسائي":"💪","علاج طبيعي":"🩺"};
+// مرفق أو خدمة: «مسبح» تطابق «مسبح أولمبي» و«مسبح تدريب»
+const hasAmen = (D, x) => D.amenities.some(y => y.includes(x)) || D.services.some(y => y.includes(x));
 const normD = s => (s||"").replace(/^حي\s*|^حى\s*/,"").replace(/[ىي]/g,"ي").trim();
 function acard(label, icon, on, attrs){ return `<button class="acard${on?" on":""}" ${attrs}>${icon ? `<span class="ai">${icon}</span>` : ""}${label}</button>`; }
 function userCity(){
@@ -984,13 +985,15 @@ function advMatch(a, q){
     if (q.area) { if (!q.area.has(a.OBJECTID)) return false; }
     else if (normD(a.districtName) !== normD(q.dist)) return false;
   }
-  if (q.sector === "gov") return false;           // لا توجد بيانات أندية حكومية في الطبقة الحالية
+  if (q.sector === "gov" && a.sectorType !== 1) return false;
+  if (q.sector === "priv" && a.sectorType !== 2) return false;
   if (q.cat !== null && a.facilityCategory !== q.cat) return false;
   if (q.gender !== null && a.facilityGender !== q.gender) return false;
   const D = dummyFor(a);
   if (q.kids && !D.ages.includes("أطفال")) return false;
+  if (q.gov === "needs" && !D.needs) return false;
   if (q.sports.length && !q.sports.some(x => D.sports.includes(x))) return false;
-  if (q.amen.length && !q.amen.every(x => D.amenities.includes(x) || D.services.includes(x))) return false;
+  if (q.amen.length && !q.amen.every(x => hasAmen(D, x))) return false;
   return true;
 }
 function show(p){
@@ -1050,7 +1053,7 @@ function cards(res, limit){
       <div style="flex:1;min-width:0">
         <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.facilityName||"بدون اسم")}</b>${S.me?`<span class="sub">${km(S.me,a).toFixed(1)} كم</span>`:""}</div>
         <div class="sub">${esc([a.districtName,a.cityName].filter(Boolean).join("، "))} · ${esc(dummyFor(a).sports.join("، "))}</div>
-        <div class="tags"><span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
+        <div class="tags">${a.sectorType === 1 ? `<span class="tag" style="background:#E6F2EC;color:#0B5D45;font-weight:700">حكومي</span>` : ""}<span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
       </div>
     </button>`).join("")
     + (res.length>limit ? `<div class="note" style="text-align:center;padding:8px">يُعرض أول ${limit} نتيجة من ${fmt(res.length)}.</div>` : "")
@@ -1083,7 +1086,7 @@ function renderAdv(zoom){
   $("count").textContent = `نتائج البحث: ${fmt(res.length)} منشأة`;
   $("sortNote").textContent = S.me ? "مرتبة بالأقرب لموقعك" : q.center ? "مرتبة بالأقرب لوسط الحي" : "";
   MAIN_IDS = res.map(a => a.OBJECTID); applyMapFilter();
-  $("list").innerHTML = (q.sector === "gov" ? `<div class="soon" style="margin:0 0 8px">بيانات الأندية الحكومية (ومنها أندية ذوي الإعاقة) لم تُضف إلى الطبقة بعد، وستظهر هنا عند دمج بيانات الوزارة.</div>` : "") + cards(res, 60);
+  $("list").innerHTML = cards(res, 60);
   bindCards($("list"));
   if (zoom && res.length && view) { const xs = res.map(a=>a.lon), ys = res.map(a=>a.lat);
     view.goTo({ target:G.ext({xmin:Math.min(...xs)-.01,ymin:Math.min(...ys)-.01,xmax:Math.max(...xs)+.01,ymax:Math.max(...ys)+.01,spatialReference:{wkid:4326}}) }, {duration:700}).catch(()=>{}); }
@@ -1095,7 +1098,7 @@ function render(zoom){
     (!S.region || a.regionName===S.region) && (!S.city || a.cityName===S.city) &&
     (S.cat===null || a.facilityCategory===S.cat) && (S.gender===null || a.facilityGender===S.gender) &&
     (!S.sport || dummyFor(a).sports.includes(S.sport)) && (!S.age || dummyFor(a).ages.includes(S.age)) && (!S.needs || dummyFor(a).needs) &&
-    S.amen.every(x => dummyFor(a).amenities.includes(x) || dummyFor(a).services.includes(x))));
+    S.amen.every(x => hasAmen(dummyFor(a), x))));
   $("sortNote").textContent = S.me ? "مرتبة بالأقرب لموقعك" : "مرتبة حسب الاسم";
   const dn = S.myDistName ? (S.myDistName.startsWith("حي") ? S.myDistName : "حي " + S.myDistName) : "";
   $("count").textContent = fmt(res.length) + " منشأة" + (sc && S.curName && !nAdvPre() ? " في " + S.curName : "");
