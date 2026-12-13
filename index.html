@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الأندية الرياضية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
+<script src="config.js"></script>
+<script src="dummy.js"></script>
+<script src="photos.js"></script>
+<script src="assistant.js"></script>
+<script src="https://js.arcgis.com/4.31/"></script>
+<style>
+:root{--green:#0E6B4F;--green-d:#094A37;--orange:#B8541A;--blue:#1F4E8C;--ink:#1C2421;--muted:#5A615D;--line:#E2DED3;--bg:#F6F4EE;--chip:#F0EEE7}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font-family:inherit;font-size:14px}
+button{cursor:pointer}
+header{background:var(--green);color:#fff;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:18px}
+header small{opacity:.85;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,nav a{color:#fff;border:1px solid rgba(255,255,255,.5);background:transparent;padding:9px 14px;border-radius:8px;text-decoration:none;font-size:14px}
+nav .on{background:#fff;color:var(--green);font-weight:600;border-color:#fff}
+#app{display:flex;flex-wrap:wrap;height:calc(100% - 62px)}
+aside{flex:0 0 400px;width:400px;min-width:0;max-width:100%;overflow:hidden;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;height:100%}
+.filters{padding:14px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+input[type=search],select{height:42px;border:1px solid #CFCABD;border-radius:8px;padding:0 10px;background:#fff}
+.btn{height:42px;padding:0 14px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:600;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid #CFCABD;background:#fff;color:var(--ink);font-size:13px}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.lbl{font-size:12px;color:var(--muted);font-weight:600}
+.meta{padding:10px 14px;display:flex;justify-content:space-between;font-size:14px}
+.meta span:last-child{color:var(--muted);font-size:12px}
+.lst{flex:1;overflow-y:auto;padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.pv{flex:1;display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-size:14px}
+.back{height:40px;padding:0 14px;border:1px solid #CFCABD;border-radius:8px;background:#fff;color:var(--ink);font-weight:600}
+.dhead{margin:0 14px;border-radius:12px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:4px}
+.dhead h2{margin:0;font-size:19px}
+.sec h4{margin:0 0 6px;font-size:14px}
+.ptable{width:100%;border-collapse:collapse;font-size:14px}.ptable td{padding:7px 10px;border-bottom:1px solid var(--chip)}.ptable td:last-child{text-align:left;font-weight:600}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#E3EFE9;color:#0E6B4F;margin:0 0 4px 4px}
+.offer{background:#FFF3E6;color:#7A3410;border-radius:8px;padding:10px 12px;font-weight:600}
+.win{flex:1;min-height:0;display:flex;flex-direction:column;margin:10px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12);overflow:hidden;padding-bottom:6px}
+.win .banner{margin:0;border-radius:0;flex-shrink:0}.win .car,.win .route{flex-shrink:0}
+.banner .x{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.banner .x:hover{background:rgba(0,0,0,.5)}
+.banner{margin:0 14px;border-radius:12px;overflow:hidden;position:relative}
+.car{margin:10px 14px 0;border-radius:12px;overflow:hidden;position:relative;height:180px}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative}
+.slide>svg{position:absolute;inset:0}.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .cr{position:absolute;top:8px;left:8px;max-width:45%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:rgba(0,0,0,.45);color:#fff;font-size:10px;padding:1px 6px;border-radius:6px;text-decoration:none;direction:ltr}
+.slide .cap{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.35);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
+.car .nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--ink);font-size:20px;line-height:1}
+.car .prev{right:8px}.car .next{left:8px}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.5)}
+.dots button.on{background:#fff;width:18px;border-radius:4px}
+.banner .cap{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.3);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
+.banner .ttl{position:absolute;bottom:10px;right:14px;left:80px;color:#fff}
+.banner .icons{position:absolute;bottom:10px;left:10px;display:flex;gap:5px}
+.banner .ico{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.banner .ico:hover{background:rgba(255,255,255,.4)}
+.banner .ttl h2{margin:0;font-size:19px}
+.route{margin:0 14px;padding:10px 12px;border-radius:8px;background:#E8F0FC;color:#1F4E8C;font-size:14px;font-weight:600}
+.card{display:flex;gap:10px;width:100%;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);text-align:right;color:inherit}
+.card:hover,.card.on{border-color:var(--green);background:#F3F8F5}
+.av{width:48px;height:48px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+.card b{font-size:15px}
+.card .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--chip)}
+main{flex:999 1 560px;min-width:0;position:relative;height:100%;min-height:480px}
+#view{position:absolute;inset:0}
+#detail{position:absolute;top:14px;left:14px;bottom:14px;width:380px;max-width:calc(100% - 28px);background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;z-index:5}
+#detail.open{display:flex}
+.dh{padding:16px;color:#fff;position:relative;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.dh h2{margin:0;font-size:19px}
+.dh .x{position:absolute;top:10px;left:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;font-size:20px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.acts a,.acts button{text-align:center;padding:10px 4px;border-radius:8px;background:var(--chip);color:var(--ink);border:0;text-decoration:none;font-size:13px}
+.acts a.pri{background:var(--green);color:#fff;font-weight:600}
+.db{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;font-size:14px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.soon{background:#FFF8F1;border:1px dashed #E8B38D;border-radius:8px;padding:10px 12px;color:#7A3410;font-size:13px}
+.legend{position:absolute;bottom:20px;right:14px;background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;display:flex;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);z-index:4}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:middle}
+.advbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #CFCABD;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;align-self:flex-start}
+.advbtn.on{border-color:var(--green);color:var(--green);background:#F3F8F5}
+.advbtn .car2{transition:transform .2s}.advbtn.on .car2{transform:rotate(180deg)}
+.advn{background:var(--green);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+#adv[hidden]{display:none}
+#hood .hc{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer;color:var(--ink)}
+#hood .hc:hover{border-color:var(--green)}
+#hood .hc.on{background:var(--green);border-color:var(--green);color:#fff}
+#hood .hc b{margin-left:4px}
+.lnk{background:none;border:0;padding:0 4px;color:var(--green);font-size:13px;text-decoration:underline;cursor:pointer}
+.meta #count{flex:1}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dchip{height:30px;padding:0 12px;border-radius:999px;border:1px solid #CFCABD;background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.dchip:hover{border-color:var(--green)}
+.dchip.on{background:var(--green);border-color:var(--green);color:#fff}
+.dchip[data-s^="nb"].on{background:#B8541A;border-color:#B8541A}
+.lnk.on{font-weight:700;text-decoration:none}
+#hood .dchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;margin-bottom:6px}
+#hood .dchip{flex:none}
+#hood .dchip.lite{font-weight:500}
+#hood .hh2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#hood .demo{font-style:normal;font-size:10px;color:#9A6A12;background:#FFF4DC;border-radius:4px;padding:0 4px;margin-right:3px}
+#hood .hc.on .demo{background:rgba(255,255,255,.25);color:#fff}
+#hood .hc.zero{cursor:default;color:var(--muted)}#hood .hc.zero:hover{border-color:var(--line)}
+#mainMeta[hidden],#list[hidden]{display:none}
+#hood,.filters,.pv{min-width:0}
+#hood .hmsg{margin-bottom:2px}
+#adv{max-height:58%;overflow-y:auto;flex:none}
+.arow{display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:thin}
+.acard{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:1px solid #CFCABD;border-radius:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.acard .ai{font-size:16px;line-height:1;display:inline-flex}
+.acard:hover{border-color:var(--green)}
+.acard.on{background:var(--green);border-color:var(--green);color:#fff}
+.acard .ai{filter:grayscale(1) brightness(.55) contrast(1.3);opacity:1;color:#3A3F3C}
+.acard .ai svg{stroke:#3A3F3C}
+.acard.on .ai{filter:grayscale(1) brightness(2.2);opacity:1}
+.acard.on .ai svg{stroke:#fff}
+.arow2{display:flex;align-items:center;gap:10px}
+.agobtn{flex:1}
+#hood{margin-top:8px;background:#F3F8F5;border:1px solid #CFE3D9;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.7}
+#hood .hh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--green-d);font-size:14px}
+#hood .hh button{background:none;border:0;color:var(--green);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+#hood .hn{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+#hood .hn span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px}
+#hood .hn b{margin-left:3px}
+#hood .near{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-align:right;font-size:13px}
+#mapCtl{position:absolute;top:14px;right:14px;z-index:15;display:flex;flex-direction:column;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:hidden}
+#mapCtl button{width:38px;height:38px;border:0;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#mapCtl button:hover{background:#F3F8F5;color:var(--green)}
+#mapCtl button.on{background:var(--green);color:#fff}
+#mapCtl .sep{height:1px;background:var(--line)}
+#aiBtn{position:absolute;bottom:18px;left:14px;z-index:16;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#5B3E8C,#1F4E8C);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(31,78,140,.35);cursor:pointer}
+#aiBtn.on{opacity:.85}
+#aiPanel{position:absolute;bottom:72px;left:14px;z-index:17;width:340px;max-width:calc(100% - 28px);height:440px;max-height:calc(100% - 100px);background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+#aiPanel[hidden]{display:none}
+.aih{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:linear-gradient(135deg,#5B3E8C,#1F4E8C);color:#fff}
+#aiNew{font-size:12px!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:999px;padding:2px 9px;margin-left:6px}
+.aih b{display:flex;align-items:center;gap:6px}.aih button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#aiLog{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.7}
+.aim{max-width:88%;padding:8px 11px;border-radius:12px}
+.aim.bot{background:#F2F0F8;align-self:flex-start;border-top-right-radius:4px}
+.aim.me{background:#1F4E8C;color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.aim .spin{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #D7D0E8;border-top-color:#5B3E8C;animation:sp .8s linear infinite;vertical-align:middle}
+.aisub{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.aires,.aimap,.aiex{display:block;width:100%;text-align:right;margin-top:5px;padding:6px 9px;border-radius:8px;border:1px solid #DDD6EC;background:#fff;color:var(--ink);font-size:12.5px;cursor:pointer}
+.aires:hover,.aiex:hover{border-color:#5B3E8C}
+.aimap{background:#5B3E8C;color:#fff;border-color:#5B3E8C;text-align:center;font-weight:600}
+.aiexs{margin-top:4px}
+#aiForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+#aiForm input{flex:1;height:38px;border:1px solid #CFCABD;border-radius:10px;padding:0 10px}
+#aiForm button{width:40px;border:0;border-radius:10px;background:#5B3E8C;color:#fff;font-size:16px;cursor:pointer;transform:scaleX(-1)}
+#busy{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:9px 16px 9px 14px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+#busy[hidden],#toast[hidden]{display:none}
+#busy .spin{width:18px;height:18px;border-radius:50%;border:3px solid #D7E6DF;border-top-color:var(--green);animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:20;background:#1C2421;color:#fff;border-radius:10px;padding:10px 14px;font-size:13px;max-width:90%;text-align:center}
+#welcome{position:fixed;inset:0;background:rgba(20,30,26,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+#welcome[hidden]{display:none}
+.wbox{background:#fff;border-radius:16px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;text-align:center}
+.wtop{background:linear-gradient(135deg,var(--green),#1F7A5C);color:#fff;padding:22px 20px 18px}
+.wtop .wico{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.wtop h2{margin:0;font-size:20px}.wtop p{margin:6px 0 0;font-size:13px;opacity:.9}
+.wbody{padding:16px 20px 20px;font-size:14px;line-height:1.7}
+.wbody ul{list-style:none;padding:0;margin:0 0 14px;text-align:right}.wbody li{padding:3px 0}
+.wloc{background:#E8F0FC;color:#1F4E8C;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;text-align:right}
+.wbtn{width:100%;height:44px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.wbtn:hover{background:var(--green-d)}
+.wskip{margin-top:8px;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(246,244,238,.85);z-index:6;font-size:15px}
+#dash{display:none;width:100%;height:100%;overflow-y:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px}
+.kpi{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi div:first-child{color:var(--muted);font-size:13px}.kpi div:nth-child(2){font-size:28px;font-weight:700}
+.panels{display:flex;flex-wrap:wrap;gap:14px}
+.panel{flex:1 1 420px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h3{margin:0 0 12px;font-size:16px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px;width:100%;background:none;border:0;padding:0;text-align:right;color:inherit}
+.bar .t{height:14px;background:var(--chip);border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--green)}
+.bar b{text-align:left}
+.note{font-size:12px;color:var(--muted)}
+@media (max-width:760px){#app{height:auto}aside{height:auto;flex:1 1 auto;width:100%}.lst{max-height:360px}main{height:70vh}}
+
+/* ================= طبقة التصميم الجديدة ================= */
+:root{--green:#0B5D45;--green-d:#073F2F;--green-2:#12A37A;--mint:#E7F4EE;--orange:#C2611F;--blue:#1F5BA8;--ink:#15201B;--muted:#5F6B65;--line:#E6E2D8;--bg:#F4F2EC;--chip:#F1EFE8;
+  --card:#FFFFFF;--r:14px;--sh-1:0 1px 2px rgba(16,24,20,.06),0 1px 3px rgba(16,24,20,.08);--sh-2:0 8px 24px rgba(16,24,20,.10);--sh-3:0 18px 50px rgba(16,24,20,.18);--ring:0 0 0 3px rgba(18,163,122,.25)}
+html,body{background:var(--bg);-webkit-font-smoothing:antialiased}
+::selection{background:#CDEBDD}
+*::-webkit-scrollbar{width:8px;height:6px}*::-webkit-scrollbar-thumb{background:#D5D1C6;border-radius:8px}*::-webkit-scrollbar-track{background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:none;box-shadow:var(--ring)}
+/* الهيدر */
+header{background:radial-gradient(1200px 200px at 85% -40%,rgba(18,163,122,.55),transparent 60%),linear-gradient(120deg,#073F2F,#0B5D45 55%,#0E6B4F);padding:10px 22px;min-height:64px;box-shadow:0 2px 12px rgba(7,63,47,.25);position:relative;z-index:30}
+header .brand{display:flex;align-items:center;gap:12px}
+header .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+header small{opacity:.78;font-size:12px}
+nav{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:4px;gap:4px}
+nav button,nav a{border:0;border-radius:9px;padding:8px 14px;font-weight:500}
+nav button:not(.on):hover,nav a:hover{background:rgba(255,255,255,.14)}
+nav button.on{background:#fff;color:var(--green)}
+nav .on{background:#fff;color:var(--green);box-shadow:var(--sh-1)}
+#app{height:calc(100% - 64px)}
+/* البانل الجانبي */
+aside{background:#FBFAF7;border-left:1px solid var(--line);box-shadow:4px 0 18px rgba(16,24,20,.05);z-index:10}
+.filters{border-bottom:0;padding:16px 16px 10px}
+#q{height:46px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235F6B65' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 42px 0 12px;box-shadow:var(--sh-1);font-size:14.5px;transition:border-color .15s,box-shadow .15s}
+#q:focus{border-color:var(--green-2);box-shadow:var(--ring)}
+.btn{height:46px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 4px 12px rgba(11,93,69,.25);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,93,69,.32)}
+select{height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 10px;box-shadow:var(--sh-1)}
+.advbtn{height:34px;border-color:var(--line);background:#fff;box-shadow:var(--sh-1);transition:all .15s}
+.advbtn:hover{border-color:var(--green-2)}
+.advbtn.on{background:var(--mint);border-color:var(--green-2);color:var(--green)}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.2px;margin-bottom:6px}
+.meta{padding:8px 16px;font-size:13px;color:var(--muted)}
+.meta #count{color:var(--ink);font-weight:700}
+.lst{padding:0 16px 16px;gap:10px}
+/* ملخص الحي */
+#hood{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh-1);position:relative;overflow:hidden}
+#hood::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--green-2),var(--green),var(--orange))}
+#hood .hmsg{font-size:13.5px;color:var(--ink);margin:2px 0 6px}
+#hood .hc{height:30px;display:inline-flex;align-items:center;border-radius:10px;border-color:var(--line);background:#FAF9F6;transition:all .15s;font-weight:500}
+#hood .hc b{font-size:14px;color:var(--green);margin-left:5px}
+#hood .hc:hover{border-color:var(--green-2);background:#fff}
+#hood .hc.on{background:var(--green);border-color:var(--green)}#hood .hc.on b{color:#fff}
+#hood .near{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:#EEF4FB;color:var(--blue);font-weight:500}
+#hood .near:hover{background:#E2ECF8}
+.dchip{height:32px;border-color:var(--line);background:#fff;box-shadow:var(--sh-1);transition:all .15s}
+.dchip.on{box-shadow:0 4px 10px rgba(11,93,69,.25)}
+.dchip[data-s^="nb"].on{background:var(--orange);border-color:var(--orange);box-shadow:0 4px 10px rgba(194,97,31,.25)}
+/* البحث المتقدم */
+#adv{background:#fff;margin:0 16px 8px;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:14px 14px 0;max-height:calc(100% - 50px)}
+#adv .arow2{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 30%);padding:14px 0 12px;margin-top:6px;z-index:2}
+.acard{height:38px;border-color:var(--line);border-radius:11px;background:#FAF9F6;transition:all .15s;font-weight:500}
+.acard:hover{border-color:var(--green-2);background:#fff}
+.acard.on{background:var(--green);border-color:var(--green);box-shadow:0 4px 10px rgba(11,93,69,.22)}
+.agobtn{height:44px}
+/* بطاقات المنشآت */
+.card{position:relative;padding:12px 14px 12px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;bottom:0;right:0;width:4px;background:var(--green-2);opacity:.9}
+.card:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:#CFE3D9;background:#fff}
+.card b{font-size:15px;font-weight:700}
+.card .sub{font-size:12.5px}
+.card .sub:first-of-type{white-space:nowrap}
+.card span.sub{background:var(--mint);color:var(--green);font-weight:700;padding:1px 8px;border-radius:999px;font-size:12px;height:fit-content}
+.tag{background:var(--chip);color:#3D4842;font-size:11.5px;padding:2px 9px}
+.back{border-radius:10px;border-color:var(--line);box-shadow:var(--sh-1)}
+#searchPanel .ph{padding:12px 16px}
+/* شباك تفاصيل النادي */
+.win{margin:10px 12px 12px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-2)}
+.banner{background-image:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.18)) !important}
+.banner::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 120px at 90% 0%,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+.banner .ttl h2{font-size:20px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.banner .x{width:28px;height:28px;background:rgba(0,0,0,.25);backdrop-filter:blur(4px);z-index:2}
+.banner .ico{width:30px;height:30px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);z-index:2}
+.car{margin:12px 14px 0;border-radius:14px;box-shadow:var(--sh-1)}
+.car .nav{box-shadow:var(--sh-1)}
+.route{margin:0 14px;border-radius:12px;background:linear-gradient(135deg,#EEF4FB,#E3EDF9);border:1px solid #D3E1F3;color:var(--blue)}
+.db{gap:12px}
+.db .sec{background:#FAF9F6;border:1px solid #EEEBE3;border-radius:12px;padding:12px}
+.sec h4{font-size:13px;font-weight:700;color:var(--green);display:flex;align-items:center;gap:6px}
+.sec h4::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--green-2)}
+.pill{background:var(--mint);color:var(--green);font-weight:500}
+.offer{background:linear-gradient(135deg,#FFF4E8,#FFE9D6);border:1px solid #F4D2B3;border-radius:12px}
+.ptable td{border-bottom-color:#EEEBE3}
+.soon{border-radius:12px}
+/* الخريطة */
+#mapCtl{border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:var(--sh-2);border:1px solid rgba(255,255,255,.7)}
+#mapCtl button{width:40px;height:40px;background:transparent;transition:background .15s,color .15s}
+.legend{border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:var(--sh-2);padding:8px 14px;font-weight:500}
+#busy{box-shadow:var(--sh-2);border:1px solid var(--line)}
+#toast{border-radius:12px;box-shadow:var(--sh-2)}
+#loading{background:rgba(244,242,236,.88);backdrop-filter:blur(2px);font-weight:600;color:var(--green)}
+/* المساعد الذكي */
+#aiBtn{background:linear-gradient(135deg,#0E7C66,#1F5BA8);box-shadow:0 10px 24px rgba(31,91,168,.35);height:46px;padding:0 18px;transition:transform .15s}
+#aiBtn:hover{transform:translateY(-2px)}
+#aiPanel{border-radius:18px;box-shadow:var(--sh-3);border:1px solid var(--line)}
+.aih{background:linear-gradient(135deg,#0E7C66,#1F5BA8);padding:12px 14px}
+.aim.bot{background:#F1F5F4}.aim.me{background:var(--blue)}
+.aires,.aiex{border-color:var(--line);border-radius:10px}.aires:hover,.aiex:hover{border-color:var(--green-2)}
+.aimap{background:var(--green);border-color:var(--green)}
+#aiForm input{border-radius:12px;border-color:var(--line)}
+#aiForm button{border-radius:12px;background:var(--green)}
+/* نافذة الترحيب */
+#welcome{background:rgba(7,30,22,.55);backdrop-filter:blur(3px)}
+.wbox{border-radius:22px;box-shadow:var(--sh-3)}
+.wtop{background:radial-gradient(500px 160px at 80% -20%,rgba(18,163,122,.6),transparent 60%),linear-gradient(135deg,#073F2F,#0B5D45);padding:26px 22px 22px}
+.wbtn{height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 6px 16px rgba(11,93,69,.3)}
+.wloc{border-radius:12px;background:#EEF4FB}
+/* لوحة المؤشرات */
+.wrap{padding:24px;gap:18px}
+.kpi{position:relative;border-radius:16px;padding:18px;box-shadow:var(--sh-1);overflow:hidden;border-color:var(--line)}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--green-2),var(--green))}
+.kpi div:nth-child(2){font-size:32px;color:var(--green-d);letter-spacing:-.5px}
+.panel{border-radius:16px;box-shadow:var(--sh-1);padding:20px}
+.panel h3{font-size:16px;color:var(--green-d)}
+.bar .t{height:12px;border-radius:999px;background:#EEEBE3}.bar .t i{border-radius:999px;background:linear-gradient(90deg,var(--green-2),var(--green))}
+.bar:hover .t i{filter:brightness(1.1)}
+@media (max-width:760px){header{padding:10px 14px}header small{display:none}#adv{margin:0 12px 8px}}
+
+/* البحث المتقدم المضغوط: العنوان جنب الكروت في سطر واحد، والنموذج يتطوي بعد البحث */
+#adv{gap:6px;padding:10px 12px 0}
+#adv > div:has(> .lbl){display:grid;grid-template-columns:50px minmax(0,1fr);align-items:center;gap:6px}
+#adv > div[hidden]{display:none !important}
+#adv .lbl{margin:0;font-size:11.5px;line-height:1.3}
+#adv .arow{padding-bottom:2px;gap:5px}
+#adv .acard{height:31px;padding:0 9px;font-size:12.5px;border-radius:9px}
+#adv .acard .ai svg{width:14px;height:14px}
+#adv .row select{height:36px}
+#adv .arow2{padding:8px 0 10px;margin-top:0}
+#adv .agobtn{height:38px}
+#adv.done > *:not(#aSum){display:none !important}
+#adv.done{padding:8px 12px}
+#aSum{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+#aSum #aSumT{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aSum #aSumT b{color:var(--ink)}
+#aEdit{flex:none;font-weight:600;color:var(--green)}
+
+/* البطاقات ماتتضغطش لما القائمة تطول */
+.lst > *{flex:none}
+#aPlace[hidden]{display:none !important}
+
+/* ===== لوحة مؤشرات الوزارة ===== */
+#dash{overflow:hidden}
+#dSide{flex:0 0 400px;width:400px;height:100%;overflow-y:auto;background:#FBFAF7;border-left:1px solid var(--line);box-shadow:4px 0 18px rgba(16,24,20,.05);z-index:2}
+#dPanel{padding:16px 16px 8px}
+#dMap{flex:1;position:relative;min-width:0;height:100%}
+.dcr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
+.dcr button{background:none;border:0;padding:2px 4px;color:var(--green);cursor:pointer;font:inherit;font-weight:600}
+.dcr button:hover{text-decoration:underline}
+.dt{margin:6px 0 0;font-size:21px;color:var(--green-d)}
+.dsub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.dk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dk>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh-1);position:relative;overflow:hidden}
+.dk>div::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--green-2)}
+.dk>div.bad::before{background:#C0392B}.dk>div.bad b{color:#B03A2E}
+.dk span{display:block;font-size:11.5px;color:var(--muted)}.dk b{display:block;font-size:20px;color:var(--ink);margin-top:2px}.dk i{font-style:normal;font-size:11px;color:var(--muted)}
+.dsec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;box-shadow:var(--sh-1)}
+.dsec h4{margin:0 0 8px;font-size:13px;color:var(--green);display:flex;align-items:center;gap:6px}
+.dsec h4 em{font-style:normal;font-weight:500;font-size:10.5px;color:#8A6D1F;background:#FFF4D6;border-radius:999px;padding:1px 7px}
+.drow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0}
+.drow b.r,.dtab .r{color:#B03A2E}.dtab .g{color:var(--green)}
+.dbar{height:10px;border-radius:999px;background:#EEEBE3;overflow:hidden;margin:4px 0 6px}.dbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-2),var(--green))}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px}
+.dtab{max-height:320px;overflow-y:auto;margin:0 -4px}
+.dtab button,.dth{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr .6fr .6fr;gap:6px;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #F0EDE6;padding:7px 4px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
+.dtab button:hover{background:var(--mint)}
+.dtab button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtab button:has(.m){grid-template-columns:1fr auto}.dtab .m{color:var(--muted);font-size:11.5px}
+.dth{font-weight:700;color:var(--muted);font-size:11.5px;cursor:default;position:sticky;top:0;background:#fff}
+.dnote{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.dstd{background:#F4F2EC;border-radius:10px;padding:8px 10px}
+#dOld{margin:4px 16px 16px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#dOld summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:13px;color:var(--green-d)}
+#dOld .wrap{padding:0 12px 12px;max-width:none}#dOld .panel{flex-basis:100%;padding:12px}#dOld .bar{grid-template-columns:110px 1fr 44px;font-size:12.5px}
+.dbusy{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;box-shadow:var(--sh-2);display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.dbusy[hidden]{display:none}
+.dbusy .spin{width:16px;height:16px;border-radius:50%;border:3px solid #D7E6DF;border-top-color:var(--green);animation:sp .8s linear infinite}
+.dleg{position:absolute;bottom:16px;left:16px;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:14px;padding:10px 12px;box-shadow:var(--sh-2);font-size:11.5px;min-width:190px}
+.dscale{display:flex;margin:6px 0 2px;border-radius:4px;overflow:hidden}.dscale i{flex:1;height:9px;opacity:.75}
+.dlr{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;margin-bottom:6px}
+.dl2{display:flex;align-items:center;gap:6px;margin-top:4px}.dl2 i{width:16px;height:11px;border-radius:3px;display:inline-block}
+.dl2 i.hatch{background:repeating-linear-gradient(45deg,rgba(192,40,40,.7) 0 2px,transparent 2px 5px);border:1px solid rgba(192,40,40,.6)}
+@media (max-width:760px){#dash{flex-direction:column}#dSide{width:100%;flex:none;height:auto;max-height:50vh}#dMap{height:50vh}}
+/* ===== عارض الصور الكبير ===== */
+.slide{cursor:zoom-in}
+#lbox{position:fixed;inset:0;z-index:100;background:rgba(6,14,11,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px}
+#lbox[hidden]{display:none}
+#lbox .lstage{position:relative;width:min(1100px,92vw);height:min(720px,78vh);border-radius:14px;overflow:hidden;background:#111;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lbox .lstage img{width:100%;height:100%;object-fit:contain;display:block}
+#lbox .lstage svg{width:100%;height:100%;display:block}
+#lbox .lcap{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.5);color:#fff;font-size:14px;padding:4px 12px;border-radius:999px}
+#lbox .lcr{position:absolute;bottom:12px;left:12px;max-width:60%;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 10px;border-radius:8px;text-decoration:none;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lbox .lbtn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#14201B;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#lbox .lprev{right:max(16px,calc(50% - 600px))}#lbox .lnext{left:max(16px,calc(50% - 600px))}
+#lbox .lclose{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+#lbox .lclose:hover,#lbox .lbtn:hover{filter:brightness(1.1)}
+#lbox .lcount{color:#fff;font-size:14px;opacity:.85;direction:ltr}
+#lbox .lthumbs{display:flex;gap:8px;max-width:92vw;overflow-x:auto}
+#lbox .lthumbs button{flex:0 0 auto;width:76px;height:52px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:#222;opacity:.6;cursor:pointer;position:relative}
+#lbox .lthumbs button.on{border-color:#fff;opacity:1}
+#lbox .lthumbs img{width:100%;height:100%;object-fit:cover}#lbox .lthumbs svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:760px){#lbox{padding:10px}#lbox .lstage{height:60vh}#lbox .lbtn{width:42px;height:42px;font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
+<nav>
+<button id="tabMap" class="on">الخريطة</button>
+<a href="dashboard.html">لوحة المؤشرات</a>
+<a href="portal.html">بوابة الأندية (نموذج)</a>
+</nav>
+</header>
+
+<div id="app">
+<aside id="side">
+<div class="filters" style="border-bottom:0;padding-bottom:6px">
+<div class="row">
+<input id="q" type="search" placeholder="ابحث باسم المنشأة أو الحي…" aria-label="بحث" autocomplete="off">
+<button id="near" class="btn">الأقرب لي</button>
+</div>
+<button id="advBtn" class="advbtn" aria-expanded="false" aria-controls="adv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> بحث متقدم <span id="advN" class="advn" hidden></span><span class="car2">▾</span></button>
+<div id="hood" hidden></div>
+</div>
+<div id="mainPanel" class="pv">
+<div class="filters" id="adv" hidden>
+<div id="aSum" hidden><span id="aSumT"></span><button id="aEdit" class="lnk">✏️ تعديل البحث</button></div>
+<div><div class="lbl">النطاق</div><div class="arow" id="aRange"></div></div>
+<div class="row" id="aPlace" hidden>
+<select id="aCity" aria-label="المدينة"></select>
+<select id="aDist" aria-label="الحي"></select>
+</div>
+<div><div class="lbl">نوع القطاع</div><div class="arow" id="aSector"></div></div>
+<div id="aGovWrap" hidden><div class="lbl">الفئة</div><div class="arow" id="aGov"></div></div>
+<div id="aPrivWrap" hidden><div class="lbl">نوع المنشأة</div><div class="arow" id="aCat"></div></div>
+<div><div class="lbl">لمن؟</div><div class="arow" id="aWho"></div></div>
+<div><div class="lbl">الرياضات</div><div class="arow" id="aSports"></div></div>
+<div><div class="lbl">المرافق</div><div class="arow" id="aAmen"></div></div>
+<div class="arow2"><button id="aGo" class="btn agobtn">🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
+</div>
+<div class="meta" id="mainMeta"><span id="count">…</span><span id="sortNote">مرتبة حسب الاسم</span></div>
+<div id="list" class="lst"></div>
+</div>
+<div id="searchPanel" class="pv" hidden>
+<div class="ph"><button id="backSearch" class="back">→ رجوع</button><span id="sCount"></span></div>
+<div id="sList" class="lst"></div>
+</div>
+<div id="detailPanel" class="pv" hidden></div>
+</aside>
+<main id="mapWrap">
+<div id="view"></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="wbox">
+    <div class="wtop">
+      <div class="wico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+      <h2 id="wTitle">أهلاً بك في خريطة الأندية الرياضية</h2>
+      <p>منصة تجمع الأندية والأكاديميات والمراكز الرياضية الحكومية والخاصة في المملكة</p>
+    </div>
+    <div class="wbody">
+      <ul>
+        <li>🔎 ابحث عن نادٍ بالاسم أو الرياضة أو الحي</li>
+        <li>🏊 صفِّ النتائج حسب الرياضة والفئة العمرية والجنس وذوي الإعاقة</li>
+        <li>🚗 اعرف المسار والمسافة من مكانك لأي نادي</li>
+      </ul>
+      <div class="wloc">📍 لعرض الأندية القريبة من حيّك نحتاج إلى معرفة موقعك. موقعك يُستخدم داخل الصفحة فقط ولا يُحفظ.</div>
+      <button class="wbtn" id="wOk">موافق، حدّد موقعي</button>
+      <button class="wskip" id="wSkip">تصفّح بدون تحديد الموقع</button>
+    </div>
+  </div>
+</div>
+<div id="mapCtl" role="toolbar" aria-label="أدوات الخريطة">
+  <button id="cHome" title="حيّك" aria-label="العودة لحيّك"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+  <button id="cMe" title="موقعي" aria-label="موقعي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <span class="sep"></span>
+  <button id="cIn" title="تكبير" aria-label="تكبير"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="cOut" title="تصغير" aria-label="تصغير"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  <span class="sep"></span>
+  <button id="cSat" title="صور القمر الصناعي" aria-label="صور القمر الصناعي" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg></button>
+</div>
+<button id="aiBtn" aria-controls="aiPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> اسأل المساعد</button>
+<section id="aiPanel" hidden aria-label="المساعد الذكي">
+  <div class="aih"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg> المساعد الذكي</b><span><button id="aiNew" title="محادثة جديدة" aria-label="محادثة جديدة">محادثة جديدة ↺</button><button id="aiClose" aria-label="إغلاق">×</button></span></div>
+  <div id="aiLog"><div class="aim bot">أهلاً! اكتب طلبك بأسلوبك، وسأبحث لك في المنشآت وأعرضها على الخريطة. ويمكنك متابعة البحث نفسه، مثلاً «والأرخص؟» أو «وماذا عن الأطفال؟».
+    <div class="aiexs"><button class="aiex">أريد نادي سباحة نسائياً قريباً مني</button><button class="aiex">أكاديمية كرة قدم للأطفال في حيّي</button><button class="aiex">نادٍ فيه مسبح وساونا بأقل من 400 ريال</button></div></div></div>
+  <form id="aiForm"><input id="aiIn" placeholder="اكتب سؤالك…" autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form>
+</section>
+<div id="busy" hidden role="status" aria-live="polite"><i class="spin"></i><span></span></div>
+<div id="toast" hidden role="status"></div>
+<div id="loading">جارٍ تحميل المنشآت…</div>
+<div class="legend"><span><i style="background:#0E6B4F"></i>أندية</span><span><i style="background:#B8541A"></i>أكاديميات</span><span><i style="background:#1F4E8C"></i>مراكز</span></div>
+</main>
+</div>
+
+<script>
+const LAYER_URL = "https://services9.arcgis.com/noXHGZ82Bb5FgsVc/arcgis/rest/services/MapSportsClubs_Hackathon/FeatureServer/0";
+const CAT = {1:{n:"أكاديمية",pl:"أكاديميات",c:"#B8541A"},2:{n:"نادٍ",pl:"أندية",c:"#0E6B4F"},3:{n:"مركز",pl:"مراكز",c:"#1F4E8C"},100:{n:"غير معروف",pl:"غير معروف",c:"#8A8F8C"}};
+const GEN = {1:"رجالية",2:"نسائية",100:"غير معرّف"};
+const S = { q:"", region:"", city:"", cat:null, gender:null, sport:"", age:"", needs:false, amen:[], me:null, sel:null, panel:"main", prev:"main" };
+// نافذة الترحيب: نطلب الموقع من المتصفح فقط بعد ما المستخدم يوافق
+const W = { ok:false, ready:false };
+window.APP_STATE = S; window.APP_ALL = () => ALL; window.APP_KM = (a,b) => km(a,b);
+window.APP_SELECT = id => select(id);
+window.APP_SHOW_IDS = (ids, label) => { S.hoodOnly = false; S.aiIds = new Set(ids); S.q = label; $("q").value = ""; renderSearch(); show("search"); };
+let dataReadyRes; const DATA_READY = new Promise(r => dataReadyRes = r);
+document.getElementById("wOk").onclick = () => { W.ok = true; S.locPending = true; document.getElementById("welcome").hidden = true; if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…"); };
+// مؤشر التحميل فوق الخريطة
+function busy(msg){ const b = document.getElementById("busy"); if (!msg) { b.hidden = true; return; } b.querySelector("span").textContent = msg; b.hidden = false; }
+function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 5000); }
+document.getElementById("wSkip").onclick = () => { document.getElementById("welcome").hidden = true; if (W.ready) render(); };
+let ALL = [], view, layer, lv, G = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cat = a => CAT[a.facilityCategory] || CAT[100];
+const fmt = n => n.toLocaleString("en-US");
+function km(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+const badName = n => !/[؀-ۿ]/.test((n||"").charAt(0));
+const byName = (x,y) => (badName(x.facilityName)-badName(y.facilityName)) || (x.facilityName||"").localeCompare(y.facilityName||"","ar");
+
+if (typeof require === "undefined") {
+  document.getElementById("loading").innerHTML = "تعذّر تحميل مكتبة الخرائط من js.arcgis.com.<br>نزّل الملف وافتحه في Chrome أو Edge مباشرة (وليس من معاينة الملفات)، وتأكد من الاتصال بالإنترنت.";
+  throw new Error("ArcGIS SDK not loaded");
+}
+require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView","esri/layers/FeatureLayer","esri/Graphic","esri/rest/route","esri/rest/support/RouteParameters","esri/rest/support/FeatureSet","esri/geometry/Extent"], (Map, Basemap, TileLayer, MapView, FeatureLayer, Graphic, route, RouteParameters, FeatureSet, Extent) => {
+  G.ext = o => new Extent(o);   // goTo محتاج Extent حقيقي، الكائن العادي {type:"extent"} مش بيحرّك الخريطة
+  const sym = c => ({type:"simple-marker",color:c,size:9,outline:{color:"#fff",width:1.2}});
+  layer = new FeatureLayer({ url: LAYER_URL, outFields:["*"],
+    renderer:{type:"unique-value",field:"facilityCategory",defaultSymbol:sym("#8A8F8C"),
+      uniqueValueInfos:[1,2,3].map(v=>({value:v,symbol:sym(CAT[v].c)}))} });
+  // طبقة حدود الأحياء (1): حدود خفيفة + أسماء الأحياء بلون داكن وهالة بيضاء
+  const districts = new FeatureLayer({ url: LAYER_URL.replace(/\/0$/, "/1"), outFields:["DISTRICTNAME_AR"], minScale:200000,
+    renderer:{type:"simple",symbol:{type:"simple-fill",color:[0,0,0,0],outline:{color:[60,70,65,0.35],width:0.7}}},
+    labelingInfo:[{ labelExpressionInfo:{ expression:"$feature.DISTRICTNAME_AR" }, labelPlacement:"always-horizontal", minScale:70000, maxScale:0, deconflictionStrategy:"static",
+      symbol:{ type:"text", color:"#22302A", haloColor:"#ffffff", haloSize:2, font:{ size:12, weight:"bold" } } }],
+    labelsVisible:true, popupEnabled:false });
+  view = new MapView({ container:"view",
+    map:new Map({ basemap:new Basemap({baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer"})]}), layers:[districts, layer] }),
+    center:[45,24], zoom:5, popupEnabled:false });
+  view.ui.remove("zoom");
+  // أسماء المنشآت على الخريطة: لمنشآت الحي المختار فقط، وتظهر لما نقرب على الحي
+  G.setLabels = ids => {
+    const list = ids ? [...ids] : [];
+    if (!list.length) { layer.labelsVisible = false; layer.labelingInfo = []; return; }
+    layer.labelingInfo = [{
+      where: "OBJECTID IN (" + list.join(",") + ")",
+      labelExpressionInfo: { expression: "$feature.facilityName" },
+      labelPlacement: "above-center", maxScale: 0, minScale: 80000, deconflictionStrategy: "static",
+      symbol: { type:"text", color:"#1C2421", haloColor:"#ffffff", haloSize:1.5, font:{ size:11, weight:"bold" } }
+    }];
+    layer.labelsVisible = true;
+  };
+  // أدوات الخريطة: حيّك، موقعي، تكبير/تصغير، قمر صناعي
+  const streetBase = view.map.basemap;
+  const satBase = new Basemap({ baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"})],
+    referenceLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer"})] });
+  $("cIn").onclick = () => view.goTo({ zoom: view.zoom + 1 }, {duration:250}).catch(()=>{});
+  $("cOut").onclick = () => view.goTo({ zoom: view.zoom - 1 }, {duration:250}).catch(()=>{});
+  $("cSat").onclick = () => { const sat = view.map.basemap !== satBase; view.map.basemap = sat ? satBase : streetBase; $("cSat").classList.toggle("on", sat); $("cSat").setAttribute("aria-pressed", sat); };
+  $("cHome").onclick = () => {
+    if (S.myDistGeom) view.goTo(S.myDistGeom.extent.clone().expand(1.3), {duration:700}).catch(()=>{});
+    else if (S.me) view.goTo({ center:[S.me.lon,S.me.lat], zoom:14 }, {duration:700}).catch(()=>{});
+    else view.goTo({ center:[45,24], zoom:5 }, {duration:700}).catch(()=>{});
+  };
+  $("cMe").onclick = async () => {
+    if (!S.me) { busy("جارٍ تحديد موقعك…"); const ok = await locate(); busy(null); if (!ok) return toast("لم نتمكن من تحديد موقعك. اسمح للمتصفح بالوصول للموقع."); G.drawMe(); }
+    view.goTo({ center:[S.me.lon,S.me.lat], zoom:16 }, {duration:700}).catch(()=>{});
+  };
+  view.whenLayerView(layer).then(v => { lv = v; applyMapFilter(); });
+  view.on("click", async e => {
+    const r = await view.hitTest(e, {include: layer});
+    if (r.results.length) return select(r.results[0].graphic.attributes.OBJECTID);
+    G.pickDistrict(e.mapPoint);
+  });
+  // الضغط على حي في الخريطة: زووم عليه + ملخص منشآته
+  G.pickDistrict = async (mp) => {
+    if (!mp || !W.ready) return;
+    let f = null;
+    try {
+      const r = await districts.queryFeatures({ geometry:mp, spatialRelationship:"intersects", outFields:["DISTRICTNAME_AR"], returnGeometry:true, outSpatialReference:{wkid:4326}, maxAllowableOffset:0.00005 });
+      f = r.features.find(x => x.geometry && x.geometry.type === "polygon") || null;
+    } catch (e) { f = null; }
+    if (!f) return;
+    const name = f.attributes.DISTRICTNAME_AR || "";
+    if (S.advOpen) $("advBtn").onclick();
+    if (S.panel !== "main") { S.aiIds = null; S.hoodOnly = false; S.q = ""; $("q").value = ""; show("main"); }
+    S.region = ""; S.city = "";
+    if (S.myDistName && name === S.myDistName) return setScope("hood");
+    const i = (S.nb||[]).findIndex(n => n.name === name);
+    if (i >= 0) return setScope("nb" + i);
+    busy("جارٍ تجهيز منشآت " + (name.startsWith("حي") ? "" : "حي ") + name + "…");
+    const ids = await layer.queryObjectIds({ geometry:f.geometry, spatialRelationship:"intersects" }).catch(() => []);
+    busy(null);
+    S.pick = { name, geom:f.geometry, ids:new Set(ids||[]),
+      g:new Graphic({ geometry:f.geometry, symbol:{type:"simple-fill",color:[14,107,79,0.08],outline:{color:[14,107,79,0.95],width:2.2}} }) };
+    setScope("pick");
+  };
+
+  // graphics helpers
+  G.drawMe = () => {
+    view.graphics.removeAll();
+    const selNb = (S.scope||"").startsWith("nb") && S.nb ? S.nb[+S.scope.slice(2)] : null;
+    if (selNb) view.graphics.add(selNb.g);
+    if (S.scope === "pick" && S.pick) view.graphics.add(S.pick.g);
+    if (S.myDist) view.graphics.add(S.myDist);
+    if (S.panel === "detail" && S.routeG) S.routeG.forEach(g => view.graphics.add(g));  // نحافظ على المسار لو اترسم قبل ما الحي يخلص تحميل
+    if (S.me) view.graphics.add(new Graphic({ geometry:{type:"point",longitude:S.me.lon,latitude:S.me.lat}, symbol:{type:"simple-marker",color:"#1F6FE0",size:14,outline:{color:"#fff",width:3}} }));
+  };
+  // أول ما الصفحة تفتح: نحدد موقع المستخدم ونعمل زووم على حيّه (طبقة حدود الأحياء رقم 1)
+  G.loadNear = async () => {
+    if (!S.myDistGeom) return;
+    const r = await districts.queryFeatures({ geometry:S.myDistGeom, spatialRelationship:"intersects", outFields:["DISTRICTNAME_AR"], returnGeometry:true, outSpatialReference:{wkid:4326}, maxAllowableOffset:0.00005 });
+    const cen = g => { const c = g.centroid || g.extent.center; return { lat:c.latitude ?? c.y, lon:c.longitude ?? c.x }; };
+    const nb = r.features.filter(f => f.geometry && f.geometry.type === "polygon" && f.attributes.DISTRICTNAME_AR !== S.myDistName)
+      .map(f => ({ name:f.attributes.DISTRICTNAME_AR, geom:f.geometry, d:km(S.me, cen(f.geometry)) }))
+      .sort((x,y) => x.d - y.d).slice(0, 3);
+    await Promise.all(nb.map(async n => { n.ids = new Set(await layer.queryObjectIds({ geometry:n.geom, spatialRelationship:"intersects" }).catch(() => [])); }));
+    nb.forEach(n => n.g = new Graphic({ geometry:n.geom, symbol:{type:"simple-fill",color:[184,84,26,0.07],outline:{color:[184,84,26,0.9],width:2,style:"dash"}} }));
+    S.nb = nb;
+  };
+  G.zoomScope = () => {
+    if (S.panel !== "main" && S.panel !== "search") return;
+    const n = (S.scope||"").startsWith("nb") ? S.nb && S.nb[+S.scope.slice(2)] : S.scope === "pick" ? S.pick : null;
+    const ext = n ? n.geom.extent : S.scope === "hood" && S.myDistGeom ? S.myDistGeom.extent : null;
+    if (ext) view.goTo(ext.clone().expand(1.3), {duration:800}).catch(()=>{});
+    else if (S.scope === "all") view.goTo({ center:[45,24], zoom:5 }, {duration:800}).catch(()=>{});
+  };
+  G.homeZoom = async () => {
+    if (G.homeBusy) return; G.homeBusy = true;
+    try {
+      busy("جارٍ تحديد موقعك…");
+      const ok = await locate();
+      if (!ok) { busy(null); toast("لم نتمكن من تحديد موقعك. يمكنك التصفح أو الضغط على «الأقرب لي» لاحقاً."); return; }
+      G.drawMe(); view.goTo({ center:[S.me.lon,S.me.lat], zoom:13 }, {duration:600}).catch(()=>{});
+      busy("جارٍ تحديد الحي…");
+      let d = null;
+      try {
+        const r = await districts.queryFeatures({ geometry: pt(S.me.lon, S.me.lat), spatialRelationship:"intersects", outFields:["DISTRICTNAME_AR"], returnGeometry:true, outSpatialReference:{wkid:4326}, maxAllowableOffset:0.00005 });
+        d = r.features.find(f => f.geometry && f.geometry.type === "polygon") || null;
+      } catch (e) { d = null; }
+      S.myDist = d ? new Graphic({ geometry:d.geometry, symbol:{type:"simple-fill",color:[31,111,224,0.06],outline:{color:[31,111,224,0.9],width:2,style:"dash"}} }) : null;
+      S.myDistName = d && d.attributes.DISTRICTNAME_AR || "";
+      S.myDistGeom = d ? d.geometry : null; S.nb = null; S.scope = d ? "hood" : "all";
+      G.drawMe();
+      if (S.panel === "main" || S.panel === "search") {
+        if (d) view.goTo(d.geometry.extent.clone().expand(1.3), {duration:900}).catch(()=>{});
+        else view.goTo({ center:[S.me.lon,S.me.lat], zoom:14 }, {duration:900}).catch(()=>{});
+      }
+      busy(d ? "جارٍ تجهيز منشآت " + (S.myDistName.startsWith("حي") ? "" : "حي ") + S.myDistName + "…" : "جارٍ تجهيز المنشآت القريبة…");
+      S.hoodIds = null;
+      const idsP = d ? layer.queryObjectIds({ geometry:d.geometry, spatialRelationship:"intersects" }).catch(() => null) : Promise.resolve(null);
+      const [ids] = await Promise.all([idsP, DATA_READY]);
+      S.hoodIds = ids ? new Set(ids) : null;
+      renderHood(); render(); if (S.q) renderSearch();
+      busy(null);
+      if (d) G.loadNear().then(() => { renderHood(); render(); }).catch(() => {});
+    } finally { G.homeBusy = false; S.locPending = false; if (W.ready) render(); }
+  };
+  if (W.ok) G.homeZoom();  // لو المستخدم وافق قبل ما مكتبة الخرائط تخلص تحميل
+  const ROUTE_URL = "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World";
+  const pt = (lon,lat) => ({type:"point",longitude:lon,latitude:lat,spatialReference:{wkid:4326}});
+  async function getRoute(a){
+    const key = ((window.APP_CONFIG||{}).ARCGIS_API_KEY||"").trim();
+    if (key) {
+      try {
+        const params = new RouteParameters({ stops:new FeatureSet({features:[new Graphic({geometry:pt(S.me.lon,S.me.lat)}), new Graphic({geometry:pt(a.lon,a.lat)})]}),
+          returnDirections:false, returnRoutes:true, outSpatialReference:{wkid:4326} });
+        const r = await route.solve(ROUTE_URL, params, { query:{ token:key } });
+        const rr = r.routeResults[0].route;
+        return { geom:rr.geometry, km:rr.attributes.Total_Kilometers, min:rr.attributes.Total_TravelTime, src:"ArcGIS" };
+      } catch (e) { console.warn("ArcGIS route failed", e); }
+    }
+    try {
+      const j = await (await fetch(`https://router.project-osrm.org/route/v1/driving/${S.me.lon},${S.me.lat};${a.lon},${a.lat}?overview=full&geometries=geojson`)).json();
+      if (j.code === "Ok") { const R = j.routes[0]; return { geom:{type:"polyline",paths:[R.geometry.coordinates],spatialReference:{wkid:4326}}, km:R.distance/1000, min:R.duration/60, src:"OSRM" }; }
+    } catch (e) { console.warn("OSRM route failed", e); }
+    return null;
+  }
+  G.route = async (a) => {
+    S.routeG = [new Graphic({ geometry:pt(a.lon,a.lat), symbol:{type:"simple-marker",color:cat(a).c,size:18,outline:{color:"#fff",width:3}} })];
+    G.drawMe();
+    if (!S.me) { view.goTo({ center:[a.lon,a.lat], zoom:15 }, {duration:700}).catch(()=>{}); return; }
+    setRouteInfo("جارٍ حساب المسار بالسيارة…");
+    const id = a.OBJECTID;
+    const r = await getRoute(a);
+    if (S.sel !== id) return;
+    let line;
+    if (r) {
+      line = new Graphic({ geometry:r.geom, symbol:{type:"simple-line",color:[31,78,140,0.95],width:5} });
+      const h = Math.floor(r.min/60), m = Math.round(r.min%60);
+      setRouteInfo(`بالسيارة: ${r.km.toFixed(1)} كم · ${h ? h + " ساعة " : ""}${m} دقيقة`);
+    } else {
+      line = new Graphic({ geometry:{type:"polyline",paths:[[[S.me.lon,S.me.lat],[a.lon,a.lat]]],spatialReference:{wkid:4326}}, symbol:{type:"simple-line",color:[31,78,140,0.9],width:3,style:"short-dash"} });
+      setRouteInfo(`تعذّر حساب المسار. المسافة بخط مستقيم: ${km(S.me,a).toFixed(1)} كم`);
+    }
+    S.routeG = [line].concat(S.routeG);
+    G.drawMe();
+    view.goTo({ target:line.geometry.extent.clone().expand(1.4) }, {duration:700}).catch(()=>{});
+  };
+  G.zoomTo = (a) => view.goTo({ center:[a.lon,a.lat], zoom:16 }, {duration:600}).catch(()=>{});
+  G.clear = () => { S.routeG = null; G.drawMe(); };
+
+  loadAll().then(() => { $("loading").style.display = "none"; initFilters(); render(); W.ready = true; dataReadyRes(); openFromHash(); })
+    .catch(err => { $("loading").textContent = "تعذّر تحميل البيانات: " + err.message; });
+
+  async function loadAll(){
+    const page = 2000; let start = 0;
+    while (true) {
+      const r = await layer.queryFeatures({ where:"1=1", outFields:["OBJECTID","facilityName","facilityCategory","facilityGender","regionName","cityName","governorateName","districtName","streetName","licenseNumber"], returnGeometry:true, start, num:page });
+      r.features.forEach(f => { const a = f.attributes; a.lat = f.geometry.latitude; a.lon = f.geometry.longitude; ALL.push(a); });
+      if (r.features.length < page) break; start += page;
+    }
+  }
+});
+
+// فتح منشأة مباشرة من رابط لوحة المؤشرات (index.html#fac=رقم)
+function openFromHash(){
+  const m = location.hash.match(/fac=(\d+)/); if (!m) return;
+  const id = +m[1]; if (!ALL.some(a => a.OBJECTID === id)) return;
+  $("welcome").hidden = true; S.locPending = false; select(id);
+}
+function locate(){
+  return new Promise(res => {
+    if (S.me) return res(true);
+    if (!navigator.geolocation) return res(false);
+    navigator.geolocation.getCurrentPosition(p => { S.me = {lat:p.coords.latitude, lon:p.coords.longitude}; res(true); }, () => res(false), {timeout:15000, maximumAge:300000, enableHighAccuracy:false});
+  });
+}
+
+function chips(el, opts, key){
+  el.innerHTML = "";
+  opts.forEach(([v,l]) => { const b = document.createElement("button"); b.className = "chip" + (S[key]===v ? " on" : ""); b.textContent = l;
+    b.onclick = () => { S[key] = v; chips(el, opts, key); render(); }; el.appendChild(b); });
+}
+function initFilters(){
+  buildAdv();
+  $("advBtn").onclick = () => {
+    const open = $("adv").hidden; S.advOpen = open;
+    $("adv").hidden = !open; $("advBtn").classList.toggle("on", open); $("advBtn").setAttribute("aria-expanded", open);
+    if (open) { $("adv").classList.remove("done"); $("aSum").hidden = true; advDefaults(); if (S.panel !== "main") { S.aiIds = null; S.hoodOnly = false; S.q = ""; $("q").value = ""; show("main"); } }
+    else S.advQ = null;
+    $("hood").hidden = open || !(S.me || S.pick) || S.panel === "detail";
+    if (!open && G.drawMe) G.drawMe();
+    render(); if (!open && G.zoomScope) G.zoomScope();
+  };
+  $("q").oninput = e => { S.aiIds = null; S.hoodOnly = false; S.q = e.target.value.trim(); if (S.q) { renderSearch(); show("search"); } else show("main"); };
+  $("backSearch").onclick = () => { S.aiIds = null; S.hoodOnly = false; setTimeout(renderHood); S.q = ""; $("q").value = ""; show("main"); };
+  $("near").onclick = async () => {
+    $("near").textContent = "جارٍ التحديد…";
+    const ok = await locate();
+    $("near").textContent = "الأقرب لي";
+    if (!ok) return $("count").textContent = "لم نتمكن من تحديد موقعك. اسمح للمتصفح بالوصول للموقع.";
+    G.drawMe(); view.goTo({center:[S.me.lon,S.me.lat], zoom:12}).catch(()=>{});
+    if (S.panel === "detail") show("main");
+    render(); if (S.q) renderSearch();
+  };
+}
+function fillCities(){
+  const sel = $("city"); sel.length = 1;
+  if (!S.region) return;
+  [...new Set(ALL.filter(a=>a.regionName===S.region).map(a=>a.cityName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar")).forEach(c => sel.add(new Option(c,c)));
+}
+
+// panels: main | search | detail
+// ملخص الحي تحت مربع البحث
+function countAr(n, k){
+  const F = {1:["أكاديمية واحدة","أكاديميتان","أكاديميات","أكاديمية"],2:["نادٍ واحد","ناديان","أندية","ناديًا"],3:["مركز واحد","مركزان","مراكز","مركزًا"],100:["منشأة واحدة","منشأتان","منشآت","منشأة"]}[k];
+  return n === 1 ? F[0] : n === 2 ? F[1] : n + " " + (n <= 10 ? F[2] : F[3]);
+}
+const HOOD_F = {
+  all:  ["كل المنشآت", a => true],
+  c2:   ["الأندية", a => a.facilityCategory == 2],
+  c1:   ["الأكاديميات", a => a.facilityCategory == 1],
+  c3:   ["المراكز", a => a.facilityCategory == 3],
+  c100: ["غير مصنّفة", a => !CAT[a.facilityCategory] || a.facilityCategory == 100],
+  men:  ["المنشآت الرجالية", a => a.facilityGender == 1],
+  women:["المنشآت النسائية", a => a.facilityGender == 2],
+  kids: ["منشآت الأطفال", a => dummyFor(a).ages.includes("أطفال")],
+  needs:["المهيأة لذوي الإعاقة", a => !!dummyFor(a).needs]
+};
+function renderHood(){
+  const el = $("hood");
+  if (!S.me && !S.pick) { el.hidden = true; return; }
+  const pre = x => (x||"").startsWith("حي") ? x : "حي " + x;
+  const norm = s => (s||"").replace(/^حي\s*|^حى\s*/,"").trim();
+  const myNm = S.myDistName ? pre(S.myDistName) : "";
+  const own = !myNm ? [] : S.hoodIds ? ALL.filter(a => S.hoodIds.has(a.OBJECTID)) : ALL.filter(a => norm(a.districtName) === norm(S.myDistName));
+  S.hoodSet = new Set(own.map(a => a.OBJECTID));
+  const isPick = S.scope === "pick" && !!S.pick;
+  const selNb = isPick ? S.pick : (S.scope||"").startsWith("nb") && S.nb ? S.nb[+S.scope.slice(2)] : null;
+  const nm = selNb ? pre(selNb.name) : myNm;
+  const inHood = selNb ? ALL.filter(a => selNb.ids.has(a.OBJECTID)) : own;
+  S.curSet = new Set(inHood.map(a => a.OBJECTID)); S.curName = nm;
+  if (G.setLabels) G.setLabels(S.scope === "all" || (!myNm && !isPick) ? null : S.curSet);
+  const nearest = S.me && ALL.slice().sort((x,y) => km(S.me,x) - km(S.me,y))[0];
+  const n = k => inHood.filter(HOOD_F[k][1]).length;
+  const chip = (k, label) => { const c = n(k); return c ? `<button class="hc${S.hoodOnly && S.hoodF===k ? " on" : ""}" data-f="${k}"><b>${c}</b>${label}</button>` : ""; };
+  const catLbl = {2:["نادٍ","أندية"],1:["أكاديمية","أكاديميات"],3:["مركز","مراكز"],100:["غير مصنّفة","غير مصنّفة"]};
+  const sc = S.scope || "hood";
+  let html = "";
+  const pickChip = S.pick ? `<button class="dchip pick${isPick?" on":""}" data-s="pick">🗺️ ${esc(pre(S.pick.name))}</button>` : "";
+  if (!myNm && isPick) html += `<div class="dchips">${pickChip}</div>`;
+  if (myNm) html += `<div class="dchips">${pickChip}<button class="dchip${sc==="hood"?" on":""}" data-s="hood">📍 ${esc(myNm)}</button>${(S.nb||[]).map((x,i) => `<button class="dchip${sc==="nb"+i?" on":""}" data-s="nb${i}">${esc(pre(x.name))}</button>`).join("")}</div>`;
+  else if (!isPick) html += `<div class="hh"><span>📍 موقعك الحالي</span></div><div>لم نتمكن من تحديد الحي، لكن نعرض لك الأقرب لموقعك.</div>`;
+  const has = myNm || isPick;
+  if (myNm && sc === "all") html += `<div>تعرض القائمة كل المنشآت في المملكة (${fmt(ALL.length)}).</div>`;
+  else if (has && !inHood.length) html += `<div>لا توجد منشآت مسجلة في ${esc(nm)} حتى الآن.</div>`;
+  else if (has) html += `<div class="hmsg">${isPick ? `هذه معلومات عن المنشآت الرياضية في <b>${esc(nm)}</b> 👇` : selNb ? `هذه معلومات عن المنشآت الرياضية في <b>${esc(nm)}</b> المجاور لحيّك 👇` : `موقعك الحالي في <b>${esc(nm)}</b>، وهذه معلومات عن منشآته الرياضية 👇`}</div>
+    <div class="hn">${chip("all","عرض الكل")}${[2,1,3,100].map(k => chip("c"+k, n("c"+k) === 1 ? catLbl[k][0] : catLbl[k][1])).join("")}</div>
+    <div class="hn">${chip("men","رجالية")}${chip("women","نسائية")}${chip("kids","للأطفال")}${chip("needs","ذوي الإعاقة")}</div>`;
+  if (nearest) html += `<button class="near" id="hoodNear">الأقرب لك: <b>${esc(nearest.facilityName||"بدون اسم")}</b> (${km(S.me,nearest).toFixed(1)} كم)</button>`;
+  el.innerHTML = html; el.hidden = S.panel === "detail" || !!S.advOpen;
+  if ($("hoodNear")) $("hoodNear").onclick = () => select(nearest.OBJECTID);
+  el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { if (S.panel === "search") { S.aiIds = null; S.hoodOnly = false; S.q = ""; $("q").value = ""; show("main"); } setScope(b.dataset.s); });
+  const on = el.querySelector(".dchip.on"); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
+  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    const k = b.dataset.f;
+    if (S.hoodOnly && S.hoodF === k && S.panel === "search") { S.hoodOnly = false; S.q = ""; $("q").value = ""; show("main"); renderHood(); return; }
+    S.aiIds = null; S.hoodOnly = true; S.hoodF = k; S.q = HOOD_F[k][0]; $("q").value = "";
+    renderSearch(); show("search"); renderHood();
+  });
+}
+// ===== البحث المتقدم (كروت بأيقونات) =====
+const ADV = { city:"", dist:"", range:"dist", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
+const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف تبديل":"🚿","ساونا":"🧖","كافتيريا":"☕","واي فاي":"📶","مدرب شخصي":"🧑‍🏫","حصص جماعية":"👥","برامج غذائية":"🥗","تدريب نسائي":"💪"};
+const normD = s => (s||"").replace(/^حي\s*|^حى\s*/,"").replace(/[ىي]/g,"ي").trim();
+function acard(label, icon, on, attrs){ return `<button class="acard${on?" on":""}" ${attrs}>${icon ? `<span class="ai">${icon}</span>` : ""}${label}</button>`; }
+function userCity(){
+  const pool = S.hoodSet && S.hoodSet.size ? ALL.filter(a => S.hoodSet.has(a.OBJECTID)) : (S.me ? ALL.slice().sort((x,y)=>km(S.me,x)-km(S.me,y)).slice(0,5) : []);
+  const c = {}; pool.forEach(a => { if (a.cityName) c[a.cityName] = (c[a.cityName]||0) + 1; });
+  return Object.keys(c).sort((x,y)=>c[y]-c[x])[0] || "";
+}
+function fillDists(){
+  // الحي الحالي أولاً، ثم الأقرب فالأقرب (بمتوسط مواقع منشآت كل حي)
+  const C = {};
+  ALL.forEach(a => { if (!a.districtName || (ADV.city && a.cityName !== ADV.city)) return; const c = C[a.districtName] || (C[a.districtName] = {lat:0, lon:0, n:0}); if (a.lat != null) { c.lat += a.lat; c.lon += a.lon; c.n++; } });
+  const dk = d => { const c = C[d]; return S.me && c.n ? km(S.me, {lat:c.lat/c.n, lon:c.lon/c.n}) : Infinity; };
+  const mine = d => S.myDistName && normD(d) === normD(S.myDistName) ? 0 : 1;
+  const ds = Object.keys(C).sort((a,b) => (mine(a) - mine(b)) || (dk(a) - dk(b)) || a.localeCompare(b,"ar"));
+  $("aDist").innerHTML = `<option value="">كل الأحياء</option>` + ds.map(d => `<option value="${esc(d)}">${esc(d.startsWith("حي")?d:"حي "+d)}</option>`).join("");
+  if (ADV.dist && !ds.includes(ADV.dist)) ADV.dist = "";
+  $("aDist").value = ADV.dist;
+}
+// مدينة وحي المستخدم بأسماء الطبقة
+function myPlace(){
+  const city = userCity(); let dist = "";
+  if (S.myDistName) { const ds = new Set(ALL.filter(a => !city || a.cityName === city).map(a => a.districtName).filter(Boolean)); dist = [...ds].find(d => normD(d) === normD(S.myDistName)) || ""; }
+  return { city, dist };
+}
+function advDefaults(){
+  if (ADV.inited) return; ADV.inited = true;
+  ADV.city = userCity();
+  $("aCity").value = ADV.city; fillDists();
+  if (S.myDistName) { const opt = [...$("aDist").options].find(o => o.value && normD(o.value) === normD(S.myDistName)); if (opt) ADV.dist = opt.value; }
+  $("aDist").value = ADV.dist;
+  paintAdv();
+}
+function paintAdv(){
+  $("aRange").innerHTML = [["dist","الحي فقط"],["nb","مع المجاورة"],["city","المدينة"],["custom","اختيار محدد"]].map(([v,l]) => acard(l,"",ADV.range===v,`data-k="range" data-v="${v}"`)).join("");
+  $("aPlace").hidden = ADV.range !== "custom";
+  $("aSector").innerHTML = acard("حكومي","",ADV.sector==="gov",'data-k="sector" data-v="gov"') + acard("قطاع خاص","",ADV.sector==="priv",'data-k="sector" data-v="priv"');
+  $("aGovWrap").hidden = ADV.sector !== "gov"; $("aPrivWrap").hidden = ADV.sector !== "priv";
+  $("aGov").innerHTML = acard("ذوو الإعاقة","",ADV.gov==="needs",'data-k="gov" data-v="needs"') + acard("الأصحاء","",ADV.gov==="healthy",'data-k="gov" data-v="healthy"');
+  $("aCat").innerHTML = [[1,"أكاديميات","🎓"],[2,"أندية","🏆"],[3,"مراكز","🏋️"]].map(([v,l,i]) => acard(l,"",ADV.cat===v,`data-k="cat" data-v="${v}"`)).join("");
+  $("aWho").innerHTML = acard("رجال","",ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء","",ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال","",ADV.kids,'data-k="kids" data-v="1"');
+  const SP = [...new Set(ALL.flatMap(a => dummyFor(a).sports))].sort((a,b)=>a.localeCompare(b,"ar"));
+  $("aSports").innerHTML = SP.map(x => acard(esc(x), sportIcon(x,16), ADV.sports.has(x), `data-k="sports" data-v="${esc(x)}"`)).join("");
+  $("aAmen").innerHTML = Object.keys(AMEN_IC).map(x => acard(x, "", ADV.amen.has(x), `data-k="amen" data-v="${x}"`)).join("");
+  $("adv").querySelectorAll(".acard").forEach(b => b.onclick = () => {
+    const k = b.dataset.k, v = b.dataset.v;
+    if (k === "sports" || k === "amen") { ADV[k].has(v) ? ADV[k].delete(v) : ADV[k].add(v); }
+    else if (k === "kids") ADV.kids = !ADV.kids;
+    else if (k === "range") ADV.range = v;
+    else { const val = (k === "cat" || k === "gender") ? +v : v; ADV[k] = ADV[k] === val ? (k==="cat"||k==="gender" ? null : "") : val;
+      if (k === "sector") { ADV.gov = ""; ADV.cat = null; } }
+    paintAdv();
+  });
+}
+function buildAdv(){
+  const cities = [...new Set(ALL.map(a => a.cityName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ar"));
+  $("aCity").innerHTML = `<option value="">كل المدن</option>` + cities.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  $("aCity").onchange = e => { ADV.city = e.target.value; ADV.dist = ""; fillDists(); };
+  $("aDist").onchange = e => { ADV.dist = e.target.value; };
+  fillDists(); paintAdv();
+  $("aGo").onclick = () => {
+    const q = JSON.parse(JSON.stringify({ ...ADV, sports:[...ADV.sports], amen:[...ADV.amen] }));
+    if (q.range === "custom") q.range = q.dist ? "dist" : "city";   // اختيار محدد: المدينة/الحي من القوائم
+    else { const m = myPlace(); q.city = m.city; q.dist = m.dist; q.mine = !!S.myDistName; } // النطاقات الثلاثة الأولى: حيّ المستخدم ومدينته
+    S.advQ = q; advArea(q); render(true);
+    // نطوي النموذج عشان النتائج تاخد المساحة
+    const RL = {dist:"الحي فقط", nb:"الحي والمجاورة", city:"كامل المدينة"};
+    const parts = [ADV.range === "custom" ? (ADV.dist ? "حي " + normD(ADV.dist) : ADV.city || "كل المدن") : RL[ADV.range]];
+    if (q.sector) parts.push(q.sector === "gov" ? "حكومي" : "خاص");
+    if (q.cat !== null) parts.push({1:"أكاديميات",2:"أندية",3:"مراكز"}[q.cat]);
+    if (q.gender !== null) parts.push(q.gender === 1 ? "رجال" : "نساء");
+    if (q.kids) parts.push("أطفال");
+    if (q.sports.length) parts.push(q.sports.length === 1 ? q.sports[0] : q.sports.length + " رياضات");
+    if (q.amen.length) parts.push(q.amen.length + " مرافق");
+    $("aSumT").innerHTML = "<b>البحث:</b> " + parts.map(esc).join(" · ");
+    $("aSum").hidden = false; $("adv").classList.add("done");
+  };
+  $("aEdit").onclick = () => { $("adv").classList.remove("done"); $("aSum").hidden = true; };
+  $("aReset").onclick = () => { Object.assign(ADV, { range:"dist", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
+}
+// مراكز الأحياء (متوسط مواقع منشآتها) داخل المدينة
+function distCenters(city){
+  const C = {};
+  ALL.forEach(a => { if (!a.districtName || (city && a.cityName !== city) || a.lat == null) return; const k = normD(a.districtName); const c = C[k] || (C[k] = {lat:0, lon:0, n:0}); c.lat += a.lat; c.lon += a.lon; c.n++; });
+  Object.values(C).forEach(c => { c.lat /= c.n; c.lon /= c.n; });
+  return C;
+}
+// نطاق البحث: الحي فقط / الحي والمجاورة / كامل المدينة
+function advArea(q){
+  q.area = null; q.center = null;
+  if (q.range === "city") return;
+  const hood = q.mine && S.hoodSet && S.hoodSet.size ? S.hoodSet : null;   // حدود حيّ المستخدم الحقيقية
+  if (hood && q.range === "dist") { q.area = new Set(hood); }
+  if (hood && q.range === "nb" && S.nb && S.nb.length) { q.area = new Set([...hood, ...S.nb.flatMap(n => [...n.ids])]); }
+  if (hood && !q.dist) { const xs = ALL.filter(a => hood.has(a.OBJECTID)); if (xs.length) q.center = { lat:xs.reduce((s,a)=>s+a.lat,0)/xs.length, lon:xs.reduce((s,a)=>s+a.lon,0)/xs.length }; }
+  if (q.area && (q.range === "dist" || !q.dist)) return;
+  if (!q.dist) return;
+  const C = distCenters(q.city), me = normD(q.dist);
+  q.center = C[me] || null;
+  if (q.range !== "nb") return;
+  if (S.myDistName && me === normD(S.myDistName) && S.nb && S.nb.length) {
+    // حي المستخدم: نفس الأحياء المجاورة اللي ظاهرة في البطاقات (حدود حقيقية)
+    q.area = new Set([...(S.hoodSet || []), ...S.nb.flatMap(n => [...n.ids])]);
+    if (!S.hoodSet || !S.hoodSet.size) ALL.forEach(a => { if (normD(a.districtName) === me) q.area.add(a.OBJECTID); });
+    return;
+  }
+  // حي آخر: أقرب 3 أحياء له في نفس المدينة
+  const near = q.center ? Object.keys(C).filter(k => k !== me).sort((x,y) => km(q.center, C[x]) - km(q.center, C[y])).slice(0, 3) : [];
+  const names = new Set([me, ...near]);
+  q.area = new Set(ALL.filter(a => (!q.city || a.cityName === q.city) && names.has(normD(a.districtName))).map(a => a.OBJECTID));
+}
+function advMatch(a, q){
+  if (q.city && a.cityName !== q.city) return false;
+  if ((q.dist || q.area) && q.range !== "city") {
+    if (q.area) { if (!q.area.has(a.OBJECTID)) return false; }
+    else if (normD(a.districtName) !== normD(q.dist)) return false;
+  }
+  if (q.sector === "gov") return false;           // لا توجد بيانات أندية حكومية في الطبقة الحالية
+  if (q.cat !== null && a.facilityCategory !== q.cat) return false;
+  if (q.gender !== null && a.facilityGender !== q.gender) return false;
+  const D = dummyFor(a);
+  if (q.kids && !D.ages.includes("أطفال")) return false;
+  if (q.sports.length && !q.sports.some(x => D.sports.includes(x))) return false;
+  if (q.amen.length && !q.amen.every(x => D.amenities.includes(x) || D.services.includes(x))) return false;
+  return true;
+}
+function show(p){
+  if (p !== "detail") { S.sel = null; if (G.clear) G.clear(); }
+  S.panel = p;
+  if (S.me || S.pick) $("hood").hidden = p === "detail" || !!S.advOpen;
+  $("mainPanel").hidden = p !== "main"; $("searchPanel").hidden = p !== "search"; $("detailPanel").hidden = p !== "detail";
+  applyMapFilter();
+}
+let MAIN_IDS = null, SEARCH_IDS = null;
+function applyMapFilter(){
+  if (!lv) return;
+  // في شباك النادي: نفضل على نفس فلتر القائمة اللي جينا منها (الحي أو نتيجة البحث)، مع ضمان ظهور النادي المختار
+  const from = S.panel === "detail" ? S.prev : S.panel;
+  let ids = from === "search" ? (SEARCH_IDS || []) : MAIN_IDS;
+  if (ids && S.panel === "detail" && S.sel != null && !ids.includes(S.sel)) ids = ids.concat(S.sel);
+  lv.filter = ids ? { objectIds: ids } : null;
+}
+function sortRes(res){
+  if (S.me) { res.forEach(a => a._d = km(S.me, a)); res.sort((x,y)=>x._d-y._d); }
+  else res.sort(byName);
+  return res;
+}
+function cards(res, limit){
+  const shown = res.slice(0, limit);
+  return shown.map(a => `
+    <button class="card" data-id="${a.OBJECTID}">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.facilityName||"بدون اسم")}</b>${S.me?`<span class="sub">${km(S.me,a).toFixed(1)} كم</span>`:""}</div>
+        <div class="sub">${esc([a.districtName,a.cityName].filter(Boolean).join("، "))} · ${esc(dummyFor(a).sports.join("، "))}</div>
+        <div class="tags"><span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
+      </div>
+    </button>`).join("")
+    + (res.length>limit ? `<div class="note" style="text-align:center;padding:8px">يُعرض أول ${limit} نتيجة من ${fmt(res.length)}.</div>` : "")
+    + (res.length===0 ? `<div class="note" style="text-align:center;padding:20px">لا توجد نتائج.</div>` : "");
+}
+function bindCards(el){ el.querySelectorAll(".card").forEach(b => b.onclick = () => select(+b.dataset.id)); }
+
+let zoomTimer;
+function setScope(s){
+  S.scope = s; if (G.drawMe) G.drawMe(); renderHood(); render();
+  if (G.zoomScope) G.zoomScope();
+}
+function nAdvPre(){ return [S.region, S.city, S.cat, S.gender, S.sport, S.age].filter(v => v !== "" && v != null).length + (S.needs?1:0) + S.amen.length; }
+function scopeSet(){
+  if (S.region || S.city || !S.scope || S.scope === "all") return null;
+  if (S.scope === "pick") return S.pick ? S.pick.ids : null;
+  if (S.scope.startsWith("nb")) { const n = S.nb && S.nb[+S.scope.slice(2)]; return n ? n.ids : null; }
+  return S.hoodSet && S.hoodSet.size ? S.hoodSet : null;
+}
+function renderAdv(zoom){
+  const q = S.advQ;
+  $("mainMeta").hidden = false; $("list").hidden = false;
+  if (!q) { $("count").textContent = "اختر ما يناسبك ثم اضغط «بحث»"; $("sortNote").textContent = ""; $("list").innerHTML = ""; $("advN").hidden = true; return; }
+  let res = ALL.filter(a => advMatch(a, q));
+  if (S.me) res = sortRes(res);
+  else if (q.center) { res.forEach(a => a._d = km(q.center, a)); res.sort((x,y) => x._d - y._d); }
+  else res = sortRes(res);
+  const n = (q.sector?1:0) + (q.gov?1:0) + (q.cat!==null?1:0) + (q.gender!==null?1:0) + (q.kids?1:0) + q.sports.length + q.amen.length;
+  $("advN").textContent = n; $("advN").hidden = !n;
+  $("count").textContent = `نتائج البحث: ${fmt(res.length)} منشأة`;
+  $("sortNote").textContent = S.me ? "مرتبة بالأقرب لموقعك" : q.center ? "مرتبة بالأقرب لوسط الحي" : "";
+  MAIN_IDS = res.map(a => a.OBJECTID); applyMapFilter();
+  $("list").innerHTML = (q.sector === "gov" ? `<div class="soon" style="margin:0 0 8px">بيانات الأندية الحكومية (ومنها أندية ذوي الإعاقة) لم تُضف إلى الطبقة بعد، وستظهر هنا عند دمج بيانات الوزارة.</div>` : "") + cards(res, 60);
+  bindCards($("list"));
+  if (zoom && res.length && view) { const xs = res.map(a=>a.lon), ys = res.map(a=>a.lat);
+    view.goTo({ target:G.ext({xmin:Math.min(...xs)-.01,ymin:Math.min(...ys)-.01,xmax:Math.max(...xs)+.01,ymax:Math.max(...ys)+.01,spatialReference:{wkid:4326}}) }, {duration:700}).catch(()=>{}); }
+}
+function render(zoom){
+  if (S.advOpen) return renderAdv(zoom);
+  const sc = scopeSet();
+  const res = sortRes(ALL.filter(a => (!sc || sc.has(a.OBJECTID)) &&
+    (!S.region || a.regionName===S.region) && (!S.city || a.cityName===S.city) &&
+    (S.cat===null || a.facilityCategory===S.cat) && (S.gender===null || a.facilityGender===S.gender) &&
+    (!S.sport || dummyFor(a).sports.includes(S.sport)) && (!S.age || dummyFor(a).ages.includes(S.age)) && (!S.needs || dummyFor(a).needs) &&
+    S.amen.every(x => dummyFor(a).amenities.includes(x) || dummyFor(a).services.includes(x))));
+  $("sortNote").textContent = S.me ? "مرتبة بالأقرب لموقعك" : "مرتبة حسب الاسم";
+  const dn = S.myDistName ? (S.myDistName.startsWith("حي") ? S.myDistName : "حي " + S.myDistName) : "";
+  $("count").textContent = fmt(res.length) + " منشأة" + (sc && S.curName && !nAdvPre() ? " في " + S.curName : "");
+  const pending = !$("welcome").hidden || S.locPending;  // لسه بنحدد الموقع: منعرضش القائمة علشان متظهرش وتختفي
+  const quiet = pending;   // قائمة منشآت الحي تظهر مباشرة تحت بطاقة الحي
+  $("mainMeta").hidden = quiet; $("list").hidden = quiet;
+  const nAdv = [S.region, S.city, S.cat, S.gender, S.sport, S.age].filter(v => v !== "" && v != null).length + (S.needs?1:0) + S.amen.length;
+  $("advN").textContent = nAdv; $("advN").hidden = !nAdv;
+  const all = res.length === ALL.length;
+  MAIN_IDS = all ? null : res.map(a=>a.OBJECTID);
+  applyMapFilter();
+  $("list").innerHTML = cards(res, 60); bindCards($("list"));
+  clearTimeout(zoomTimer);
+  if (!S.me && res.length && !all && view && S.panel==="main") zoomTimer = setTimeout(() => {
+    const xs = res.map(a=>a.lon), ys = res.map(a=>a.lat);
+    view.goTo({ target:G.ext({xmin:Math.min(...xs)-.02,ymin:Math.min(...ys)-.02,xmax:Math.max(...xs)+.02,ymax:Math.max(...ys)+.02,spatialReference:{wkid:4326}}) }).catch(()=>{});
+  }, 400);
+}
+function renderSearch(){
+  const q = S.q;
+  if (S.aiIds) {
+    const res = sortRes(ALL.filter(a => S.aiIds.has(a.OBJECTID)));
+    SEARCH_IDS = res.map(a=>a.OBJECTID);
+    $("sCount").textContent = `${S.q}: ${fmt(res.length)}`;
+    $("sList").innerHTML = cards(res, 50); bindCards($("sList")); applyMapFilter();
+    if (res.length && view) { const xs = res.map(a=>a.lon), ys = res.map(a=>a.lat);
+      view.goTo({ target:G.ext({xmin:Math.min(...xs)-.01,ymin:Math.min(...ys)-.01,xmax:Math.max(...xs)+.01,ymax:Math.max(...ys)+.01,spatialReference:{wkid:4326}}) }, {duration:700}).catch(()=>{}); }
+    return;
+  }
+  const hood = S.hoodOnly && S.curSet;
+  const hf = (HOOD_F[S.hoodF] || HOOD_F.all)[1];
+  const res = sortRes(hood ? ALL.filter(a => S.curSet.has(a.OBJECTID) && hf(a)) : ALL.filter(a => (a.facilityName||"").includes(q) || (a.districtName||"").includes(q) || (a.cityName||"").includes(q) || dummyFor(a).sports.some(x => x.includes(q))));
+  SEARCH_IDS = res.map(a=>a.OBJECTID);
+  $("sCount").textContent = hood ? `${(HOOD_F[S.hoodF]||HOOD_F.all)[0]} في ${S.curName||"الحي"}: ${fmt(res.length)}` : `${fmt(res.length)} نتيجة لـ «${q}»`;
+  $("sList").innerHTML = cards(res, 40); bindCards($("sList"));
+  applyMapFilter();
+}
+
+async function select(id){
+  const a = ALL.find(x => x.OBJECTID===id); if (!a) return;
+  if (S.panel !== "detail") S.prev = S.panel;
+  S.sel = id; show("detail");
+  paintDetail(a, true);
+  G.route(a);
+  if (!S.me) { const ok = await locate(); if (ok && S.sel===id) { paintDetail(a, false); G.route(a); } else if (!ok && S.sel===id) paintDetail(a, false, true); }
+}
+function paintDetail(a, locating, denied){
+  const c = cat(a), D = dummyFor(a);
+  const routeLine = S.me ? `<div class="route" id="routeInfo">جارٍ حساب المسار بالسيارة…</div>`
+    : locating ? `<div class="route" id="routeInfo">جارٍ تحديد موقعك لرسم المسار…</div>`
+    : denied ? `<div class="route" style="background:#FFF3E6;color:#7A3410">لم نتمكن من تحديد موقعك، فلن يظهر الخط. اسمح للمتصفح بالوصول للموقع.</div>` : "";
+  $("detailPanel").innerHTML = `<div class="win">
+    <div class="banner" style="height:112px;background:${c.c}">
+      <button class="x" id="closeD" aria-label="إغلاق" title="إغلاق">×</button>
+      <div class="ttl"><h2>${esc(a.facilityName||"بدون اسم")}</h2><div style="font-size:13px;opacity:.9">${c.n} · ${GEN[a.facilityGender]||GEN[100]}</div><div style="font-size:12px;opacity:.9;margin-top:2px">الفئات العمرية: ${D.ages.join("، ")}</div></div>
+      <div class="icons">
+        <a class="ico" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}" aria-label="الاتجاهات" title="الاتجاهات"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 9-9 9-9-9z"/><path d="M9 13v-2h5V9l3 3-3 3v-2"/></svg></a>
+        <button class="ico" id="shareD" aria-label="مشاركة" title="مشاركة"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      </div></div>
+    <div class="car" id="car">
+      <div class="track" id="track">${dummySlides(a).map((sl,i)=>`<div class="slide">${sl.svg}${sl.photo ? `<img src="${sl.photo.src}" alt="${esc(sl.label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode&&this.parentNode.querySelector('.cr')?.remove()">${sl.photo.page ? `<a class="cr" href="${sl.photo.page}" target="_blank" rel="noopener" title="${esc(sl.photo.by)} · ${esc(sl.photo.lic)} · Wikimedia Commons">📷 ${esc(sl.photo.by)} · ${esc(sl.photo.lic)}</a>` : ""}` : ""}<span class="cap">${esc(sl.label)}${sl.own ? "" : " · صورة توضيحية"}</span></div>`).join("")}</div>
+      <button class="nav prev" id="carPrev" aria-label="الصورة السابقة">›</button>
+      <button class="nav next" id="carNext" aria-label="الصورة التالية">‹</button>
+      <div class="dots" id="dots">${dummySlides(a).map((_,i)=>`<button aria-label="صورة ${i+1}" data-i="${i}"></button>`).join("")}</div>
+    </div>
+    <div style="height:10px"></div>
+    ${routeLine}
+    <div class="db" style="padding-top:0">
+      <div class="sec"><h4>العنوان</h4>${esc(addr(a))}</div>
+      ${D.offer?`<div class="offer">عرض: ${esc(D.offer)}</div>`:""}
+      <div class="sec"><h4>الرياضات</h4>${D.sports.map(x=>`<span class="pill">${sportIcon(x)}${esc(x)}</span>`).join("")}
+        ${D.needs?`<div style="color:#1F4E8C;margin-top:4px;font-weight:600">مهيأ لذوي الإعاقة: ${D.needs}</div>`:""}</div>
+      <div class="sec"><h4>ساعات العمل</h4>${esc(D.hours)}</div>
+      <div class="sec"><h4>الاشتراكات (ر.س)</h4><table class="ptable">${D.plans.map(p=>`<tr><td>${p.type}</td><td>${fmt(p.price)}</td></tr>`).join("")}</table></div>
+      <div class="sec"><h4>المدربون</h4>${D.coaches.map(k=>`<div style="display:flex;justify-content:space-between;padding:3px 0"><span>${esc(k.name)}</span><span style="color:var(--muted)">${sportIcon(k.sport,14)}${esc(k.sport)}</span></div>`).join("")}</div>
+      <div class="sec"><h4>المرافق</h4>${D.amenities.map(x=>`<span class="pill" style="background:var(--chip);color:var(--ink)">✓ ${esc(x)}</span>`).join("")}</div>
+      <div class="sec"><h4>الخدمات</h4>${D.services.map(x=>`<span class="pill" style="background:#E8F0FC;color:#1F4E8C">✓ ${esc(x)}</span>`).join("")}</div>
+      <div class="sec"><h4>التواصل</h4><div dir="ltr" style="text-align:right">${D.phone}</div><div dir="ltr" style="text-align:right">${D.email}</div></div>
+      ${D.edited ? `<div class="soon" style="background:#EAF6F0;border-color:#9BD3B8;color:#0B5D45">✓ حدّث النادي هذه البيانات عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>` : `<div class="soon">كل البيانات أعلاه، عدا الاسم والعنوان، بيانات تجريبية للعرض. يستبدلها النادي ببياناته الحقيقية عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>`}
+    </div></div>`;
+  startCarousel();
+  $("closeD").onclick = () => show(S.prev === "search" && S.q ? "search" : "main");
+  $("shareD").onclick = () => { const t = `${a.facilityName} – https://www.google.com/maps?q=${a.lat},${a.lon}`; if (navigator.share) navigator.share({text:t}).catch(()=>{}); else navigator.clipboard?.writeText(t).then(()=>{$("shareD").title="تم النسخ"; $("shareD").style.background="#fff"; $("shareD").style.color="#0E6B4F";}); };
+}
+
+let carTimer;
+// ===== عارض الصور الكبير: الضغط على صورة في شباك النادي يفتحها كبيرة مع التقليب =====
+const LB = { items:[], i:0 };
+function lbEnsure(){
+  if ($("lbox")) return;
+  const d = document.createElement("div"); d.id = "lbox"; d.hidden = true; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true"); d.setAttribute("aria-label","عارض الصور");
+  d.innerHTML = `<button class="lclose" aria-label="إغلاق">×</button><div class="lstage"></div><button class="lbtn lprev" aria-label="السابقة">‹</button><button class="lbtn lnext" aria-label="التالية">›</button><div class="lcount"></div><div class="lthumbs"></div>`;
+  document.body.appendChild(d);
+  d.querySelector(".lclose").onclick = lbClose;
+  d.querySelector(".lprev").onclick = () => lbGo(LB.i - 1);
+  d.querySelector(".lnext").onclick = () => lbGo(LB.i + 1);
+  d.onclick = e => { if (e.target === d) lbClose(); };
+  let x0 = null; const st = d.querySelector(".lstage");
+  st.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive:true });
+  st.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) lbGo(LB.i + (dx > 0 ? 1 : -1)); });
+  document.addEventListener("keydown", e => { if (d.hidden) return;
+    if (e.key === "Escape") lbClose(); else if (e.key === "ArrowLeft") lbGo(LB.i + 1); else if (e.key === "ArrowRight") lbGo(LB.i - 1); });
+}
+function lbOpen(slides, k){
+  lbEnsure(); clearInterval(carTimer);
+  LB.items = slides.map(sl => { const img = sl.querySelector("img"), svg = sl.querySelector(":scope > svg"), cap = sl.querySelector(".cap"), cr = sl.querySelector(".cr");
+    return { media: img ? `<img src="${esc(img.currentSrc || img.src)}" alt="${esc(img.alt||"")}" referrerpolicy="no-referrer">` : (svg ? svg.outerHTML : ""), cap: cap ? cap.textContent : "", cr: cr ? { t:cr.textContent, h:cr.getAttribute("href") } : null }; });
+  $("lbox").querySelector(".lthumbs").innerHTML = LB.items.map((it,j) => `<button data-j="${j}" aria-label="صورة ${j+1}">${it.media}</button>`).join("");
+  $("lbox").querySelectorAll(".lthumbs button").forEach(b => b.onclick = () => lbGo(+b.dataset.j));
+  $("lbox").hidden = false; lbGo(k);
+}
+function lbGo(k){
+  const n = LB.items.length; if (!n) return; LB.i = (k + n) % n; const it = LB.items[LB.i], d = $("lbox");
+  d.querySelector(".lstage").innerHTML = it.media + (it.cap ? `<span class="lcap">${esc(it.cap)}</span>` : "") + (it.cr ? `<a class="lcr" href="${esc(it.cr.h||"#")}" target="_blank" rel="noopener">${esc(it.cr.t)}</a>` : "");
+  d.querySelector(".lcount").textContent = `${LB.i + 1} / ${n}`;
+  d.querySelectorAll(".lthumbs button").forEach((b,j) => b.classList.toggle("on", j === LB.i));
+  const one = n < 2; d.querySelector(".lprev").hidden = one; d.querySelector(".lnext").hidden = one;
+}
+function lbClose(){ const d = $("lbox"); if (d) d.hidden = true; }
+function startCarousel(){
+  clearInterval(carTimer);
+  const tr = $("track"); if (!tr) return;
+  const n = tr.children.length; let i = 0;
+  const dots = [...$("dots").children];
+  const go = k => { i = (k + n) % n; tr.scrollTo({ left: -i * tr.clientWidth * (getComputedStyle(tr).direction === "rtl" ? 1 : -1), behavior: "smooth" }); dots.forEach((d,j) => d.classList.toggle("on", j === i)); };
+  const auto = () => { clearInterval(carTimer); carTimer = setInterval(() => { if (!document.getElementById("track")) return clearInterval(carTimer); go(i + 1); }, 3500); };
+  $("carNext").onclick = () => { go(i + 1); auto(); };
+  $("carPrev").onclick = () => { go(i - 1); auto(); };
+  dots.forEach(d => d.onclick = () => { go(+d.dataset.i); auto(); });
+  tr.onscroll = () => { const k = Math.round(Math.abs(tr.scrollLeft) / tr.clientWidth); if (k !== i && k < n) { i = k; dots.forEach((d,j) => d.classList.toggle("on", j === i)); } };
+  $("car").onmouseenter = () => clearInterval(carTimer); $("car").onmouseleave = auto;
+  [...tr.children].forEach((sl, j) => sl.onclick = e => { if (e.target.closest("a")) return; lbOpen([...tr.children], j); });
+  go(0); auto();
+}
+function addr(a){
+  const pre = (p, v) => { v = (v||"").trim(); if (!v) return ""; return v.startsWith(p) || (p==="حي" && v.startsWith("حى")) ? v : p + " " + v; };
+  return [pre("مدينة", a.cityName), pre("حي", a.districtName), pre("شارع", a.streetName)].filter(Boolean).join(" ") || "—";
+}
+function setRouteInfo(t){ const el = document.getElementById("routeInfo"); if (el) el.textContent = t; }
+</script>
+</body>
+</html>
