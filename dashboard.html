@@ -391,6 +391,31 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 /* صفحة لوحة المؤشرات المنفصلة */
 html,body{height:100%}
 #dash{display:flex}
+
+/* ===== الموبايل (2026-12-13) ===== */
+.dlegT{display:none}
+@media (max-width:760px){
+  html,body{overflow:hidden}
+  body{display:flex;flex-direction:column;height:100%;height:100dvh}
+  header{flex:none;padding:8px 12px;min-height:0;gap:6px}
+  header .logo{width:32px;height:32px;border-radius:10px}
+  header h1{font-size:16px}
+  header small{display:none}
+  nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:3px}
+  nav button,nav a{flex:1 0 auto;text-align:center;padding:8px 10px;font-size:13px;white-space:nowrap}
+  #app{flex:1 1 auto;min-height:0;height:auto}
+  #dash{flex-direction:column;overflow-y:auto;height:100%}
+  #dMap{order:-1;flex:none;height:56vh;min-height:300px}
+  #dSide{flex:none;width:100%;height:auto;max-height:none;overflow:visible;border:0;box-shadow:none}
+  .dleg{left:8px;right:auto;bottom:8px;min-width:0;max-width:calc(100% - 16px);padding:8px 10px}
+  .dleg .dtogs{display:none}
+  .dleg.open .dtogs{display:block}
+  .dleg.open{max-height:calc(100% - 16px);overflow-y:auto}
+  .dlegT{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 6px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--green-d,#0B5D45);cursor:pointer}
+  .dleg.open .dlegT span{transform:rotate(180deg)}
+  .dtog{min-height:34px}
+  .dstdbox{left:8px;right:8px;top:8px;width:auto;max-width:none}
+}
 </style>
 </head>
 <body>
@@ -409,7 +434,7 @@ html,body{height:100%}
 </div>
 <div id="dMap"><div id="dBusy" class="dbusy" hidden><i class="spin"></i><span>…</span></div>
 <div id="dStd" class="dstdbox" hidden></div>
-<div class="dleg"><b>المنشآت لكل 10 آلاف نسمة</b><div class="dscale"><i style="background:#DAF0D4"></i><i style="background:#A6D9A0"></i><i style="background:#60B068"></i><i style="background:#1E7C48"></i><i style="background:#084A34"></i></div><div class="dlr"><span>أقل</span><span>أعلى</span></div>
+<div class="dleg" id="dLeg"><button type="button" class="dlegT" onclick="this.parentNode.classList.toggle('open')">⚙️ خيارات الخريطة <span>▾</span></button><b>المنشآت لكل 10 آلاف نسمة</b><div class="dscale"><i style="background:#DAF0D4"></i><i style="background:#A6D9A0"></i><i style="background:#60B068"></i><i style="background:#1E7C48"></i><i style="background:#084A34"></i></div><div class="dlr"><span>أقل</span><span>أعلى</span></div>
 <div class="dtogs"><div class="dtt">العناوين على الخريطة</div><div id="dLbl" class="dlbls"></div></div>
 <div class="dtogs"><div class="dtt">إظهار على الخريطة <em>(عند المدينة والحي)</em></div>
 <label class="dtog"><input type="checkbox" id="dBuf" autocomplete="off"><i style="background:rgba(24,98,230,.38);border:2px solid #1048BE"></i>نطاقات التغطية</label>

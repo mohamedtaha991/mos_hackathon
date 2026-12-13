@@ -452,6 +452,22 @@ html,body{height:auto;min-height:100%}
 .psave{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 20px;display:flex;justify-content:flex-start;align-items:center;gap:10px;flex-direction:row-reverse}
 .psave #saveMsg{margin-inline-end:auto}
 @media (max-width:760px){.pgrid{grid-template-columns:1fr}.psave{flex-wrap:wrap}}
+
+/* ===== الموبايل (2026-12-13) ===== */
+@media (max-width:760px){
+  header{padding:8px 12px;min-height:0;gap:6px}
+  header .logo{width:32px;height:32px;border-radius:10px}
+  header h1{font-size:16px}
+  header small{display:none}
+  nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:3px}
+  nav button,nav a{flex:1 0 auto;text-align:center;padding:8px 10px;font-size:13px;white-space:nowrap}
+  #eCoaches td:first-child{width:55%}
+  #eCoaches select{width:100%;min-width:110px}
+  .pin,.pbtn{min-height:42px;font-size:16px}
+  .pin.sm{font-size:15px}
+  .pacts{width:100%}
+  .pacts .pbtn{flex:1}
+}
 </style>
 </head>
 <body>

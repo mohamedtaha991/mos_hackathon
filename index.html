@@ -397,6 +397,54 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #lbox .lthumbs button.on{border-color:#fff;opacity:1}
 #lbox .lthumbs img{width:100%;height:100%;object-fit:cover}#lbox .lthumbs svg{position:absolute;inset:0;width:100%;height:100%}
 @media (max-width:760px){#lbox{padding:10px}#lbox .lstage{height:60vh}#lbox .lbtn{width:42px;height:42px;font-size:24px}}
+
+/* ===== تبسيط الواجهة + الموبايل (2026-12-13) ===== */
+#sheetH{display:none}
+#hood .hlbl{font-size:12px;color:var(--muted);margin:2px 0 4px}
+#hood .hmsg{font-size:14.5px}
+#hood .hc{height:36px;padding:0 12px;font-size:13.5px}
+#hood .near{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#0E6B4F,#12A37A);color:#fff;box-shadow:0 6px 16px rgba(14,107,79,.25);text-align:right}
+#hood .near:hover{background:linear-gradient(135deg,#0B5D45,#0E8A66)}
+#hood .near span{font-size:12px;opacity:.85}
+#hood .near b{font-size:15px}
+#hood .near em{font-style:normal;font-size:12.5px;opacity:.9}
+#q{font-size:15px}
+#near{font-size:14px}
+@media (max-width:760px){
+  html,body{overflow:hidden}
+  body{display:flex;flex-direction:column;height:100%;height:100dvh}
+  header{flex:none;padding:8px 12px;min-height:0;gap:6px}
+  header .logo{width:32px;height:32px;border-radius:10px}
+  header h1{font-size:16px}
+  header small{display:none}
+  nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:3px}
+  nav button,nav a{flex:1 0 auto;text-align:center;padding:8px 10px;font-size:13px;white-space:nowrap}
+  #app{flex:1 1 auto;min-height:0;height:auto;position:relative;display:block}
+  main,#mapWrap{position:absolute;inset:0;height:auto;min-height:0}
+  aside{position:absolute;left:0;right:0;bottom:0;width:100%;max-width:none;flex:none;height:48%;display:block;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(16,24,20,.22);z-index:18;transition:height .25s ease;background:#FBFAF7}
+  aside.big{border-radius:0}
+  #sheetH{display:flex;flex-direction:column;align-items:center;gap:4px;position:sticky;top:0;z-index:5;width:100%;padding:8px 0 4px;border:0;background:#FBFAF7;cursor:grab;touch-action:none}
+  #sheetH i{display:block;width:44px;height:5px;border-radius:9px;background:#C9C4B8}
+  #sheetH span{font-size:11px;color:var(--muted)}
+  #sheetH span:empty{display:none}
+  aside .pv{flex:none;display:block;min-height:0}
+  aside .lst{max-height:none;overflow:visible;padding:0 12px 24px}
+  .filters{padding-top:2px}
+  #hood{margin:8px 12px 4px}
+  #hood .hrow{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  #hood .hrow .hc{flex:none}
+  #q{height:46px;font-size:16px}
+  #near{height:46px}
+  .legend{display:none}
+  body[data-panel="detail"] aside > .filters{display:none}
+  #mapCtl{top:10px;right:10px}
+  #mapCtl button{width:44px;height:44px}
+  #aiBtn{top:10px;bottom:auto;left:10px;height:42px;padding:0 14px;font-size:13px}
+  #aiPanel{position:fixed;left:8px;right:8px;bottom:8px;top:auto;width:auto;max-width:none;height:72dvh;max-height:none;z-index:60}
+  #toast{bottom:auto;top:62px}
+  #busy{top:62px;max-width:92%}
+  .card,.cd{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -411,12 +459,13 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 
 <div id="app">
 <aside id="side">
+<button id="sheetH" type="button" aria-label="تكبير القائمة أو تصغيرها"><i></i><span id="sheetT">اسحب لأعلى لرؤية القائمة</span></button>
 <div class="filters" style="border-bottom:0;padding-bottom:6px">
 <div class="row">
-<input id="q" type="search" placeholder="ابحث باسم المنشأة أو الحي…" aria-label="بحث" autocomplete="off">
-<button id="near" class="btn">الأقرب لي</button>
+<input id="q" type="search" placeholder="ابحث عن نادٍ أو رياضة…" aria-label="بحث" autocomplete="off">
+<button id="near" class="btn">📍 الأقرب لي</button>
 </div>
-<button id="advBtn" class="advbtn" aria-expanded="false" aria-controls="adv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> بحث متقدم <span id="advN" class="advn" hidden></span><span class="car2">▾</span></button>
+<button id="advBtn" class="advbtn" aria-expanded="false" aria-controls="adv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> خيارات البحث <span id="advN" class="advn" hidden></span><span class="car2">▾</span></button>
 <div id="hood" hidden></div>
 </div>
 <div id="mainPanel" class="pv">
@@ -533,7 +582,7 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
   view = new MapView({ container:"view",
     map:new Map({ basemap:new Basemap({baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer"})]}), layers:[districts, layer] }),
     center:[45,24], zoom:5, popupEnabled:false });
-  view.ui.remove("zoom");
+  view.ui.remove("zoom"); SHEET.set(SHEET.st);
   // أسماء المنشآت على الخريطة: لمنشآت الحي المختار فقط، وتظهر لما نقرب على الحي
   G.setLabels = ids => {
     const list = ids ? [...ids] : [];
@@ -744,7 +793,7 @@ function initFilters(){
   $("near").onclick = async () => {
     $("near").textContent = "جارٍ التحديد…";
     const ok = await locate();
-    $("near").textContent = "الأقرب لي";
+    $("near").textContent = "📍 الأقرب لي";
     if (!ok) return $("count").textContent = "لم نتمكن من تحديد موقعك. اسمح للمتصفح بالوصول للموقع.";
     G.drawMe(); view.goTo({center:[S.me.lon,S.me.lat], zoom:12}).catch(()=>{});
     if (S.panel === "detail") show("main");
@@ -801,10 +850,10 @@ function renderHood(){
   const has = myNm || isPick;
   if (myNm && sc === "all") html += `<div>تعرض القائمة كل المنشآت في المملكة (${fmt(ALL.length)}).</div>`;
   else if (has && !inHood.length) html += `<div>لا توجد منشآت مسجلة في ${esc(nm)} حتى الآن.</div>`;
-  else if (has) html += `<div class="hmsg">${isPick ? `هذه معلومات عن المنشآت الرياضية في <b>${esc(nm)}</b> 👇` : selNb ? `هذه معلومات عن المنشآت الرياضية في <b>${esc(nm)}</b> المجاور لحيّك 👇` : `موقعك الحالي في <b>${esc(nm)}</b>، وهذه معلومات عن منشآته الرياضية 👇`}</div>
-    <div class="hn">${chip("all","عرض الكل")}${[2,1,3,100].map(k => chip("c"+k, n("c"+k) === 1 ? catLbl[k][0] : catLbl[k][1])).join("")}</div>
-    <div class="hn">${chip("men","رجالية")}${chip("women","نسائية")}${chip("kids","للأطفال")}${chip("needs","ذوي الإعاقة")}</div>`;
-  if (nearest) html += `<button class="near" id="hoodNear">الأقرب لك: <b>${esc(nearest.facilityName||"بدون اسم")}</b> (${km(S.me,nearest).toFixed(1)} كم)</button>`;
+  else if (has) html += `<div class="hmsg">${isPick ? `المنشآت الرياضية في <b>${esc(nm)}</b>` : selNb ? `المنشآت الرياضية في <b>${esc(nm)}</b> (حي مجاور)` : `أنت في <b>${esc(nm)}</b>، وفيه <b>${fmt(inHood.length)}</b> منشأة رياضية`}</div>
+    <div class="hlbl">اختر ما تبحث عنه:</div>
+    <div class="hn hrow">${[2,1,3].map(k => chip("c"+k, n("c"+k) === 1 ? catLbl[k][0] : catLbl[k][1])).join("")}${chip("women","نسائية")}${chip("men","رجالية")}${chip("kids","للأطفال")}${chip("needs","ذوو الإعاقة")}${chip("c100", catLbl[100][1])}</div>`;
+  if (nearest) html += `<button class="near" id="hoodNear"><span>⭐ الأقرب إليك</span><b>${esc(nearest.facilityName||"بدون اسم")}</b><em>${km(S.me,nearest).toFixed(1)} كم ←</em></button>`;
   el.innerHTML = html; el.hidden = S.panel === "detail" || !!S.advOpen;
   if ($("hoodNear")) $("hoodNear").onclick = () => select(nearest.OBJECTID);
   el.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { if (S.panel === "search") { S.aiIds = null; S.hoodOnly = false; S.q = ""; $("q").value = ""; show("main"); } setScope(b.dataset.s); });
@@ -950,7 +999,36 @@ function show(p){
   if (S.me || S.pick) $("hood").hidden = p === "detail" || !!S.advOpen;
   $("mainPanel").hidden = p !== "main"; $("searchPanel").hidden = p !== "search"; $("detailPanel").hidden = p !== "detail";
   applyMapFilter();
+  document.body.dataset.panel = p;
+  if (SHEET.mob()) { if (p === "detail" || p === "search") SHEET.set("mid"); $("side").scrollTop = 0; }
 }
+// ===== الموبايل: القائمة لوحة سفلية فوق خريطة بملء الشاشة =====
+const SHEET = {
+  st: "mid",
+  mob: () => matchMedia("(max-width:760px)").matches,
+  h(st){ const H = $("app").clientHeight; return st === "mini" ? 128 : st === "big" ? H - 8 : Math.round(H * 0.48); },
+  set(st){
+    this.st = st; const el = $("side");
+    if (!this.mob()) { el.style.height = ""; document.body.style.removeProperty("--sheet"); if (view) view.padding = {top:0,bottom:0,left:0,right:0}; return; }
+    const h = this.h(st); el.style.height = h + "px"; el.classList.toggle("big", st === "big");
+    document.body.style.setProperty("--sheet", Math.min(h, this.h("mid")) + "px");
+    $("sheetT").textContent = st === "big" ? "اسحب لأسفل لرؤية الخريطة" : st === "mini" ? "اسحب لأعلى لرؤية القائمة" : "";
+    if (view) view.padding = { top:0, left:0, right:0, bottom: st === "big" ? 0 : h };
+  },
+  init(){
+    const el = $("side"), hd = $("sheetH"); let y0 = null, h0 = 0, moved = false;
+    hd.addEventListener("pointerdown", e => { if (!this.mob()) return; y0 = e.clientY; h0 = el.clientHeight; moved = false; el.style.transition = "none"; hd.setPointerCapture(e.pointerId); });
+    hd.addEventListener("pointermove", e => { if (y0 === null) return; const d = y0 - e.clientY; if (Math.abs(d) > 6) moved = true; el.style.height = Math.max(100, Math.min(this.h("big"), h0 + d)) + "px"; });
+    const end = () => { if (y0 === null) return; y0 = null; el.style.transition = "";
+      if (!moved) return this.set(this.st === "big" ? "mid" : this.st === "mid" ? "big" : "mid");
+      const h = el.clientHeight, opts = ["mini","mid","big"]; this.set(opts.reduce((a,b) => Math.abs(this.h(b) - h) < Math.abs(this.h(a) - h) ? b : a)); };
+    hd.addEventListener("pointerup", end); hd.addEventListener("pointercancel", end);
+    $("q").addEventListener("focus", () => { if (this.mob() && this.st !== "big") this.set("big"); });
+    addEventListener("resize", () => this.set(this.st));
+    this.set("mid");
+  }
+};
+SHEET.init();
 let MAIN_IDS = null, SEARCH_IDS = null;
 function applyMapFilter(){
   if (!lv) return;
