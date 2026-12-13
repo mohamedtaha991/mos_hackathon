@@ -446,6 +446,25 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
   #busy{top:62px;max-width:92%}
   .card,.cd{min-height:44px}
 }
+
+/* ===== موقعي + توهج النتائج (2026-12-13) ===== */
+#mapWrap{overflow:hidden}
+#meMark{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none;will-change:transform}
+#meMark[hidden]{display:none}
+#meMark .meL{position:absolute;bottom:14px;left:0;transform:translateX(-50%);white-space:nowrap;background:#1F6FE0;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(31,111,224,.35);border:2px solid #fff}
+#meMark .meL::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1F6FE0}
+#meMark .meP{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(31,111,224,.28);animation:mePulse 2.4s ease-out infinite}
+#meMark .meP.d2{animation-delay:1.2s}
+@keyframes mePulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.lst > .card{animation:cardIn .45s cubic-bezier(.2,.7,.2,1) both}
+.lst > .card:nth-child(2){animation-delay:.04s}.lst > .card:nth-child(3){animation-delay:.08s}.lst > .card:nth-child(4){animation-delay:.12s}.lst > .card:nth-child(5){animation-delay:.16s}.lst > .card:nth-child(6){animation-delay:.2s}.lst > .card:nth-child(n+7){animation-delay:.24s}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#hood .hc{transition:background .25s,border-color .25s,box-shadow .25s,transform .2s}
+#hood .hc.on{box-shadow:0 0 0 3px rgba(18,163,122,.18),0 6px 14px rgba(11,93,69,.25);animation:chipGlow 2.8s ease-in-out infinite}
+@keyframes chipGlow{0%,100%{box-shadow:0 0 0 3px rgba(18,163,122,.12),0 4px 10px rgba(11,93,69,.2)}50%{box-shadow:0 0 0 6px rgba(18,163,122,.22),0 8px 18px rgba(11,93,69,.3)}}
+@media (prefers-reduced-motion:reduce){#meMark .meP,.lst > .card,#hood .hc.on{animation:none}}
+
+.lst > .card:hover{border-color:#FFB020;box-shadow:0 0 0 3px rgba(255,176,32,.22),var(--sh-1)}
 </style>
 </head>
 <body>
@@ -496,6 +515,7 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 </aside>
 <main id="mapWrap">
 <div id="view"></div>
+<div id="meMark" hidden aria-hidden="true"><span class="meL">موقعي</span><i class="meP"></i><i class="meP d2"></i></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
   <div class="wbox">
     <div class="wtop">
@@ -584,6 +604,13 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
     map:new Map({ basemap:new Basemap({baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer"})]}), layers:[districts, layer] }),
     center:[45,24], zoom:5, popupEnabled:false });
   view.ui.remove("zoom"); SHEET.set(SHEET.st);
+  view.highlightOptions = { color:[255,176,32,1], haloOpacity:1, fillOpacity:0.35 };
+  G.hoverRing = a => {
+    if (G.hoverG) { view.graphics.remove(G.hoverG); G.hoverG = null; }
+    if (!a) return;
+    G.hoverG = new Graphic({ geometry:{type:"point",longitude:a.lon,latitude:a.lat}, symbol:{type:"simple-marker",style:"circle",size:24,color:[255,176,32,0.18],outline:{color:[255,176,32,1],width:2.5}} });
+    view.graphics.add(G.hoverG);
+  };
   // أسماء المنشآت على الخريطة: لمنشآت الحي المختار فقط، وتظهر لما نقرب على الحي
   G.setLabels = ids => {
     const list = ids ? [...ids] : [];
@@ -651,6 +678,20 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
     if (S.myDist) view.graphics.add(S.myDist);
     if (S.panel === "detail" && S.routeG) S.routeG.forEach(g => view.graphics.add(g));  // نحافظ على المسار لو اترسم قبل ما الحي يخلص تحميل
     if (S.me) view.graphics.add(new Graphic({ geometry:{type:"point",longitude:S.me.lon,latitude:S.me.lat}, symbol:{type:"simple-marker",color:"#1F6FE0",size:14,outline:{color:"#fff",width:3}} }));
+    G.meLoop();
+  };
+  // علامة «موقعي» فوق النقطة الزرقاء مع نبض خفيف (عنصر HTML يتبع النقطة مع حركة الخريطة)
+  G.meLoop = () => {
+    if (G.meRaf || !S.me) return;
+    const el = $("meMark"); el.hidden = false;
+    const tick = () => {
+      if (!S.me) { el.hidden = true; G.meRaf = 0; return; }
+      if (!G.mePt || G.mePt.longitude !== S.me.lon || G.mePt.latitude !== S.me.lat) G.mePt = new Graphic({ geometry:{ type:"point", longitude:S.me.lon, latitude:S.me.lat } }).geometry;
+      const p = view.toScreen(G.mePt);
+      if (p) el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+      G.meRaf = requestAnimationFrame(tick);
+    };
+    G.meRaf = requestAnimationFrame(tick);
   };
   // أول ما الصفحة تفتح: نحدد موقع المستخدم ونعمل زووم على حيّه (طبقة حدود الأحياء رقم 1)
   G.loadNear = async () => {
@@ -1040,6 +1081,18 @@ function applyMapFilter(){
   let ids = from === "search" ? (SEARCH_IDS || []) : MAIN_IDS;
   if (ids && S.panel === "detail" && S.sel != null && !ids.includes(S.sel)) ids = ids.concat(S.sel);
   lv.filter = ids ? { objectIds: ids } : null;
+  glow(ids && ids.length <= 400 ? ids : null);
+}
+// نتائج البحث تتوهج على الخريطة وتخفت بهدوء
+let glowT = 0;
+function glow(ids){
+  clearInterval(glowT); glowT = 0;
+  if (!lv) return;
+  if (!ids || !ids.length) { lv.featureEffect = null; return; }
+  const on = "bloom(1.5, 0.6px, 0.05) drop-shadow(0px, 0px, 6px, #ffffffcc)", off = "bloom(0.25, 0.3px, 0.2)";
+  let up = true;
+  const set = () => { lv.featureEffect = { filter:{ objectIds: ids }, includedEffect: up ? on : off }; up = !up; };
+  set(); glowT = setInterval(set, 1400);
 }
 function sortRes(res){
   if (S.me) { res.forEach(a => a._d = km(S.me, a)); res.sort((x,y)=>x._d-y._d); }
@@ -1059,7 +1112,20 @@ function cards(res, limit){
     + (res.length>limit ? `<div class="note" style="text-align:center;padding:8px">يُعرض أول ${limit} نتيجة من ${fmt(res.length)}.</div>` : "")
     + (res.length===0 ? `<div class="note" style="text-align:center;padding:20px">لا توجد نتائج.</div>` : "");
 }
-function bindCards(el){ el.querySelectorAll(".card").forEach(b => b.onclick = () => select(+b.dataset.id)); }
+function bindCards(el){ el.querySelectorAll(".card").forEach(b => {
+  b.onclick = () => select(+b.dataset.id);
+  // المرور على النتيجة في القائمة يعلّم عليها على الخريطة
+  b.onmouseenter = () => hoverMark(+b.dataset.id); b.onmouseleave = () => hoverMark(null);
+  b.onfocus = () => hoverMark(+b.dataset.id); b.onblur = () => hoverMark(null);
+}); }
+let hoverH = null;
+function hoverMark(id){
+  if (hoverH) { hoverH.remove(); hoverH = null; }
+  if (G.hoverRing) G.hoverRing(null);
+  if (id == null || !lv) return;
+  hoverH = lv.highlight(id);
+  const a = ALL.find(x => x.OBJECTID === id); if (a && G.hoverRing) G.hoverRing(a);
+}
 
 let zoomTimer;
 function setScope(s){
