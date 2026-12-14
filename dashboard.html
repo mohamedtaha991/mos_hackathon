@@ -339,7 +339,7 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #dash{overflow:hidden}
 #dSide{flex:0 0 400px;width:400px;height:100%;overflow-y:auto;background:#FBFAF7;border-left:1px solid var(--line);box-shadow:4px 0 18px rgba(16,24,20,.05);z-index:2}
 #dPanel{padding:16px 16px 8px}
-#dMap{flex:1;position:relative;min-width:0;height:100%;background:#262626}
+#dMap{flex:1;position:relative;min-width:0;height:100%;background:#E5E7EB}
 .dcr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)}
 .dcr button{background:none;border:0;padding:2px 4px;color:var(--green);cursor:pointer;font:inherit;font-weight:600}
 .dcr button:hover{text-decoration:underline}
@@ -566,7 +566,7 @@ const DASH = (() => {
   const LBLS = [];
   function lblG(e){
     return new G({ geometry:{ type:"point", longitude:e.item.c[0], latitude:e.item.c[1], spatialReference:{wkid:4326} },
-      symbol:{ type:"text", text:labelText(e.item, e.name), color:"#ffffff", haloColor:"#0B1512", haloSize:2, font:{ size:e.size || 11, weight:"bold" } } });
+      symbol:{ type:"text", text:labelText(e.item, e.name), color:"#1F2A37", haloColor:"#ffffff", haloSize:2, font:{ size:e.size || 11, weight:"bold" } } });
   }
   function lbl(layer, item, name, size){
     const e = { layer, item, name, size }; LBLS.push(e);
@@ -668,7 +668,7 @@ const DASH = (() => {
     if (d.cov === undefined) d.cov = gapOf(poly(d), c.buf);
     L.sel.removeAll(); L.gapD.removeAll();
     L.sel.add(polyG(d, { lvl:"none" }, [0,0,0,0], [20,20,20,1]));
-    L.sel.graphics.getItemAt(0).symbol = { type:"simple-fill", color:[0,0,0,0], outline:{ color:[255,255,255,1], width:3 } };
+    L.sel.graphics.getItemAt(0).symbol = { type:"simple-fill", color:[0,0,0,0], outline:{ color:[7,77,49,1], width:3 } };
     // نقاط المنشآت: منشآت الحي المختار فقط
     L.pts.removeAll(); d.list.forEach(a => L.pts.add(ptG(a, 8)));
     if (d.cov && d.cov.gap) L.gapD.add(new G({ geometry:d.cov.gap, symbol:{ type:"simple-fill", color:[214,32,32,0.55], outline:{ color:[150,10,10,1], width:2 } } }));
@@ -788,7 +788,7 @@ const DASH = (() => {
               if (cb.checked && (D.level === "kingdom" || (D.level === "region" && k !== "pts"))) { busyD("اختر محافظة من الخريطة أو القائمة لعرض " + (k === "pts" ? "المنشآت" : k === "gap" ? "الفجوات" : "نطاقات التغطية"), true); clearTimeout(cb._t); cb._t = setTimeout(() => busyD(null), 3500); } }; } });
       L.lbl = new GraphicsLayer(); L.lblD = new GraphicsLayer();   // عناوين الأحياء بتظهر على طول لما المستخدم يختارها (كانت مستخبية لحد زووم قريب جداً)
       view = D.view = new MapView({ container:"dMap", extent:{ xmin:34.4, ymin:16.2, xmax:55.8, ymax:32.3, spatialReference:{wkid:4326} }, padding:{ top:8, right:8, bottom:8, left:8 }, constraints:{ snapToZoom:false },   // زووم كسري عشان المملكة تملا الخريطة popupEnabled:false,
-        map:new Map({ basemap:new Basemap({ baseLayers:[new TileLayer({ url:"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer" })] }),
+        map:new Map({ basemap:new Basemap({ baseLayers:[new TileLayer({ url:"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer" })] }),
           layers:[L.poly, L.buf, L.gap, L.gapD, L.sel, L.pts, L.lbl, L.lblD] }) });
       // نافذة صغيرة عند التمرير: الاسم وأهم القيم
       const tip = document.createElement("div"); tip.id = "dTip"; tip.hidden = true; $("dMap").appendChild(tip);
