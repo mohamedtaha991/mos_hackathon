@@ -1141,7 +1141,8 @@ function applyMapFilter(){
   const from = S.panel === "detail" ? S.prev : S.panel;
   let ids = from === "search" ? (SEARCH_IDS || []) : MAIN_IDS;
   if (ids && S.panel === "detail" && S.sel != null && !ids.includes(S.sel)) ids = ids.concat(S.sel);
-  lv.filter = ids ? { objectIds: ids } : null;
+  // نتيجة فاضية: نخفي كل النقاط (objectIds الفاضية بتتعامل كأن مفيش فلتر)
+  lv.filter = ids ? (ids.length ? { objectIds: ids } : { where: "1=0" }) : null;
   glow(ids && ids.length <= 400 ? ids : null);
   sportMarks(ids && ids.length <= 2000 ? ids : null);
 }
