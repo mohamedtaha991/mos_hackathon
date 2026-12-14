@@ -635,6 +635,8 @@ const DASH = (() => {
     L.sel.removeAll(); L.gapD.removeAll();
     L.sel.add(polyG(d, { lvl:"none" }, [0,0,0,0], [20,20,20,1]));
     L.sel.graphics.getItemAt(0).symbol = { type:"simple-fill", color:[0,0,0,0], outline:{ color:[255,255,255,1], width:3 } };
+    // نقاط المنشآت: منشآت الحي المختار فقط
+    L.pts.removeAll(); d.list.forEach(a => L.pts.add(ptG(a, 8)));
     if (d.cov && d.cov.gap) L.gapD.add(new G({ geometry:d.cov.gap, symbol:{ type:"simple-fill", color:[214,32,32,0.55], outline:{ color:[150,10,10,1], width:2 } } }));
     const [a,b,x,y] = d.bb, px = (x-a)*0.3, py = (y-b)*0.3; goTo([a-px,b-py,x+px,y+py]);
     panel({ title:(d.a.DISTRICTNAME_AR||"").startsWith("حي") ? d.a.DISTRICTNAME_AR : "حي " + d.a.DISTRICTNAME_AR, sub:c.a.CITYNAME_AR, pop:d.a.POPULATION, list:d.list, cov:d.cov,

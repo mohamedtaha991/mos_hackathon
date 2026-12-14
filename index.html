@@ -701,6 +701,8 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
     const name = f.attributes.DISTRICTNAME_AR || "";
     if (S.panel !== "main") { S.aiIds = null; S.hoodOnly = false; S.q = ""; $("q").value = ""; show("main"); }
     S.region = ""; S.city = "";
+    // الضغط على حي: نعرض منشآت هذا الحي فقط (ونلغي أي بحث سابق)
+    S.distOnly = true; S.advQ = null; $("adv").classList.remove("done"); $("aSum").hidden = true;
     if (S.myDistName && name === S.myDistName) return setScope("hood");
     const i = (S.nb||[]).findIndex(n => n.name === name);
     if (i >= 0) return setScope("nb" + i);
@@ -1013,6 +1015,7 @@ function buildAdv(){
   $("aDist").onchange = e => { ADV.dist = e.target.value; };
   fillDists(); paintAdv();
   $("aGo").onclick = () => {
+    S.distOnly = false;
     const q = JSON.parse(JSON.stringify({ ...ADV, sports:[...ADV.sports], amen:[...ADV.amen] }));
     if (q.range === "custom") q.range = q.dist ? "dist" : "city";   // اختيار محدد: المدينة/الحي من القوائم
     else { const m = myPlace(); q.city = m.city; q.dist = m.dist; q.mine = !!S.myDistName; } // النطاقات الثلاثة الأولى: حيّ المستخدم ومدينته
@@ -1215,6 +1218,22 @@ function renderGroups(){
   const pre = x => (x||"").startsWith("حي") ? x : "حي " + x;
   if (!$("welcome").hidden || S.locPending) { $("count").textContent = "جارٍ تحديد حيّك…"; $("sortNote").textContent = ""; $("list").innerHTML = ""; return; }
   const groups = [];
+  if (S.distOnly) {
+    const sc = S.scope || "hood";
+    const nb = sc.startsWith("nb") && S.nb ? S.nb[+sc.slice(2)] : null;
+    const g = sc === "pick" && S.pick ? { name: pre(S.pick.name), ids: S.pick.ids }
+      : nb ? { name: pre(nb.name), ids: nb.ids || new Set() }
+      : S.myDistName ? { name: pre(S.myDistName), ids: S.hoodSet || new Set(), mine: true } : null;
+    if (g) {
+      const res = sortRes(ALL.filter(a => g.ids.has(a.OBJECTID) && offerOK(a)));
+      $("count").textContent = "منشآت " + g.name; $("sortNote").innerHTML = `<button class="lnk" id="allDists">↩ عرض حيّك والأحياء المجاورة</button>`;
+      $("allDists").onclick = () => { S.distOnly = false; setScope("hood"); };
+      MAIN_IDS = res.map(a => a.OBJECTID); applyMapFilter();
+      $("list").innerHTML = `<div class="grpH${g.mine ? " mine" : ""}"><b>📍 ${esc(g.name)}</b><span>${g.mine ? "حيّك" : "الحي المحدد"} · ${fmt(res.length)} منشأة</span></div>` +
+        (res.length ? cards(res, 60) : `<div class="note grpE">${S.offers ? "لا توجد عروض حالياً في هذا الحي." : "لا توجد منشآت مسجلة في هذا الحي."}</div>`);
+      bindCards($("list")); return;
+    }
+  }
   if (S.myDistName) groups.push({ name: pre(S.myDistName), ids: S.hoodSet || new Set(), mine: true });
   (S.nb || []).forEach(n => groups.push({ name: pre(n.name), ids: n.ids || new Set() }));
   if (!groups.length) {
