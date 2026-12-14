@@ -1176,7 +1176,7 @@ function sportMarks(ids){
   G.spLayer.addMany(gs);
   // النبض على مستوى الطبقة كلها (أخف من تغيير رمز كل نقطة)
   let big = false;
-  const pulse = () => { big = !big; G.spLayer.effect = big ? "bloom(1.6, 1px, 0.1) drop-shadow(0px, 0px, 10px, #F4C40E)" : "bloom(0.3, 0.5px, 0.3)"; };
+  const pulse = () => { big = !big; G.spLayer.effect = big ? "brightness(1.2) drop-shadow(0px, 0px, 7px, #F4C40E)" : "brightness(1) drop-shadow(0px, 0px, 1px, #F4C40E00)"; };
   pulse(); spT = setInterval(pulse, 800);
 }
 // نتائج البحث تتوهج على الخريطة وتخفت بهدوء
