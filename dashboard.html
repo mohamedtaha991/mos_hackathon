@@ -431,6 +431,16 @@ html,body{height:100%}
 .sstack{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:10px;background:#EEEBE3}
 .sstack i{display:block;height:100%}
 @media (max-width:760px){.donut{width:92px;height:92px}.donut > div{width:60px;height:60px}}
+
+/* ===== نافذة التمرير على خريطة المؤشرات (2026-12-14) ===== */
+#dTip{position:absolute;z-index:20;pointer-events:none;min-width:150px;max-width:240px;background:rgba(255,255,255,.97);border:1px solid #E4DED0;border-top:3px solid #B8975A;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.22);padding:8px 10px;font-size:12px;color:#15201B;line-height:1.45}
+#dTip[hidden]{display:none}
+#dTip > b{display:block;font-size:13.5px;color:#073F2F}
+#dTip > em{font-style:normal;font-size:10.5px;color:#7A6232}
+#dTip .tg{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin-top:5px}
+#dTip .tg span{color:#5F6B65}#dTip .tg b{text-align:left;font-weight:700}
+#dTip .tg b.bad{color:#B3261E}#dTip .tg b.ok{color:#0B5D45}
+#dTip .tr{display:flex;align-items:center;gap:6px;color:#5F6B65;margin-top:3px}#dTip .tr i{width:9px;height:9px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -517,7 +527,11 @@ const DASH = (() => {
     const pal = [[218,240,212],[166,217,160],[96,176,104],[30,124,72],[8,74,52]];   // تدرج الأخضر من الفاتح (أقل) للغامق (أعلى)
     const c = pal[Math.min(4, Math.floor(rank * 5))]; return [...c, 0.85];
   }
+  const TIPS = new WeakMap();   // الرسم → العنصر (لنافذة التمرير)
   function polyG(item, attrs, fill, outline){
+    const g = mkPoly(item, attrs, fill, outline); if (attrs && attrs.lvl && attrs.lvl !== "none") TIPS.set(g, { k:attrs.lvl, it:item }); return g;
+  }
+  function mkPoly(item, attrs, fill, outline){
     return new G({ geometry:{ type:"polygon", rings:item.rings, spatialReference:{wkid:4326} }, attributes:attrs,
       symbol:{ type:"simple-fill", color:fill, outline:{ color:outline || [255,255,255,0.55], width:1 } } });
   }
@@ -583,8 +597,8 @@ const DASH = (() => {
       rows: cities.map(c => ({ name:c.a.GOVERNORATENAME_AR, s:c.s, go:() => showCity(c) })), childLbl:"المحافظات",
       extra: r.list.length - inCities.size > 0 ? `<div class="dnote">${fmt(r.list.length - inCities.size)} منشأة تقع خارج حدود المحافظات.</div>` : "" });
   }
-  const ptG = (a, size) => new G({ geometry:{ type:"point", longitude:a.lon, latitude:a.lat, spatialReference:{wkid:4326} }, attributes:{ lvl:"pt" },
-    symbol:{ type:"simple-marker", color:(CAT[a.facilityCategory]||CAT[100]).c, size:size||6, outline:{ color:"#fff", width:0.8 } } });
+  const ptG = (a, size) => { const g = new G({ geometry:{ type:"point", longitude:a.lon, latitude:a.lat, spatialReference:{wkid:4326} }, attributes:{ lvl:"pt" },
+    symbol:{ type:"simple-marker", color:(CAT[a.facilityCategory]||CAT[100]).c, size:size||6, outline:{ color:"#fff", width:0.8 } } }); TIPS.set(g, { k:"pt", it:a }); return g; };
   function coverage(list){
     if (!list.length || !ge) return null;
     const pts = list.map(a => new PtC({ longitude:a.lon, latitude:a.lat, spatialReference:{wkid:4326} }));
@@ -754,6 +768,36 @@ const DASH = (() => {
       view = D.view = new MapView({ container:"dMap", extent:{ xmin:34.4, ymin:16.2, xmax:55.8, ymax:32.3, spatialReference:{wkid:4326} }, padding:{ top:8, right:8, bottom:8, left:8 }, constraints:{ snapToZoom:false },   // زووم كسري عشان المملكة تملا الخريطة popupEnabled:false,
         map:new Map({ basemap:new Basemap({ baseLayers:[new TileLayer({ url:"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer" })] }),
           layers:[L.poly, L.buf, L.gap, L.gapD, L.sel, L.pts, L.lbl, L.lblD] }) });
+      // نافذة صغيرة عند التمرير: الاسم وأهم القيم
+      const tip = document.createElement("div"); tip.id = "dTip"; tip.hidden = true; $("dMap").appendChild(tip);
+      const NM = { region:it => it.a.REGIONNAME_AR, city:it => it.a.GOVERNORATENAME_AR, district:it => { const n = it.a.DISTRICTNAME_AR || ""; return n.startsWith("حي") ? n : "حي " + n; } };
+      const KL = { region:"منطقة", city:"محافظة", district:"حي" };
+      function tipHtml(t){
+        if (t.k === "pt") { const a = t.it, c = CAT[a.facilityCategory] || CAT[100];
+          return `<b>${esc(a.facilityName || "بدون اسم")}</b><div class="tr"><i style="background:${c.c}"></i>${c.n} · ${a.sectorType === 1 ? "حكومي" : "قطاع خاص"}</div>`; }
+        const s = t.it.s || {}, gap = s.gap;
+        return `<b>${esc(NM[t.k](t.it) || "")}</b><em>${KL[t.k]}</em>
+          <div class="tg"><span>السكان</span><b>${s.pop ? fmt(s.pop) : "—"}</b><span>المنشآت</span><b>${fmt(s.n || 0)}</b>
+          <span>لكل 10 آلاف</span><b>${s.per10k == null ? "—" : s.per10k.toFixed(2)}</b>
+          <span>الفجوة</span><b class="${gap > 0 ? "bad" : "ok"}">${gap == null ? "—" : gap > 0 ? "عجز " + fmt(gap) : "مكتفٍ"}</b></div>`;
+      }
+      let tipBusy = false, tipLast = null;
+      view.on("pointer-move", e => {
+        if (tipBusy || e.pointerType === "touch") return; tipBusy = true;
+        const inc = L.pts.visible ? [L.pts, L.poly] : [L.poly];
+        view.hitTest(e, { include:inc }).then(r => {
+          tipBusy = false;
+          const g = (r.results.find(x => TIPS.has(x.graphic)) || {}).graphic;
+          if (!g) { tip.hidden = true; tipLast = null; view.container.style.cursor = ""; return; }
+          const t = TIPS.get(g);
+          if (tipLast !== g) { tip.innerHTML = tipHtml(t); tipLast = g; }
+          tip.hidden = false; view.container.style.cursor = "pointer";
+          const W = $("dMap").clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+          let x = e.x + 14, y = e.y + 14; if (x + tw > W - 6) x = e.x - tw - 14; if (y + th > $("dMap").clientHeight - 6) y = e.y - th - 14;
+          tip.style.left = Math.max(6, x) + "px"; tip.style.top = Math.max(6, y) + "px";
+        }).catch(() => { tipBusy = false; });
+      });
+      view.on("pointer-leave", () => { tip.hidden = true; tipLast = null; });
       view.on("click", async e => {
         // نقطة منشأة (لو النقاط ظاهرة): زووم عليها
         if (L.pts.visible) { const rp = await view.hitTest(e, { include:L.pts }); const pg = rp.results[0] && rp.results[0].graphic;
