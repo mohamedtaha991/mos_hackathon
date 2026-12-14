@@ -473,6 +473,14 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 .grpH.mine{background:#EAF6F0;border-color:#BFE0D0;color:#0B5D45}
 .grpH:first-child{margin-top:0}
 .grpE{padding:6px 4px 10px}
+
+/* ===== زر العروض (2026-12-14) ===== */
+#offerBar{padding:4px 16px 0}
+.offbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #F4D2B3;background:linear-gradient(135deg,#FFF4E8,#FFE9D6);color:#8A3F12;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .2s}
+.offbtn:hover{box-shadow:0 4px 12px rgba(194,97,31,.18)}
+.offbtn.on{background:linear-gradient(135deg,#C2611F,#E08A4F);color:#fff;border-color:#C2611F;box-shadow:0 6px 16px rgba(194,97,31,.3)}
+.tag.otag{background:#FFF0E2;color:#8A3F12;font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){#offerBar{padding:4px 12px 0}}
 </style>
 </head>
 <body>
@@ -508,10 +516,12 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 <div id="aGovWrap" hidden><div class="lbl">الفئة</div><div class="arow" id="aGov"></div></div>
 <div id="aPrivWrap" hidden><div class="lbl">نوع المنشأة</div><div class="arow" id="aCat"></div></div>
 <div><div class="lbl">لمن؟</div><div class="arow" id="aWho"></div></div>
+<div><div class="lbl">العروض</div><div class="arow" id="aOffer"></div></div>
 <div><div class="lbl">الرياضات</div><div class="arow" id="aSports"></div></div>
 <div><div class="lbl">المرافق</div><div class="arow" id="aAmen"></div></div>
 <div class="arow2"><button id="aGo" class="btn agobtn">🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
 </div>
+<div id="offerBar"><button id="offBtn" type="button" class="offbtn" aria-pressed="false">🎁 العروض فقط</button></div>
 <div class="meta" id="mainMeta"><span id="count">…</span><span id="sortNote">مرتبة حسب الاسم</span></div>
 <div id="list" class="lst"></div>
 </div>
@@ -836,6 +846,7 @@ function initFilters(){
     if (!open && G.drawMe) G.drawMe();
     render(); if (!open && G.zoomScope) G.zoomScope();
   };
+  $("offBtn").onclick = () => setOffers(!S.offers);
   $("q").oninput = e => { S.aiIds = null; S.hoodOnly = false; S.q = e.target.value.trim(); if (S.q) { renderSearch(); show("search"); } else show("main"); };
   $("backSearch").onclick = () => { S.aiIds = null; S.hoodOnly = false; setTimeout(renderHood); S.q = ""; $("q").value = ""; show("main"); };
   $("near").onclick = async () => {
@@ -960,11 +971,13 @@ function paintAdv(){
   $("aWho").innerHTML = acard("رجال","",ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء","",ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال","",ADV.kids,'data-k="kids" data-v="1"');
   const SP = [...new Set(ALL.flatMap(a => dummyFor(a).sports))].sort((a,b)=>a.localeCompare(b,"ar"));
   $("aSports").innerHTML = SP.map(x => acard(esc(x), sportIcon(x,16), ADV.sports.has(x), `data-k="sports" data-v="${esc(x)}"`)).join("");
+  $("aOffer").innerHTML = acard("المنشآت التي عليها عرض", "🎁", !!S.offers, 'data-k="offers" data-v="1"');
   $("aAmen").innerHTML = Object.keys(AMEN_IC).map(x => acard(x, "", ADV.amen.has(x), `data-k="amen" data-v="${x}"`)).join("");
   $("adv").querySelectorAll(".acard").forEach(b => b.onclick = () => {
     const k = b.dataset.k, v = b.dataset.v;
     if (k === "sports" || k === "amen") { ADV[k].has(v) ? ADV[k].delete(v) : ADV[k].add(v); }
     else if (k === "kids") ADV.kids = !ADV.kids;
+    else if (k === "offers") { setOffers(!S.offers); return; }
     else if (k === "range") ADV.range = v;
     else { const val = (k === "cat" || k === "gender") ? +v : v; ADV[k] = ADV[k] === val ? (k==="cat"||k==="gender" ? null : "") : val;
       if (k === "sector") { ADV.gov = ""; ADV.cat = null; } }
@@ -1114,7 +1127,7 @@ function cards(res, limit){
       <div style="flex:1;min-width:0">
         <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.facilityName||"بدون اسم")}</b>${S.me?`<span class="sub">${km(S.me,a).toFixed(1)} كم</span>`:""}</div>
         <div class="sub">${esc([a.districtName,a.cityName].filter(Boolean).join("، "))} · ${esc(dummyFor(a).sports.join("، "))}</div>
-        <div class="tags">${a.sectorType === 1 ? `<span class="tag" style="background:#E6F2EC;color:#0B5D45;font-weight:700">حكومي</span>` : ""}<span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
+        <div class="tags">${a.sectorType === 1 ? `<span class="tag" style="background:#E6F2EC;color:#0B5D45;font-weight:700">حكومي</span>` : ""}<span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}${dummyFor(a).offer ? `<span class="tag otag" title="${esc(dummyFor(a).offer)}">🎁 ${esc(dummyFor(a).offer)}</span>` : ""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
       </div>
     </button>`).join("")
     + (res.length>limit ? `<div class="note" style="text-align:center;padding:8px">يُعرض أول ${limit} نتيجة من ${fmt(res.length)}.</div>` : "")
@@ -1151,7 +1164,7 @@ function renderAdv(zoom){
   const q = S.advQ;
   $("mainMeta").hidden = false; $("list").hidden = false;
   if (!q) return renderGroups();
-  let res = ALL.filter(a => advMatch(a, q));
+  let res = ALL.filter(a => advMatch(a, q) && offerOK(a));
   if (S.me) res = sortRes(res);
   else if (q.center) { res.forEach(a => a._d = km(q.center, a)); res.sort((x,y) => x._d - y._d); }
   else res = sortRes(res);
@@ -1165,6 +1178,15 @@ function renderAdv(zoom){
   if (zoom && res.length && view) { const xs = res.map(a=>a.lon), ys = res.map(a=>a.lat);
     view.goTo({ target:G.ext({xmin:Math.min(...xs)-.01,ymin:Math.min(...ys)-.01,xmax:Math.max(...xs)+.01,ymax:Math.max(...ys)+.01,spatialReference:{wkid:4326}}) }, {duration:700}).catch(()=>{}); }
 }
+// زر «العروض»: يظهر فوق القائمة وداخل البحث المتقدم، والاثنان مرتبطان بنفس الحالة
+const offerOK = a => !S.offers || !!dummyFor(a).offer;
+function setOffers(on){
+  S.offers = on;
+  $("offBtn").classList.toggle("on", on); $("offBtn").setAttribute("aria-pressed", on);
+  $("offBtn").textContent = on ? "🎁 العروض فقط ✕" : "🎁 العروض فقط";
+  if ($("aOffer")) paintAdv();
+  render(true);
+}
 // الشاشة الأساسية: منشآت حيّك أولاً، ثم كل حي مجاور بعنوانه وتحته منشآته
 function renderGroups(){
   $("advN").hidden = true;
@@ -1175,17 +1197,17 @@ function renderGroups(){
   (S.nb || []).forEach(n => groups.push({ name: pre(n.name), ids: n.ids || new Set() }));
   if (!groups.length) {
     // بدون حي معروف: الأقرب لموقع المستخدم (أو كل المنشآت)
-    const res = sortRes(ALL.slice()).slice(0, S.me ? 30 : 60);
+    const res = sortRes(ALL.filter(offerOK)).slice(0, S.me ? 30 : 60);
     $("count").textContent = S.me ? "الأقرب لموقعك" : "كل المنشآت"; $("sortNote").textContent = "اختر من خيارات البحث أعلاه لتضييق النتائج";
     MAIN_IDS = S.me ? res.map(a => a.OBJECTID) : null; applyMapFilter();
     $("list").innerHTML = cards(res, 60); bindCards($("list")); return;
   }
   const all = new Set();
   const html = groups.map(g => {
-    const res = sortRes(ALL.filter(a => g.ids.has(a.OBJECTID)));
+    const res = sortRes(ALL.filter(a => g.ids.has(a.OBJECTID) && offerOK(a)));
     res.forEach(a => all.add(a.OBJECTID));
     return `<div class="grpH${g.mine ? " mine" : ""}"><b>${g.mine ? "📍 " : ""}${esc(g.name)}</b><span>${g.mine ? "حيّك" : "حي مجاور"} · ${fmt(res.length)} منشأة</span></div>` +
-      (res.length ? cards(res, 25) : `<div class="note grpE">لا توجد منشآت مسجلة في هذا الحي.</div>`);
+      (res.length ? cards(res, 25) : `<div class="note grpE">${S.offers ? "لا توجد عروض حالياً في هذا الحي." : "لا توجد منشآت مسجلة في هذا الحي."}</div>`);
   }).join("");
   $("count").textContent = S.nb ? "منشآت حيّك والأحياء المجاورة" : "منشآت حيّك";
   $("sortNote").textContent = S.me ? "مرتبة بالأقرب لموقعك" : "";
@@ -1195,7 +1217,7 @@ function renderGroups(){
 function render(zoom){
   if (S.advOpen) return renderAdv(zoom);
   const sc = scopeSet();
-  const res = sortRes(ALL.filter(a => (!sc || sc.has(a.OBJECTID)) &&
+  const res = sortRes(ALL.filter(a => (!sc || sc.has(a.OBJECTID)) && offerOK(a) &&
     (!S.region || a.regionName===S.region) && (!S.city || a.cityName===S.city) &&
     (S.cat===null || a.facilityCategory===S.cat) && (S.gender===null || a.facilityGender===S.gender) &&
     (!S.sport || dummyFor(a).sports.includes(S.sport)) && (!S.age || dummyFor(a).ages.includes(S.age)) && (!S.needs || dummyFor(a).needs) &&
