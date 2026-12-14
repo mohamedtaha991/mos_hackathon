@@ -630,7 +630,9 @@ const DASH = (() => {
     busyD("جارٍ حساب نطاقات الخدمة…");
     await new Promise(r => setTimeout(r, 30));
     if (c.buf === undefined) c.buf = coverage(c.list);
-    if (c.cov === undefined) c.cov = gapOf(poly(c), c.buf);
+    // المحافظة مساحتها كبيرة وأغلبها غير مأهول، فنقيس التغطية والفجوات داخل الأحياء (النطاق العمراني) فقط
+    if (c.urban === undefined) { try { c.urban = c.dists.length ? ge.union(c.dists.map(poly)) : null; } catch (e) { console.warn("urban", e); c.urban = null; } }
+    if (c.cov === undefined) c.cov = gapOf(c.urban || poly(c), c.buf);
     clearAll();
     const per = c.dists.map(d => d.s.per10k);
     c.dists.forEach(d => { L.poly.add(polyG(d, { lvl:"district", id:d.a.DISTRICT_ID }, color(d.s.per10k, per), [80,80,80,0.55])); lbl(L.lblD, d, d.a.DISTRICTNAME_AR || "", 10); });
@@ -638,7 +640,11 @@ const DASH = (() => {
     if (c.cov && c.cov.gap) L.gap.add(new G({ geometry:c.cov.gap, symbol:{ type:"simple-fill", color:[214,32,32,0.42], outline:{ color:[150,10,10,1], width:1.5 } } }));
     if (c.buf) L.buf.add(new G({ geometry:c.buf, symbol:{ type:"simple-fill", color:[24,98,230,0.38], outline:{ color:[16,72,190,1], width:2 } } }));
     c.list.forEach(a => L.pts.add(ptG(a, 6)));
-    if (!keepDistrict) goTo(c.bb);
+    if (!keepDistrict) {
+      // زووم على النطاق العمراني (الأحياء) حتى تظهر نطاقات التغطية والفجوات بوضوح
+      const ub = c.dists.length ? c.dists.reduce((b,d) => [Math.min(b[0],d.bb[0]),Math.min(b[1],d.bb[1]),Math.max(b[2],d.bb[2]),Math.max(b[3],d.bb[3])], [180,90,-180,-90]) : c.bb;
+      goTo(ub);
+    }
     busyD(null);
     panel({ title:c.a.GOVERNORATENAME_AR, sub:"اضغط على أي حي لتفاصيله", pop:c.a.POPULATION, list:c.list, cov:c.cov,
       rows: c.dists.map(d => ({ name:d.a.DISTRICTNAME_AR, s:d.s, go:() => showDistrict(d) })), childLbl:"الأحياء" });
@@ -714,7 +720,7 @@ const DASH = (() => {
         <div><span>لكل 10 آلاف نسمة</span><b>${s.per10k == null ? "—" : s.per10k.toFixed(2)}</b></div>
         <div class="${s.gap > 0 ? "bad" : "ok"}"><span>الفجوة حسب المعيار</span><b>${gapTxt}</b><i>المطلوب ${s.req == null ? "—" : fmt(s.req)} منشأة</i></div>
       </div>` + sectors(o.list) + beneficiaries(o.list);
-    if (o.cov) h += `<div class="dsec"><h4>التغطية المكانية (نطاقات الخدمة)</h4>
+    if (o.cov) h += `<div class="dsec"><h4>التغطية المكانية (نطاقات الخدمة)${D.level === "city" ? " <em>داخل الأحياء العمرانية</em>" : ""}</h4>
       <div class="dbar"><i style="width:${cp(o.cov.pct)}"></i></div>
       <div class="drow"><span>مساحة مخدومة</span><b>${cp(o.cov.pct)}</b></div>
       <div class="drow"><span>مساحة بلا خدمة رياضية</span><b class="r">${cp(1-o.cov.pct)} · ${fmt(Math.round(o.cov.A*(1-o.cov.pct)*10)/10)} كم²</b></div>
