@@ -465,6 +465,14 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 @media (prefers-reduced-motion:reduce){#meMark .meP,.lst > .card,#hood .hc.on{animation:none}}
 
 .lst > .card:hover{border-color:#FFB020;box-shadow:0 0 0 3px rgba(255,176,32,.22),var(--sh-1)}
+
+/* ===== الشاشة الأساسية: مجموعات الأحياء (2026-12-14) ===== */
+.grpH{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:#FFF6EE;border:1px solid #F1D9C4;color:#8A3F12}
+.grpH b{font-size:15px}
+.grpH span{font-size:12px;opacity:.85;white-space:nowrap}
+.grpH.mine{background:#EAF6F0;border-color:#BFE0D0;color:#0B5D45}
+.grpH:first-child{margin-top:0}
+.grpE{padding:6px 4px 10px}
 </style>
 </head>
 <body>
@@ -787,7 +795,7 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
   G.zoomTo = (a) => view.goTo({ center:[a.lon,a.lat], zoom:16 }, {duration:600}).catch(()=>{});
   G.clear = () => { S.routeG = null; G.drawMe(); };
 
-  loadAll().then(() => { $("loading").style.display = "none"; initFilters(); render(); W.ready = true; dataReadyRes(); openFromHash();
+  loadAll().then(() => { $("loading").style.display = "none"; initFilters(); if (!S.advOpen) $("advBtn").onclick(); else render(); W.ready = true; dataReadyRes(); openFromHash();
       // جداول الرياضات والمرافق والأسعار والمدربين: بعد اكتمالها نعيد العرض بالبيانات الحقيقية
       RD.loadTables().then(() => { if (S.advOpen) renderAdv(); else render(); renderHood(); if (S.panel === "search") renderSearch(); if (S.panel === "detail" && S.sel) select(S.sel); })
         .catch(e => console.warn("تعذّر تحميل جداول التفاصيل", e)); })
@@ -1142,7 +1150,7 @@ function scopeSet(){
 function renderAdv(zoom){
   const q = S.advQ;
   $("mainMeta").hidden = false; $("list").hidden = false;
-  if (!q) { $("count").textContent = "اختر ما يناسبك ثم اضغط «بحث»"; $("sortNote").textContent = ""; $("list").innerHTML = ""; $("advN").hidden = true; return; }
+  if (!q) return renderGroups();
   let res = ALL.filter(a => advMatch(a, q));
   if (S.me) res = sortRes(res);
   else if (q.center) { res.forEach(a => a._d = km(q.center, a)); res.sort((x,y) => x._d - y._d); }
@@ -1156,6 +1164,33 @@ function renderAdv(zoom){
   bindCards($("list"));
   if (zoom && res.length && view) { const xs = res.map(a=>a.lon), ys = res.map(a=>a.lat);
     view.goTo({ target:G.ext({xmin:Math.min(...xs)-.01,ymin:Math.min(...ys)-.01,xmax:Math.max(...xs)+.01,ymax:Math.max(...ys)+.01,spatialReference:{wkid:4326}}) }, {duration:700}).catch(()=>{}); }
+}
+// الشاشة الأساسية: منشآت حيّك أولاً، ثم كل حي مجاور بعنوانه وتحته منشآته
+function renderGroups(){
+  $("advN").hidden = true;
+  const pre = x => (x||"").startsWith("حي") ? x : "حي " + x;
+  if (!$("welcome").hidden || S.locPending) { $("count").textContent = "جارٍ تحديد حيّك…"; $("sortNote").textContent = ""; $("list").innerHTML = ""; return; }
+  const groups = [];
+  if (S.myDistName) groups.push({ name: pre(S.myDistName), ids: S.hoodSet || new Set(), mine: true });
+  (S.nb || []).forEach(n => groups.push({ name: pre(n.name), ids: n.ids || new Set() }));
+  if (!groups.length) {
+    // بدون حي معروف: الأقرب لموقع المستخدم (أو كل المنشآت)
+    const res = sortRes(ALL.slice()).slice(0, S.me ? 30 : 60);
+    $("count").textContent = S.me ? "الأقرب لموقعك" : "كل المنشآت"; $("sortNote").textContent = "اختر من خيارات البحث أعلاه لتضييق النتائج";
+    MAIN_IDS = S.me ? res.map(a => a.OBJECTID) : null; applyMapFilter();
+    $("list").innerHTML = cards(res, 60); bindCards($("list")); return;
+  }
+  const all = new Set();
+  const html = groups.map(g => {
+    const res = sortRes(ALL.filter(a => g.ids.has(a.OBJECTID)));
+    res.forEach(a => all.add(a.OBJECTID));
+    return `<div class="grpH${g.mine ? " mine" : ""}"><b>${g.mine ? "📍 " : ""}${esc(g.name)}</b><span>${g.mine ? "حيّك" : "حي مجاور"} · ${fmt(res.length)} منشأة</span></div>` +
+      (res.length ? cards(res, 25) : `<div class="note grpE">لا توجد منشآت مسجلة في هذا الحي.</div>`);
+  }).join("");
+  $("count").textContent = S.nb ? "منشآت حيّك والأحياء المجاورة" : "منشآت حيّك";
+  $("sortNote").textContent = S.me ? "مرتبة بالأقرب لموقعك" : "";
+  MAIN_IDS = [...all]; applyMapFilter();
+  $("list").innerHTML = html; bindCards($("list"));
 }
 function render(zoom){
   if (S.advOpen) return renderAdv(zoom);
