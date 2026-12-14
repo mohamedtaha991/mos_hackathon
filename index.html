@@ -508,7 +508,12 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #adv .arow2 .note{background:var(--gold-l);color:#7A6232;border:1px solid #E9DCC0;border-radius:999px;padding:3px 9px}
 #adv.done{padding:8px 14px}
 #adv.done::before{margin:-8px -14px 8px}
-#adv .arow{scrollbar-width:none}#adv .arow::-webkit-scrollbar{display:none}
+#adv .arow{overflow-x:auto;padding-bottom:7px;scrollbar-width:thin;scrollbar-color:var(--gold) #EFEADF;cursor:grab;overscroll-behavior-x:contain}
+#adv .arow.drag{cursor:grabbing;user-select:none}
+#adv .arow::-webkit-scrollbar{height:5px;display:block}
+#adv .arow::-webkit-scrollbar-track{background:#EFEADF;border-radius:999px}
+#adv .arow::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px}
+#adv .arow::-webkit-scrollbar-thumb:hover{background:var(--green)}
 @media (max-width:760px){#adv > div:has(> .lbl){grid-template-columns:64px minmax(0,1fr);gap:6px;padding:6px 0}#adv .advHead{padding:10px 0 8px}#adv .advHead small{display:none}#adv .acard{height:30px;padding:0 9px}}
 </style>
 </head>
@@ -1391,6 +1396,28 @@ function addr(a){
   return [pre("مدينة", a.cityName), pre("حي", a.districtName), pre("شارع", a.streetName)].filter(Boolean).join(" ") || "—";
 }
 function setRouteInfo(t){ const el = document.getElementById("routeInfo"); if (el) el.textContent = t; }
+</script>
+
+<script>
+// تمرير صفوف البحث المتقدم أفقياً بعجلة الماوس أو بالسحب
+(function(){
+  const adv = document.getElementById("adv"); if (!adv) return;
+  adv.addEventListener("wheel", e => {
+    const r = e.target.closest(".arow"); if (!r || r.scrollWidth <= r.clientWidth + 2) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { r.scrollLeft -= e.deltaY; e.preventDefault(); }
+  }, { passive:false });
+  let d = null;
+  adv.addEventListener("pointerdown", e => {
+    const r = e.target.closest(".arow"); if (!r || e.pointerType !== "mouse" || r.scrollWidth <= r.clientWidth + 2) return;
+    d = { r, x:e.clientX, s:r.scrollLeft, moved:false };
+  });
+  window.addEventListener("pointermove", e => {
+    if (!d) return; const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 5) { d.moved = true; d.r.classList.add("drag"); }
+    if (d.moved) d.r.scrollLeft = d.s - dx;
+  });
+  window.addEventListener("pointerup", () => { if (d && d.moved) { const r = d.r; r.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture:true, once:true }); setTimeout(() => r.classList.remove("drag"), 0); } d = null; });
+})();
 </script>
 </body>
 </html>
