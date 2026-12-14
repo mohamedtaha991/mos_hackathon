@@ -769,7 +769,9 @@ const DASH = (() => {
       // الافتراضي: التدرج اللوني بس. نطاقات التغطية والفجوات والمنشآت بتظهر من المربعات اللي في المفتاح
       $("dLbl").innerHTML = LBL_OPTS.map(([k,l]) => `<label class="dtog"><input type="checkbox" data-k="${k}" autocomplete="off"${LBL_ON.has(k) ? " checked" : ""}>${l}</label>`).join("");
       $("dLbl").querySelectorAll("input").forEach(cb => { cb.checked = LBL_ON.has(cb.dataset.k); cb.onchange = () => { cb.checked ? LBL_ON.add(cb.dataset.k) : LBL_ON.delete(cb.dataset.k); relabel(); }; });
-      [["dBuf","buf"],["dGap","gap"],["dPts","pts"]].forEach(([id,k]) => { const cb = $(id); if (cb) { cb.checked = false; cb.onchange = () => { L[k].visible = cb.checked; if (k === "gap") L.gapD.visible = cb.checked; stdBox(); }; } });
+      [["dBuf","buf"],["dGap","gap"],["dPts","pts"]].forEach(([id,k]) => { const cb = $(id); if (cb) { cb.checked = false; cb.onchange = () => { L[k].visible = cb.checked; if (k === "gap") L.gapD.visible = cb.checked; stdBox();
+              // النطاقات والفجوات تُحسب عند مستوى المحافظة والحي فقط: ننبّه المستخدم لو هو في المملكة أو المنطقة
+              if (cb.checked && (D.level === "kingdom" || (D.level === "region" && k !== "pts"))) { busyD("اختر محافظة من الخريطة أو القائمة لعرض " + (k === "pts" ? "المنشآت" : k === "gap" ? "الفجوات" : "نطاقات التغطية"), true); clearTimeout(cb._t); cb._t = setTimeout(() => busyD(null), 3500); } }; } });
       L.lbl = new GraphicsLayer(); L.lblD = new GraphicsLayer();   // عناوين الأحياء بتظهر على طول لما المستخدم يختارها (كانت مستخبية لحد زووم قريب جداً)
       view = D.view = new MapView({ container:"dMap", extent:{ xmin:34.4, ymin:16.2, xmax:55.8, ymax:32.3, spatialReference:{wkid:4326} }, padding:{ top:8, right:8, bottom:8, left:8 }, constraints:{ snapToZoom:false },   // زووم كسري عشان المملكة تملا الخريطة popupEnabled:false,
         map:new Map({ basemap:new Basemap({ baseLayers:[new TileLayer({ url:"https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer" })] }),
