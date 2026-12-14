@@ -481,6 +481,35 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 .offbtn.on{background:linear-gradient(135deg,#C2611F,#E08A4F);color:#fff;border-color:#C2611F;box-shadow:0 6px 16px rgba(194,97,31,.3)}
 .tag.otag{background:#FFF0E2;color:#8A3F12;font-weight:600;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:760px){#offerBar{padding:4px 12px 0}}
+
+/* ===== البحث المتقدم: هوية رسمية (2026-12-14) ===== */
+:root{--gold:#B8975A;--gold-l:#F6EFE1}
+#adv{background:linear-gradient(180deg,#FFFFFF 0,#FCFBF8 100%);border:1px solid #E4DED0;border-top:0;border-radius:16px;box-shadow:0 10px 28px rgba(7,63,47,.10),0 1px 2px rgba(7,63,47,.06);padding:0 14px 0;position:relative;overflow-x:hidden}
+#adv::before{content:"";position:sticky;top:0;display:block;height:4px;margin:0 -14px;background:linear-gradient(90deg,var(--green-d),var(--green) 45%,var(--gold) 100%);border-radius:16px 16px 0 0;z-index:3}
+#adv .advHead{display:flex;align-items:center;gap:10px;padding:12px 0 10px;border-bottom:1px solid #EEE9DD;margin-bottom:2px}
+#adv .advSeal{width:34px;height:34px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--green),var(--green-d));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 3px 8px rgba(7,63,47,.25)}
+#adv .advHead b{display:block;font-size:15px;color:var(--green-d);font-weight:800;letter-spacing:-.1px}
+#adv .advHead small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+#adv > div:has(> .lbl){grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed #ECE7DB}
+#adv .lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3E4A44}
+#adv .lbl::before{content:"";width:3px;height:14px;border-radius:3px;background:var(--gold);flex:none}
+#adv .acard{height:32px;padding:0 11px;border:1px solid #DDD7C9;border-radius:999px;background:#fff;color:#2A3530;font-weight:600;font-size:12.5px;box-shadow:0 1px 1px rgba(16,24,20,.04);transition:background .18s,border-color .18s,box-shadow .18s,transform .12s}
+#adv .acard:hover{border-color:var(--gold);background:var(--gold-l);transform:translateY(-1px)}
+#adv .acard:active{transform:translateY(0)}
+#adv .acard.on{background:linear-gradient(135deg,var(--green),var(--green-d));border-color:var(--green-d);color:#fff;box-shadow:0 4px 12px rgba(7,63,47,.25),inset 0 0 0 1px rgba(255,255,255,.12)}
+#adv .acard.on::after{content:"✓";font-size:11px;font-weight:800;color:var(--gold-l);margin-inline-start:2px}
+#adv .row select{border:1px solid #DDD7C9;border-radius:10px;background:#fff;font:inherit;font-size:13px;padding:0 10px}
+#adv .row select:focus{border-color:var(--gold)}
+#adv .arow2{border-top:1px solid #EEE9DD;background:linear-gradient(transparent,#FCFBF8 25%);padding:12px 0 12px;margin-top:4px;gap:12px}
+#adv .agobtn{height:42px;border-radius:12px;font-weight:700;font-size:14.5px;letter-spacing:.2px;background:linear-gradient(135deg,var(--green) 0,var(--green-d) 100%);box-shadow:0 6px 16px rgba(7,63,47,.28),inset 0 -2px 0 rgba(184,151,90,.75);transition:filter .15s,transform .12s}
+#adv .agobtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#adv #aReset{color:#7A6232;text-decoration:none;border-bottom:1px solid rgba(184,151,90,.6);padding:0 0 1px;font-weight:600;font-size:12.5px}
+#adv #aReset:hover{color:var(--green-d);border-color:var(--green)}
+#adv .arow2 .note{background:var(--gold-l);color:#7A6232;border:1px solid #E9DCC0;border-radius:999px;padding:3px 9px}
+#adv.done{padding:8px 14px}
+#adv.done::before{margin:-8px -14px 8px}
+#adv .arow{scrollbar-width:none}#adv .arow::-webkit-scrollbar{display:none}
+@media (max-width:760px){#adv > div:has(> .lbl){grid-template-columns:64px minmax(0,1fr);gap:6px;padding:6px 0}#adv .advHead{padding:10px 0 8px}#adv .advHead small{display:none}#adv .acard{height:30px;padding:0 9px}}
 </style>
 </head>
 <body>
@@ -506,6 +535,7 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 </div>
 <div id="mainPanel" class="pv">
 <div class="filters" id="adv" hidden>
+<div class="advHead"><span class="advSeal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div><b>البحث المتقدم</b><small>حدّد معايير البحث للعثور على المنشأة المناسبة</small></div></div>
 <div id="aSum" hidden><span id="aSumT"></span><button id="aEdit" class="lnk">✏️ تعديل البحث</button></div>
 <div><div class="lbl">النطاق</div><div class="arow" id="aRange"></div></div>
 <div class="row" id="aPlace" hidden>
