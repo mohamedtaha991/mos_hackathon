@@ -646,8 +646,9 @@ if (typeof require === "undefined") {
   document.getElementById("loading").innerHTML = "تعذّر تحميل مكتبة الخرائط من js.arcgis.com.<br>نزّل الملف وافتحه في Chrome أو Edge مباشرة (وليس من معاينة الملفات)، وتأكد من الاتصال بالإنترنت.";
   throw new Error("ArcGIS SDK not loaded");
 }
-require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView","esri/layers/FeatureLayer","esri/Graphic","esri/rest/route","esri/rest/support/RouteParameters","esri/rest/support/FeatureSet","esri/geometry/Extent"], (Map, Basemap, TileLayer, MapView, FeatureLayer, Graphic, route, RouteParameters, FeatureSet, Extent) => {
-  G.ext = o => new Extent(o);   // goTo محتاج Extent حقيقي، الكائن العادي {type:"extent"} مش بيحرّك الخريطة
+require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView","esri/layers/FeatureLayer","esri/Graphic","esri/rest/route","esri/rest/support/RouteParameters","esri/rest/support/FeatureSet","esri/geometry/Extent","esri/layers/GraphicsLayer"], (Map, Basemap, TileLayer, MapView, FeatureLayer, Graphic, route, RouteParameters, FeatureSet, Extent, GraphicsLayer) => {
+  G.ext = o => new Extent(o);
+  G.mkG = o => new Graphic(o);   // goTo محتاج Extent حقيقي، الكائن العادي {type:"extent"} مش بيحرّك الخريطة
   const sym = c => ({type:"simple-marker",color:c,size:9,outline:{color:"#fff",width:1.2}});
   layer = new FeatureLayer({ url: LAYER_URL, outFields:["*"],
     renderer:{type:"unique-value",field:"facilityCategory",defaultSymbol:sym("#8A8F8C"),
@@ -659,7 +660,7 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
       symbol:{ type:"text", color:"#22302A", haloColor:"#ffffff", haloSize:2, font:{ size:12, weight:"bold" } } }],
     labelsVisible:true, popupEnabled:false });
   view = new MapView({ container:"view",
-    map:new Map({ basemap:new Basemap({baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer"})]}), layers:[districts, layer] }),
+    map:new Map({ basemap:new Basemap({baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer"})]}), layers:[districts, layer, (G.spLayer = new GraphicsLayer({ title:"أيقونات الرياضة" }))] }),
     center:[45,24], zoom:5, popupEnabled:false });
   view.ui.remove("zoom"); SHEET.set(SHEET.st);
   view.highlightOptions = { color:[255,176,32,1], haloOpacity:1, fillOpacity:0.35 };
@@ -699,7 +700,7 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
   };
   view.whenLayerView(layer).then(v => { lv = v; applyMapFilter(); });
   view.on("click", async e => {
-    const r = await view.hitTest(e, {include: layer});
+    const r = await view.hitTest(e, {include: [G.spLayer, layer]});
     if (r.results.length) return select(r.results[0].graphic.attributes.OBJECTID);
     G.pickDistrict(e.mapPoint);
   });
@@ -1142,6 +1143,39 @@ function applyMapFilter(){
   if (ids && S.panel === "detail" && S.sel != null && !ids.includes(S.sel)) ids = ids.concat(S.sel);
   lv.filter = ids ? { objectIds: ids } : null;
   glow(ids && ids.length <= 400 ? ids : null);
+  sportMarks(ids && ids.length <= 400 ? ids : null);
+}
+// البحث عن رياضة: نتائج البحث تظهر على الخريطة بأيقونة الرياضة نفسها وتنبض بقوة
+function activeSport(){
+  const from = S.panel === "detail" ? S.prev : S.panel;
+  const SPs = [...new Set(ALL.flatMap(a => dummyFor(a).sports))];
+  if (from === "search" && S.q && !S.hoodOnly) { const q = S.q.trim(); if (q.length >= 2) return SPs.find(x => x === q) || SPs.find(x => x.includes(q) || q.includes(x)) || null; }
+  if (from === "main" && S.advOpen && S.advQ && S.advQ.sports && S.advQ.sports.length) return S.advQ.sports[0];
+  return null;
+}
+const SP_SYM = {};
+function spSym(name, big){
+  const k = name + (big ? 1 : 0); if (SP_SYM[k]) return SP_SYM[k];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="${big ? 30 : 26}" fill="#F4C40E" opacity="${big ? .55 : .3}"/>
+    <circle cx="32" cy="32" r="21" fill="#1B8354" stroke="#fff" stroke-width="3"/>
+    <g transform="translate(19,19) scale(1.08)" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${sportPath(name)}</g></svg>`;
+  return SP_SYM[k] = { type:"picture-marker", url:"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), width:big ? 40 : 32, height:big ? 40 : 32 };
+}
+let spT = 0;
+function sportMarks(ids){
+  clearInterval(spT); spT = 0;
+  if (!G.spLayer) return;
+  G.spLayer.removeAll();
+  const sp = ids && activeSport();
+  if (!sp) return;
+  const set = new Set(ids);
+  const gs = ALL.filter(a => set.has(a.OBJECTID) && dummyFor(a).sports.includes(sp))
+    .map(a => G.mkG({ geometry:{ type:"point", longitude:a.lon, latitude:a.lat }, symbol:spSym(sp, false), attributes:{ OBJECTID:a.OBJECTID } }));
+  if (!gs.length) return;
+  G.spLayer.addMany(gs);
+  let big = false;
+  spT = setInterval(() => { big = !big; const sy = spSym(sp, big); G.spLayer.graphics.forEach(g => g.symbol = sy); }, 700);
 }
 // نتائج البحث تتوهج على الخريطة وتخفت بهدوء
 let glowT = 0;
