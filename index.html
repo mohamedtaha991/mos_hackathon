@@ -12,7 +12,7 @@
 <script src="photos.js"></script>
 <script src="https://js.arcgis.com/4.31/"></script>
 <style>
-:root{--green:#0E6B4F;--green-d:#094A37;--orange:#B8541A;--blue:#1F4E8C;--ink:#1C2421;--muted:#5A615D;--line:#E2DED3;--bg:#F6F4EE;--chip:#F0EEE7}
+:root{--green:#1B8354;--green-d:#074D31;--orange:#B8541A;--blue:#1F4E8C;--ink:#1C2421;--muted:#5A615D;--line:#E2DED3;--bg:#F6F4EE;--chip:#F0EEE7}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select{font-family:inherit;font-size:14px}
@@ -45,7 +45,7 @@ input[type=search],select{height:42px;border:1px solid #CFCABD;border-radius:8px
 .dhead h2{margin:0;font-size:19px}
 .sec h4{margin:0 0 6px;font-size:14px}
 .ptable{width:100%;border-collapse:collapse;font-size:14px}.ptable td{padding:7px 10px;border-bottom:1px solid var(--chip)}.ptable td:last-child{text-align:left;font-weight:600}
-.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#E3EFE9;color:#0E6B4F;margin:0 0 4px 4px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#E3EFE9;color:#1B8354;margin:0 0 4px 4px}
 .offer{background:#FFF3E6;color:#7A3410;border-radius:8px;padding:10px 12px;font-weight:600}
 .win{flex:1;min-height:0;display:flex;flex-direction:column;margin:10px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12);overflow:hidden;padding-bottom:6px}
 .win .banner{margin:0;border-radius:0;flex-shrink:0}.win .car,.win .route{flex-shrink:0}
@@ -198,14 +198,14 @@ main{flex:999 1 560px;min-width:0;position:relative;height:100%;min-height:480px
 @media (max-width:760px){#app{height:auto}aside{height:auto;flex:1 1 auto;width:100%}.lst{max-height:360px}main{height:70vh}}
 
 /* ================= طبقة التصميم الجديدة ================= */
-:root{--green:#0B5D45;--green-d:#073F2F;--green-2:#12A37A;--mint:#E7F4EE;--orange:#C2611F;--blue:#1F5BA8;--ink:#15201B;--muted:#5F6B65;--line:#E6E2D8;--bg:#F4F2EC;--chip:#F1EFE8;
-  --card:#FFFFFF;--r:14px;--sh-1:0 1px 2px rgba(16,24,20,.06),0 1px 3px rgba(16,24,20,.08);--sh-2:0 8px 24px rgba(16,24,20,.10);--sh-3:0 18px 50px rgba(16,24,20,.18);--ring:0 0 0 3px rgba(18,163,122,.25)}
+:root{--green:#1B8354;--green-d:#074D31;--green-2:#25A86B;--mint:#DFF6E7;--orange:#C2611F;--blue:#1F5BA8;--ink:#15201B;--muted:#5F6B65;--line:#E6E2D8;--bg:#F4F2EC;--chip:#F1EFE8;
+  --card:#FFFFFF;--r:14px;--sh-1:0 1px 2px rgba(16,24,20,.06),0 1px 3px rgba(16,24,20,.08);--sh-2:0 8px 24px rgba(16,24,20,.10);--sh-3:0 18px 50px rgba(16,24,20,.18);--ring:0 0 0 3px rgba(37,168,107,.25)}
 html,body{background:var(--bg);-webkit-font-smoothing:antialiased}
-::selection{background:#CDEBDD}
+::selection{background:#C9EFD7}
 *::-webkit-scrollbar{width:8px;height:6px}*::-webkit-scrollbar-thumb{background:#D5D1C6;border-radius:8px}*::-webkit-scrollbar-track{background:transparent}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:none;box-shadow:var(--ring)}
 /* الهيدر */
-header{background:radial-gradient(1200px 200px at 85% -40%,rgba(18,163,122,.55),transparent 60%),linear-gradient(120deg,#073F2F,#0B5D45 55%,#0E6B4F);padding:10px 22px;min-height:64px;box-shadow:0 2px 12px rgba(7,63,47,.25);position:relative;z-index:30}
+header{background:radial-gradient(1200px 200px at 85% -40%,rgba(37,168,107,.55),transparent 60%),linear-gradient(120deg,#074D31,#1B8354 55%,#1B8354);padding:10px 22px;min-height:64px;box-shadow:0 2px 12px rgba(7,77,49,.25);position:relative;z-index:30}
 header .brand{display:flex;align-items:center;gap:12px}
 header .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
@@ -221,8 +221,8 @@ aside{background:#FBFAF7;border-left:1px solid var(--line);box-shadow:4px 0 18px
 .filters{border-bottom:0;padding:16px 16px 10px}
 #q{height:46px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235F6B65' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 42px 0 12px;box-shadow:var(--sh-1);font-size:14.5px;transition:border-color .15s,box-shadow .15s}
 #q:focus{border-color:var(--green-2);box-shadow:var(--ring)}
-.btn{height:46px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 4px 12px rgba(11,93,69,.25);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,93,69,.32)}
+.btn{height:46px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 4px 12px rgba(27,131,84,.25);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(27,131,84,.32)}
 select{height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 10px;box-shadow:var(--sh-1)}
 .advbtn{height:34px;border-color:var(--line);background:#fff;box-shadow:var(--sh-1);transition:all .15s}
 .advbtn:hover{border-color:var(--green-2)}
@@ -242,14 +242,14 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #hood .near{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:#EEF4FB;color:var(--blue);font-weight:500}
 #hood .near:hover{background:#E2ECF8}
 .dchip{height:32px;border-color:var(--line);background:#fff;box-shadow:var(--sh-1);transition:all .15s}
-.dchip.on{box-shadow:0 4px 10px rgba(11,93,69,.25)}
+.dchip.on{box-shadow:0 4px 10px rgba(27,131,84,.25)}
 .dchip[data-s^="nb"].on{background:var(--orange);border-color:var(--orange);box-shadow:0 4px 10px rgba(194,97,31,.25)}
 /* البحث المتقدم */
 #adv{background:#fff;margin:0 16px 8px;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:14px 14px 0;max-height:calc(100% - 50px)}
 #adv .arow2{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 30%);padding:14px 0 12px;margin-top:6px;z-index:2}
 .acard{height:38px;border-color:var(--line);border-radius:11px;background:#FAF9F6;transition:all .15s;font-weight:500}
 .acard:hover{border-color:var(--green-2);background:#fff}
-.acard.on{background:var(--green);border-color:var(--green);box-shadow:0 4px 10px rgba(11,93,69,.22)}
+.acard.on{background:var(--green);border-color:var(--green);box-shadow:0 4px 10px rgba(27,131,84,.22)}
 .agobtn{height:44px}
 /* بطاقات المنشآت */
 .card{position:relative;padding:12px 14px 12px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
@@ -300,8 +300,8 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 /* نافذة الترحيب */
 #welcome{background:rgba(7,30,22,.55);backdrop-filter:blur(3px)}
 .wbox{border-radius:22px;box-shadow:var(--sh-3)}
-.wtop{background:radial-gradient(500px 160px at 80% -20%,rgba(18,163,122,.6),transparent 60%),linear-gradient(135deg,#073F2F,#0B5D45);padding:26px 22px 22px}
-.wbtn{height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 6px 16px rgba(11,93,69,.3)}
+.wtop{background:radial-gradient(500px 160px at 80% -20%,rgba(37,168,107,.6),transparent 60%),linear-gradient(135deg,#074D31,#1B8354);padding:26px 22px 22px}
+.wbtn{height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 6px 16px rgba(27,131,84,.3)}
 .wloc{border-radius:12px;background:#EEF4FB}
 /* لوحة المؤشرات */
 .wrap{padding:24px;gap:18px}
@@ -403,8 +403,8 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #hood .hlbl{font-size:12px;color:var(--muted);margin:2px 0 4px}
 #hood .hmsg{font-size:14.5px}
 #hood .hc{height:36px;padding:0 12px;font-size:13.5px}
-#hood .near{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#0E6B4F,#12A37A);color:#fff;box-shadow:0 6px 16px rgba(14,107,79,.25);text-align:right}
-#hood .near:hover{background:linear-gradient(135deg,#0B5D45,#0E8A66)}
+#hood .near{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,#1B8354,#25A86B);color:#fff;box-shadow:0 6px 16px rgba(14,107,79,.25);text-align:right}
+#hood .near:hover{background:linear-gradient(135deg,#1B8354,#0E8A66)}
 #hood .near span{font-size:12px;opacity:.85}
 #hood .near b{font-size:15px}
 #hood .near em{font-style:normal;font-size:12.5px;opacity:.9}
@@ -459,8 +459,8 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 .lst > .card:nth-child(2){animation-delay:.04s}.lst > .card:nth-child(3){animation-delay:.08s}.lst > .card:nth-child(4){animation-delay:.12s}.lst > .card:nth-child(5){animation-delay:.16s}.lst > .card:nth-child(6){animation-delay:.2s}.lst > .card:nth-child(n+7){animation-delay:.24s}
 @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #hood .hc{transition:background .25s,border-color .25s,box-shadow .25s,transform .2s}
-#hood .hc.on{box-shadow:0 0 0 3px rgba(18,163,122,.18),0 6px 14px rgba(11,93,69,.25);animation:chipGlow 2.8s ease-in-out infinite}
-@keyframes chipGlow{0%,100%{box-shadow:0 0 0 3px rgba(18,163,122,.12),0 4px 10px rgba(11,93,69,.2)}50%{box-shadow:0 0 0 6px rgba(18,163,122,.22),0 8px 18px rgba(11,93,69,.3)}}
+#hood .hc.on{box-shadow:0 0 0 3px rgba(37,168,107,.18),0 6px 14px rgba(27,131,84,.25);animation:chipGlow 2.8s ease-in-out infinite}
+@keyframes chipGlow{0%,100%{box-shadow:0 0 0 3px rgba(37,168,107,.12),0 4px 10px rgba(27,131,84,.2)}50%{box-shadow:0 0 0 6px rgba(37,168,107,.22),0 8px 18px rgba(27,131,84,.3)}}
 @media (prefers-reduced-motion:reduce){#meMark .meP,.lst > .card,#hood .hc.on{animation:none}}
 
 .lst > .card:hover{border-color:#FFB020;box-shadow:0 0 0 3px rgba(255,176,32,.22),var(--sh-1)}
@@ -469,7 +469,7 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 .grpH{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:#FFF6EE;border:1px solid #F1D9C4;color:#8A3F12}
 .grpH b{font-size:15px}
 .grpH span{font-size:12px;opacity:.85;white-space:nowrap}
-.grpH.mine{background:#EAF6F0;border-color:#BFE0D0;color:#0B5D45}
+.grpH.mine{background:#EAF6F0;border-color:#BFE0D0;color:#1B8354}
 .grpH:first-child{margin-top:0}
 .grpE{padding:6px 4px 10px}
 
@@ -482,11 +482,11 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 @media (max-width:760px){#offerBar{padding:4px 12px 0}}
 
 /* ===== البحث المتقدم: هوية رسمية (2026-12-14) ===== */
-:root{--gold:#B8975A;--gold-l:#F6EFE1}
-#adv{background:linear-gradient(180deg,#FFFFFF 0,#FCFBF8 100%);border:1px solid #E4DED0;border-top:0;border-radius:16px;box-shadow:0 10px 28px rgba(7,63,47,.10),0 1px 2px rgba(7,63,47,.06);padding:0 14px 0;position:relative;overflow-x:hidden}
+:root{--gold:#C9A227;--gold-l:#FBF5DC}
+#adv{background:linear-gradient(180deg,#FFFFFF 0,#FCFBF8 100%);border:1px solid #E4DED0;border-top:0;border-radius:16px;box-shadow:0 10px 28px rgba(7,77,49,.10),0 1px 2px rgba(7,77,49,.06);padding:0 14px 0;position:relative;overflow-x:hidden}
 #adv::before{content:"";position:sticky;top:0;display:block;height:4px;margin:0 -14px;background:linear-gradient(90deg,var(--green-d),var(--green) 45%,var(--gold) 100%);border-radius:16px 16px 0 0;z-index:3}
 #adv .advHead{display:flex;align-items:center;gap:10px;padding:12px 0 10px;border-bottom:1px solid #EEE9DD;margin-bottom:2px}
-#adv .advSeal{width:34px;height:34px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--green),var(--green-d));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 3px 8px rgba(7,63,47,.25)}
+#adv .advSeal{width:34px;height:34px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--green),var(--green-d));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 3px 8px rgba(7,77,49,.25)}
 #adv .advHead b{display:block;font-size:15px;color:var(--green-d);font-weight:800;letter-spacing:-.1px}
 #adv .advHead small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
 #adv > div:has(> .lbl){grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed #ECE7DB}
@@ -495,16 +495,16 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #adv .acard{height:32px;padding:0 11px;border:1px solid #DDD7C9;border-radius:999px;background:#fff;color:#2A3530;font-weight:600;font-size:12.5px;box-shadow:0 1px 1px rgba(16,24,20,.04);transition:background .18s,border-color .18s,box-shadow .18s,transform .12s}
 #adv .acard:hover{border-color:var(--gold);background:var(--gold-l);transform:translateY(-1px)}
 #adv .acard:active{transform:translateY(0)}
-#adv .acard.on{background:linear-gradient(135deg,var(--green),var(--green-d));border-color:var(--green-d);color:#fff;box-shadow:0 4px 12px rgba(7,63,47,.25),inset 0 0 0 1px rgba(255,255,255,.12)}
+#adv .acard.on{background:linear-gradient(135deg,var(--green),var(--green-d));border-color:var(--green-d);color:#fff;box-shadow:0 4px 12px rgba(7,77,49,.25),inset 0 0 0 1px rgba(255,255,255,.12)}
 #adv .acard.on::after{content:"✓";font-size:11px;font-weight:800;color:var(--gold-l);margin-inline-start:2px}
 #adv .row select{border:1px solid #DDD7C9;border-radius:10px;background:#fff;font:inherit;font-size:13px;padding:0 10px}
 #adv .row select:focus{border-color:var(--gold)}
 #adv .arow2{border-top:1px solid #EEE9DD;background:linear-gradient(transparent,#FCFBF8 25%);padding:12px 0 12px;margin-top:4px;gap:12px}
-#adv .agobtn{height:42px;border-radius:12px;font-weight:700;font-size:14.5px;letter-spacing:.2px;background:linear-gradient(135deg,var(--green) 0,var(--green-d) 100%);box-shadow:0 6px 16px rgba(7,63,47,.28),inset 0 -2px 0 rgba(184,151,90,.75);transition:filter .15s,transform .12s}
+#adv .agobtn{height:42px;border-radius:12px;font-weight:700;font-size:14.5px;letter-spacing:.2px;background:linear-gradient(135deg,var(--green) 0,var(--green-d) 100%);box-shadow:0 6px 16px rgba(7,77,49,.28),inset 0 -2px 0 rgba(184,151,90,.75);transition:filter .15s,transform .12s}
 #adv .agobtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-#adv #aReset{color:#7A6232;text-decoration:none;border-bottom:1px solid rgba(184,151,90,.6);padding:0 0 1px;font-weight:600;font-size:12.5px}
+#adv #aReset{color:#6E5A12;text-decoration:none;border-bottom:1px solid rgba(184,151,90,.6);padding:0 0 1px;font-weight:600;font-size:12.5px}
 #adv #aReset:hover{color:var(--green-d);border-color:var(--green)}
-#adv .arow2 .note{background:var(--gold-l);color:#7A6232;border:1px solid #E9DCC0;border-radius:999px;padding:3px 9px}
+#adv .arow2 .note{background:var(--gold-l);color:#6E5A12;border:1px solid #E9DCC0;border-radius:999px;padding:3px 9px}
 #adv.done{padding:8px 14px}
 #adv.done::before{margin:-8px -14px 8px}
 #adv .arow{overflow-x:auto;padding-bottom:7px;scrollbar-width:thin;scrollbar-color:var(--gold) #EFEADF;cursor:grab;overscroll-behavior-x:contain}
@@ -514,11 +514,23 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #adv .arow::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px}
 #adv .arow::-webkit-scrollbar-thumb:hover{background:var(--green)}
 @media (max-width:760px){#adv > div:has(> .lbl){grid-template-columns:64px minmax(0,1fr);gap:6px;padding:6px 0}#adv .advHead{padding:10px 0 8px}#adv .advHead small{display:none}#adv .acard{height:30px;padding:0 9px}}
+
+/* ===== هوية وزارة الرياضة (2026-12-14): ألوان الوزارة + الشعار ===== */
+:root{--green:#1B8354;--green-d:#074D31;--green-2:#25A86B;--mint:#DFF6E7;--ink:#1F2A37;--muted:#4D5761;--line:#E5E7EB;--bg:#F9FAFB;--chip:#F3F4F6;--gold:#C9A227;--gold-l:#FBF5DC;--ring:0 0 0 3px rgba(27,131,84,.25)}
+html,body{background:var(--bg)}
+header{position:relative;background:linear-gradient(120deg,#074D31 0%,#0F6B44 55%,#1B8354 100%) !important;box-shadow:0 2px 12px rgba(7,77,49,.25)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#0083C6 0 25%,#F4C40E 25% 50%,#009E3D 50% 75%,#DF0826 75% 100%);opacity:.9}
+header .brand{gap:14px}
+.moslogo{display:inline-flex;align-items:center;flex:none}
+.moslogo img{height:40px;width:auto;display:block}
+.mossep{width:1px;height:34px;background:rgba(255,255,255,.35);flex:none}
+header .logo{display:none}
+@media (max-width:760px){.moslogo img{height:32px}.mossep{height:26px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
+<div class="brand"><a class="moslogo" href="https://www.mos.gov.sa/ar" target="_blank" rel="noopener" title="وزارة الرياضة"><img src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.closest('.moslogo').remove()"></a><span class="mossep"></span><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
 <nav>
 <button id="tabMap" class="on">الخريطة</button>
 <a href="dashboard.html">لوحة المؤشرات</a>
@@ -598,13 +610,13 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 <div id="busy" hidden role="status" aria-live="polite"><i class="spin"></i><span></span></div>
 <div id="toast" hidden role="status"></div>
 <div id="loading">جارٍ تحميل المنشآت…</div>
-<div class="legend"><span><i style="background:#0E6B4F"></i>أندية</span><span><i style="background:#B8541A"></i>أكاديميات</span><span><i style="background:#1F4E8C"></i>مراكز</span></div>
+<div class="legend"><span><i style="background:#1B8354"></i>أندية</span><span><i style="background:#B8541A"></i>أكاديميات</span><span><i style="background:#1F4E8C"></i>مراكز</span></div>
 </main>
 </div>
 
 <script>
 const LAYER_URL = RD.FAC;   // الطبقة الجديدة SportsClubs_Hackathon3 (realdata.js)
-const CAT = {1:{n:"أكاديمية",pl:"أكاديميات",c:"#B8541A"},2:{n:"نادٍ",pl:"أندية",c:"#0E6B4F"},3:{n:"مركز",pl:"مراكز",c:"#1F4E8C"},100:{n:"غير معروف",pl:"غير معروف",c:"#8A8F8C"}};
+const CAT = {1:{n:"أكاديمية",pl:"أكاديميات",c:"#B8541A"},2:{n:"نادٍ",pl:"أندية",c:"#1B8354"},3:{n:"مركز",pl:"مراكز",c:"#1F4E8C"},100:{n:"غير معروف",pl:"غير معروف",c:"#8A8F8C"}};
 const GEN = {1:"رجالية",2:"نسائية",100:"غير معرّف"};
 const S = { q:"", region:"", city:"", cat:null, gender:null, sport:"", age:"", needs:false, amen:[], me:null, sel:null, panel:"main", prev:"main" };
 // نافذة الترحيب: نطلب الموقع من المتصفح فقط بعد ما المستخدم يوافق
@@ -710,7 +722,7 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
     const ids = await layer.queryObjectIds({ geometry:f.geometry, spatialRelationship:"intersects" }).catch(() => []);
     busy(null);
     S.pick = { name, geom:f.geometry, ids:new Set(ids||[]),
-      g:new Graphic({ geometry:f.geometry, symbol:{type:"simple-fill",color:[14,107,79,0.08],outline:{color:[14,107,79,0.95],width:2.2}} }) };
+      g:new Graphic({ geometry:f.geometry, symbol:{type:"simple-fill",color:[27,131,84,0.08],outline:{color:[27,131,84,0.95],width:2.2}} }) };
     setScope("pick");
   };
 
@@ -1152,7 +1164,7 @@ function cards(res, limit){
       <div style="flex:1;min-width:0">
         <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.facilityName||"بدون اسم")}</b>${S.me?`<span class="sub">${km(S.me,a).toFixed(1)} كم</span>`:""}</div>
         <div class="sub">${esc([a.districtName,a.cityName].filter(Boolean).join("، "))} · ${esc(dummyFor(a).sports.join("، "))}</div>
-        <div class="tags">${a.sectorType === 1 ? `<span class="tag" style="background:#E6F2EC;color:#0B5D45;font-weight:700">حكومي</span>` : ""}<span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}${dummyFor(a).offer ? `<span class="tag otag" title="${esc(dummyFor(a).offer)}">🎁 ${esc(dummyFor(a).offer)}</span>` : ""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
+        <div class="tags">${a.sectorType === 1 ? `<span class="tag" style="background:#E6F2EC;color:#1B8354;font-weight:700">حكومي</span>` : ""}<span class="tag">${cat(a).n}</span><span class="tag">${GEN[a.facilityGender]||GEN[100]}</span>${dummyFor(a).needs?`<span class="tag" style="background:#E3ECF7;color:#1F4E8C">مهيأ: ${dummyFor(a).needs}</span>`:""}${dummyFor(a).offer ? `<span class="tag otag" title="${esc(dummyFor(a).offer)}">🎁 ${esc(dummyFor(a).offer)}</span>` : ""}<span class="tag" style="background:none;font-weight:600">من ${fmt(dummyFor(a).priceFrom)} ر.س/شهر</span></div>
       </div>
     </button>`).join("")
     + (res.length>limit ? `<div class="note" style="text-align:center;padding:8px">يُعرض أول ${limit} نتيجة من ${fmt(res.length)}.</div>` : "")
@@ -1341,11 +1353,11 @@ function paintDetail(a, locating, denied){
       <div class="sec"><h4>المرافق</h4>${D.amenities.map(x=>`<span class="pill" style="background:var(--chip);color:var(--ink)">✓ ${esc(x)}</span>`).join("")}</div>
       <div class="sec"><h4>الخدمات</h4>${D.services.map(x=>`<span class="pill" style="background:#E8F0FC;color:#1F4E8C">✓ ${esc(x)}</span>`).join("")}</div>
       <div class="sec"><h4>التواصل</h4><div dir="ltr" style="text-align:right">${D.phone}</div><div dir="ltr" style="text-align:right">${D.email}</div></div>
-      ${D.edited ? `<div class="soon" style="background:#EAF6F0;border-color:#9BD3B8;color:#0B5D45">✓ حدّث النادي هذه البيانات عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>` : `<div class="soon">كل البيانات أعلاه، عدا الاسم والعنوان، بيانات تجريبية للعرض. يستبدلها النادي ببياناته الحقيقية عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>`}
+      ${D.edited ? `<div class="soon" style="background:#EAF6F0;border-color:#9BD3B8;color:#1B8354">✓ حدّث النادي هذه البيانات عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>` : `<div class="soon">كل البيانات أعلاه، عدا الاسم والعنوان، بيانات تجريبية للعرض. يستبدلها النادي ببياناته الحقيقية عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>`}
     </div></div>`;
   startCarousel();
   $("closeD").onclick = () => show(S.prev === "search" && S.q ? "search" : "main");
-  $("shareD").onclick = () => { const t = `${a.facilityName} – https://www.google.com/maps?q=${a.lat},${a.lon}`; if (navigator.share) navigator.share({text:t}).catch(()=>{}); else navigator.clipboard?.writeText(t).then(()=>{$("shareD").title="تم النسخ"; $("shareD").style.background="#fff"; $("shareD").style.color="#0E6B4F";}); };
+  $("shareD").onclick = () => { const t = `${a.facilityName} – https://www.google.com/maps?q=${a.lat},${a.lon}`; if (navigator.share) navigator.share({text:t}).catch(()=>{}); else navigator.clipboard?.writeText(t).then(()=>{$("shareD").title="تم النسخ"; $("shareD").style.background="#fff"; $("shareD").style.color="#1B8354";}); };
 }
 
 let carTimer;

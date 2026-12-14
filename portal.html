@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
 <script src="https://js.arcgis.com/4.31/"></script>
 <style>
-:root{--green:#0E6B4F;--green-d:#094A37;--orange:#B8541A;--blue:#1F4E8C;--ink:#1C2421;--muted:#5A615D;--line:#E2DED3;--bg:#F6F4EE;--chip:#F0EEE7}
+:root{--green:#1B8354;--green-d:#074D31;--orange:#B8541A;--blue:#1F4E8C;--ink:#1C2421;--muted:#5A615D;--line:#E2DED3;--bg:#F6F4EE;--chip:#F0EEE7}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select{font-family:inherit;font-size:14px}
@@ -44,7 +44,7 @@ input[type=search],select{height:42px;border:1px solid #CFCABD;border-radius:8px
 .dhead h2{margin:0;font-size:19px}
 .sec h4{margin:0 0 6px;font-size:14px}
 .ptable{width:100%;border-collapse:collapse;font-size:14px}.ptable td{padding:7px 10px;border-bottom:1px solid var(--chip)}.ptable td:last-child{text-align:left;font-weight:600}
-.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#E3EFE9;color:#0E6B4F;margin:0 0 4px 4px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:#E3EFE9;color:#1B8354;margin:0 0 4px 4px}
 .offer{background:#FFF3E6;color:#7A3410;border-radius:8px;padding:10px 12px;font-weight:600}
 .win{flex:1;min-height:0;display:flex;flex-direction:column;margin:10px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.12);overflow:hidden;padding-bottom:6px}
 .win .banner{margin:0;border-radius:0;flex-shrink:0}.win .car,.win .route{flex-shrink:0}
@@ -197,14 +197,14 @@ main{flex:999 1 560px;min-width:0;position:relative;height:100%;min-height:480px
 @media (max-width:760px){#app{height:auto}aside{height:auto;flex:1 1 auto;width:100%}.lst{max-height:360px}main{height:70vh}}
 
 /* ================= طبقة التصميم الجديدة ================= */
-:root{--green:#0B5D45;--green-d:#073F2F;--green-2:#12A37A;--mint:#E7F4EE;--orange:#C2611F;--blue:#1F5BA8;--ink:#15201B;--muted:#5F6B65;--line:#E6E2D8;--bg:#F4F2EC;--chip:#F1EFE8;
-  --card:#FFFFFF;--r:14px;--sh-1:0 1px 2px rgba(16,24,20,.06),0 1px 3px rgba(16,24,20,.08);--sh-2:0 8px 24px rgba(16,24,20,.10);--sh-3:0 18px 50px rgba(16,24,20,.18);--ring:0 0 0 3px rgba(18,163,122,.25)}
+:root{--green:#1B8354;--green-d:#074D31;--green-2:#25A86B;--mint:#DFF6E7;--orange:#C2611F;--blue:#1F5BA8;--ink:#15201B;--muted:#5F6B65;--line:#E6E2D8;--bg:#F4F2EC;--chip:#F1EFE8;
+  --card:#FFFFFF;--r:14px;--sh-1:0 1px 2px rgba(16,24,20,.06),0 1px 3px rgba(16,24,20,.08);--sh-2:0 8px 24px rgba(16,24,20,.10);--sh-3:0 18px 50px rgba(16,24,20,.18);--ring:0 0 0 3px rgba(37,168,107,.25)}
 html,body{background:var(--bg);-webkit-font-smoothing:antialiased}
-::selection{background:#CDEBDD}
+::selection{background:#C9EFD7}
 *::-webkit-scrollbar{width:8px;height:6px}*::-webkit-scrollbar-thumb{background:#D5D1C6;border-radius:8px}*::-webkit-scrollbar-track{background:transparent}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:none;box-shadow:var(--ring)}
 /* الهيدر */
-header{background:radial-gradient(1200px 200px at 85% -40%,rgba(18,163,122,.55),transparent 60%),linear-gradient(120deg,#073F2F,#0B5D45 55%,#0E6B4F);padding:10px 22px;min-height:64px;box-shadow:0 2px 12px rgba(7,63,47,.25);position:relative;z-index:30}
+header{background:radial-gradient(1200px 200px at 85% -40%,rgba(37,168,107,.55),transparent 60%),linear-gradient(120deg,#074D31,#1B8354 55%,#1B8354);padding:10px 22px;min-height:64px;box-shadow:0 2px 12px rgba(7,77,49,.25);position:relative;z-index:30}
 header .brand{display:flex;align-items:center;gap:12px}
 header .logo{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
@@ -220,8 +220,8 @@ aside{background:#FBFAF7;border-left:1px solid var(--line);box-shadow:4px 0 18px
 .filters{border-bottom:0;padding:16px 16px 10px}
 #q{height:46px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235F6B65' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 42px 0 12px;box-shadow:var(--sh-1);font-size:14.5px;transition:border-color .15s,box-shadow .15s}
 #q:focus{border-color:var(--green-2);box-shadow:var(--ring)}
-.btn{height:46px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 4px 12px rgba(11,93,69,.25);transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,93,69,.32)}
+.btn{height:46px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 4px 12px rgba(27,131,84,.25);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(27,131,84,.32)}
 select{height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 10px;box-shadow:var(--sh-1)}
 .advbtn{height:34px;border-color:var(--line);background:#fff;box-shadow:var(--sh-1);transition:all .15s}
 .advbtn:hover{border-color:var(--green-2)}
@@ -241,14 +241,14 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 #hood .near{display:block;width:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:#EEF4FB;color:var(--blue);font-weight:500}
 #hood .near:hover{background:#E2ECF8}
 .dchip{height:32px;border-color:var(--line);background:#fff;box-shadow:var(--sh-1);transition:all .15s}
-.dchip.on{box-shadow:0 4px 10px rgba(11,93,69,.25)}
+.dchip.on{box-shadow:0 4px 10px rgba(27,131,84,.25)}
 .dchip[data-s^="nb"].on{background:var(--orange);border-color:var(--orange);box-shadow:0 4px 10px rgba(194,97,31,.25)}
 /* البحث المتقدم */
 #adv{background:#fff;margin:0 16px 8px;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:14px 14px 0;max-height:calc(100% - 50px)}
 #adv .arow2{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 30%);padding:14px 0 12px;margin-top:6px;z-index:2}
 .acard{height:38px;border-color:var(--line);border-radius:11px;background:#FAF9F6;transition:all .15s;font-weight:500}
 .acard:hover{border-color:var(--green-2);background:#fff}
-.acard.on{background:var(--green);border-color:var(--green);box-shadow:0 4px 10px rgba(11,93,69,.22)}
+.acard.on{background:var(--green);border-color:var(--green);box-shadow:0 4px 10px rgba(27,131,84,.22)}
 .agobtn{height:44px}
 /* بطاقات المنشآت */
 .card{position:relative;padding:12px 14px 12px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh-1);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
@@ -299,8 +299,8 @@ select{height:42px;border-radius:10px;border:1px solid var(--line);background:#f
 /* نافذة الترحيب */
 #welcome{background:rgba(7,30,22,.55);backdrop-filter:blur(3px)}
 .wbox{border-radius:22px;box-shadow:var(--sh-3)}
-.wtop{background:radial-gradient(500px 160px at 80% -20%,rgba(18,163,122,.6),transparent 60%),linear-gradient(135deg,#073F2F,#0B5D45);padding:26px 22px 22px}
-.wbtn{height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 6px 16px rgba(11,93,69,.3)}
+.wtop{background:radial-gradient(500px 160px at 80% -20%,rgba(37,168,107,.6),transparent 60%),linear-gradient(135deg,#074D31,#1B8354);padding:26px 22px 22px}
+.wbtn{height:48px;border-radius:12px;background:linear-gradient(135deg,var(--green-2),var(--green));box-shadow:0 6px 16px rgba(27,131,84,.3)}
 .wloc{border-radius:12px;background:#EEF4FB}
 /* لوحة المؤشرات */
 .wrap{padding:24px;gap:18px}
@@ -432,7 +432,7 @@ html,body{height:auto;min-height:100%}
 .otpw{position:fixed;inset:0;z-index:80;background:rgba(7,30,22,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
 .otpw[hidden],.sms[hidden]{display:none}
 .otpb{background:#fff;border-radius:20px;width:min(420px,100%);padding:26px 24px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.otpi{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#0B5D45,#12A37A);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.otpi{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#1B8354,#25A86B);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .otpb h2{margin:0 0 4px;font-size:20px;color:var(--green-d)}.otpf{font-size:13px;color:var(--muted);margin-bottom:10px}
 .otpb p{font-size:14.5px;line-height:1.8;margin:8px 0 14px}.otpb p b{font-size:16px;letter-spacing:1px;unicode-bidi:isolate;direction:ltr;display:inline-block}
 .otpc{display:flex;justify-content:center;gap:10px;margin-bottom:8px}
@@ -469,11 +469,23 @@ html,body{height:auto;min-height:100%}
   .pacts{width:100%}
   .pacts .pbtn{flex:1}
 }
+
+/* ===== هوية وزارة الرياضة (2026-12-14): ألوان الوزارة + الشعار ===== */
+:root{--green:#1B8354;--green-d:#074D31;--green-2:#25A86B;--mint:#DFF6E7;--ink:#1F2A37;--muted:#4D5761;--line:#E5E7EB;--bg:#F9FAFB;--chip:#F3F4F6;--gold:#C9A227;--gold-l:#FBF5DC;--ring:0 0 0 3px rgba(27,131,84,.25)}
+html,body{background:var(--bg)}
+header{position:relative;background:linear-gradient(120deg,#074D31 0%,#0F6B44 55%,#1B8354 100%) !important;box-shadow:0 2px 12px rgba(7,77,49,.25)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#0083C6 0 25%,#F4C40E 25% 50%,#009E3D 50% 75%,#DF0826 75% 100%);opacity:.9}
+header .brand{gap:14px}
+.moslogo{display:inline-flex;align-items:center;flex:none}
+.moslogo img{height:40px;width:auto;display:block}
+.mossep{width:1px;height:34px;background:rgba(255,255,255,.35);flex:none}
+header .logo{display:none}
+@media (max-width:760px){.moslogo img{height:32px}.mossep{height:26px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
+<div class="brand"><a class="moslogo" href="https://www.mos.gov.sa/ar" target="_blank" rel="noopener" title="وزارة الرياضة"><img src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.closest('.moslogo').remove()"></a><span class="mossep"></span><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
 <nav>
 <a href="index.html">الخريطة</a>
 <a href="dashboard.html">لوحة المؤشرات</a>
@@ -646,7 +658,7 @@ function showMap(a){
   if (typeof require === "undefined") return;
   require(["esri/Map","esri/views/MapView","esri/layers/TileLayer","esri/Basemap","esri/Graphic","esri/geometry/Point"], (Map, MapView, TileLayer, Basemap, Graphic, Point) => {
     const pt = new Point({ longitude:a.lon, latitude:a.lat });
-    const g = new Graphic({ geometry:pt, symbol:{ type:"simple-marker", color:({1:"#B8541A",2:"#0E6B4F",3:"#1F4E8C"})[a.facilityCategory] || "#8A8F8C", size:16, outline:{ color:"#fff", width:3 } } });
+    const g = new Graphic({ geometry:pt, symbol:{ type:"simple-marker", color:({1:"#B8541A",2:"#1B8354",3:"#1F4E8C"})[a.facilityCategory] || "#8A8F8C", size:16, outline:{ color:"#fff", width:3 } } });
     if (!MAPV) {
       MAPV = new MapView({ container:"pMap", center:[a.lon, a.lat], zoom:16, constraints:{ snapToZoom:false },
         map:new Map({ basemap:new Basemap({ baseLayers:[new TileLayer({ url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer" })] }) }) });
