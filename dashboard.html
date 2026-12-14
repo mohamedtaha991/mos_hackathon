@@ -417,6 +417,20 @@ html,body{height:100%}
   .dtog{min-height:34px}
   .dstdbox{left:8px;right:8px;top:8px;width:auto;max-width:none}
 }
+
+/* ===== رسم القطاع: حكومي / خاص (2026-12-14) ===== */
+.sect{display:flex;align-items:center;gap:16px}
+.donut{--g:0%;width:110px;height:110px;flex:none;border-radius:50%;background:conic-gradient(#0B5D45 0 var(--g),#C2611F var(--g) 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(16,24,20,.12)}
+.donut > div{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.donut b{font-size:16px;color:var(--ink)}.donut span{font-size:10.5px;color:var(--muted)}
+.sleg{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.sl{display:grid;grid-template-columns:12px 1fr auto 40px;align-items:center;gap:8px;font-size:13px}
+.sl i{width:12px;height:12px;border-radius:4px}.sl b{font-size:14px}.sl small{color:var(--muted);text-align:left}
+.ssub{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);padding-inline-start:20px}
+.ssub i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px}
+.sstack{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:10px;background:#EEEBE3}
+.sstack i{display:block;height:100%}
+@media (max-width:760px){.donut{width:92px;height:92px}.donut > div{width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -652,6 +666,25 @@ const DASH = (() => {
       `<div class="brow"><span class="bl">${l}${est ? ' <em>تجريبي</em>' : ""}</span><span class="bt"><i style="width:${Math.max(1.5, v/max*100)}%;background:${c}"></i></span><b>${fmt(v)}</b><small>${Math.round(v/n*100)}%</small></div>`).join("")}</div>
       <div class="dnote">كل الأرقام من طبقة المنشآت. الجنس والقطاع بيانات فعلية، أما الأعمار والتهيئة لذوي الإعاقة فما زالت تجريبية في الطبقة. وقد تُحتسب المنشأة الواحدة في أكثر من فئة.</div></div>`;
   }
+  // رسم بياني: المنشآت الحكومية مقابل القطاع الخاص (بيانات فعلية من حقل sectorType)
+  function sectors(list){
+    const n = list.length, g = list.filter(a => a.sectorType === 1).length, p = n - g;
+    const gp = n ? g / n * 100 : 0, pct = v => n ? (v / n * 100).toFixed(v && v / n < .01 ? 1 : 0) + "%" : "0%";
+    const cat = k => list.filter(a => a.sectorType !== 1 && a.facilityCategory === k).length;
+    const sub = [["أندية", cat(2), "#C2611F"], ["أكاديميات", cat(1), "#D98A4E"], ["مراكز", cat(3), "#E9B184"]];
+    const oth = p - sub.reduce((t, x) => t + x[1], 0); if (oth > 0) sub.push(["غير محدد", oth, "#F1D3B8"]);
+    return `<div class="dsec"><h4>المنشآت حسب القطاع</h4>
+      <div class="sect">
+        <div class="donut" style="--g:${gp}%"><div><b>${fmt(n)}</b><span>منشأة</span></div></div>
+        <div class="sleg">
+          <div class="sl"><i style="background:#0B5D45"></i><span>حكومي</span><b>${fmt(g)}</b><small>${pct(g)}</small></div>
+          <div class="sl"><i style="background:#C2611F"></i><span>القطاع الخاص</span><b>${fmt(p)}</b><small>${pct(p)}</small></div>
+          ${p ? `<div class="ssub">${sub.filter(x => x[1]).map(([l,v,c]) => `<span><i style="background:${c}"></i>${l} ${fmt(v)}</span>`).join("")}</div>` : ""}
+        </div>
+      </div>
+      ${p ? `<div class="sstack">${sub.filter(x => x[1]).map(([l,v,c]) => `<i title="${l}: ${fmt(v)}" style="width:${v/p*100}%;background:${c}"></i>`).join("")}</div><div class="dnote" style="margin-top:4px">توزيع منشآت القطاع الخاص حسب النوع.</div>` : ""}
+    </div>`;
+  }
   function panel(o){
     const s = stats(o.pop, o.list), el = $("dPanel");
     const by = k => o.list.filter(a => a.facilityCategory === k).length;
@@ -665,7 +698,7 @@ const DASH = (() => {
         <div><span>المنشآت الرياضية</span><b>${fmt(s.n)}</b></div>
         <div><span>لكل 10 آلاف نسمة</span><b>${s.per10k == null ? "—" : s.per10k.toFixed(2)}</b></div>
         <div class="${s.gap > 0 ? "bad" : "ok"}"><span>الفجوة حسب المعيار</span><b>${gapTxt}</b><i>المطلوب ${s.req == null ? "—" : fmt(s.req)} منشأة</i></div>
-      </div>` + beneficiaries(o.list);
+      </div>` + sectors(o.list) + beneficiaries(o.list);
     if (o.cov) h += `<div class="dsec"><h4>التغطية المكانية (نطاقات الخدمة)</h4>
       <div class="dbar"><i style="width:${cp(o.cov.pct)}"></i></div>
       <div class="drow"><span>مساحة مخدومة</span><b>${cp(o.cov.pct)}</b></div>
