@@ -523,6 +523,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;ba
 header .brand{gap:14px}
 .moslogo{display:inline-flex;align-items:center;flex:none}
 .moslogo img{height:40px;width:auto;display:block}
+.mosproto{flex:none;font-size:10.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 8px;white-space:nowrap}
+@media (max-width:760px){.mosproto{font-size:9.5px;padding:1px 6px}}
 .mossep{width:1px;height:34px;background:rgba(255,255,255,.35);flex:none}
 header .logo{display:none}
 @media (max-width:760px){.moslogo img{height:32px}.mossep{height:26px}}
@@ -530,7 +532,7 @@ header .logo{display:none}
 </head>
 <body>
 <header>
-<div class="brand"><a class="moslogo" href="https://www.mos.gov.sa/ar" target="_blank" rel="noopener" title="وزارة الرياضة"><img src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.closest('.moslogo').remove()"></a><span class="mossep"></span><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
+<div class="brand"><a class="moslogo" href="https://www.mos.gov.sa/ar" target="_blank" rel="noopener" title="وزارة الرياضة"><img src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.closest('.moslogo').remove()"></a><span class="mosproto" title="هذا الموقع نموذج أولي غير رسمي أُعدّ لهاكاثون">نموذج أولي – هاكاثون</span><span class="mossep"></span><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
 <nav>
 <button id="tabMap" class="on">الخريطة</button>
 <a href="dashboard.html">لوحة المؤشرات</a>
