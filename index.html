@@ -1143,7 +1143,7 @@ function applyMapFilter(){
   if (ids && S.panel === "detail" && S.sel != null && !ids.includes(S.sel)) ids = ids.concat(S.sel);
   lv.filter = ids ? { objectIds: ids } : null;
   glow(ids && ids.length <= 400 ? ids : null);
-  sportMarks(ids && ids.length <= 400 ? ids : null);
+  sportMarks(ids && ids.length <= 2000 ? ids : null);
 }
 // البحث عن رياضة: نتائج البحث تظهر على الخريطة بأيقونة الرياضة نفسها وتنبض بقوة
 function activeSport(){
@@ -1168,14 +1168,16 @@ function sportMarks(ids){
   if (!G.spLayer) return;
   G.spLayer.removeAll();
   const sp = ids && activeSport();
-  if (!sp) return;
+  if (!sp) { G.spLayer.effect = null; return; }
   const set = new Set(ids);
   const gs = ALL.filter(a => set.has(a.OBJECTID) && dummyFor(a).sports.includes(sp))
-    .map(a => G.mkG({ geometry:{ type:"point", longitude:a.lon, latitude:a.lat }, symbol:spSym(sp, false), attributes:{ OBJECTID:a.OBJECTID } }));
+    .map(a => G.mkG({ geometry:{ type:"point", longitude:a.lon, latitude:a.lat }, symbol:spSym(sp, true), attributes:{ OBJECTID:a.OBJECTID } }));
   if (!gs.length) return;
   G.spLayer.addMany(gs);
+  // النبض على مستوى الطبقة كلها (أخف من تغيير رمز كل نقطة)
   let big = false;
-  spT = setInterval(() => { big = !big; const sy = spSym(sp, big); G.spLayer.graphics.forEach(g => g.symbol = sy); }, 700);
+  const pulse = () => { big = !big; G.spLayer.effect = big ? "bloom(1.6, 1px, 0.1) drop-shadow(0px, 0px, 10px, #F4C40E)" : "bloom(0.3, 0.5px, 0.3)"; };
+  pulse(); spT = setInterval(pulse, 800);
 }
 // نتائج البحث تتوهج على الخريطة وتخفت بهدوء
 let glowT = 0;
