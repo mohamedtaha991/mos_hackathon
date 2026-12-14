@@ -451,7 +451,7 @@ html,body{height:100%}
 <div id="dStd" class="dstdbox" hidden></div>
 <div class="dleg" id="dLeg"><button type="button" class="dlegT" onclick="this.parentNode.classList.toggle('open')">⚙️ خيارات الخريطة <span>▾</span></button><b>المنشآت لكل 10 آلاف نسمة</b><div class="dscale"><i style="background:#DAF0D4"></i><i style="background:#A6D9A0"></i><i style="background:#60B068"></i><i style="background:#1E7C48"></i><i style="background:#084A34"></i></div><div class="dlr"><span>أقل</span><span>أعلى</span></div>
 <div class="dtogs"><div class="dtt">العناوين على الخريطة</div><div id="dLbl" class="dlbls"></div></div>
-<div class="dtogs"><div class="dtt">إظهار على الخريطة <em>(عند المدينة والحي)</em></div>
+<div class="dtogs"><div class="dtt">إظهار على الخريطة <em>(عند المحافظة والحي)</em></div>
 <label class="dtog"><input type="checkbox" id="dBuf" autocomplete="off"><i style="background:rgba(24,98,230,.38);border:2px solid #1048BE"></i>نطاقات التغطية</label>
 <label class="dtog"><input type="checkbox" id="dGap" autocomplete="off"><i style="background:rgba(214,32,32,.42);border:2px solid #960A0A"></i>الفجوات (بلا خدمة رياضية)</label>
 <label class="dtog"><input type="checkbox" id="dPts" autocomplete="off"><i style="background:#0E6B4F;border-radius:50%;width:11px"></i>الأندية والمنشآت</label></div></div></div>
@@ -569,19 +569,19 @@ const DASH = (() => {
   }
   async function showRegion(r){
     D.level = "region"; D.region = r; D.city = D.district = null;
-    busyD("جارٍ تحميل مدن " + r.a.REGIONNAME_AR + "…");
-    const cities = r.cities || (r.cities = await q(2, { where:"REGION_ID='" + r.a.REGION_ID + "'", outFields:"CITY_ID,CITYNAME_AR,POPULATION", maxAllowableOffset:"0.002" }));
+    busyD("جارٍ تحميل محافظات " + r.a.REGIONNAME_AR + "…");
+    const cities = r.cities || (r.cities = await q(9, { where:"REGION_ID='" + r.a.REGION_ID + "'", outFields:"GOVERNORATE_ID,GOVERNORATENAME_AR,POPULATION", maxAllowableOffset:"0.002" }));
     cities.forEach(c => { c.list = r.list.filter(a => inB(a, c.bb) && pip(a.lon, a.lat, c.rings)); c.s = stats(c.a.POPULATION, c.list); });
     clearAll();
     L.poly.add(polyG(r, { lvl:"none" }, [255,255,255,0.15], [14,107,79,0.9]));
     const per = cities.map(c => c.s.per10k);
-    cities.forEach(c => { L.poly.add(polyG(c, { lvl:"city", id:c.a.CITY_ID }, color(c.s.per10k, per), [60,60,60,0.6])); lbl(L.lbl, c, c.a.CITYNAME_AR, 10.5); });
+    cities.forEach(c => { L.poly.add(polyG(c, { lvl:"city", id:c.a.GOVERNORATE_ID }, color(c.s.per10k, per), [60,60,60,0.6])); lbl(L.lbl, c, c.a.GOVERNORATENAME_AR, 10.5); });
     r.list.forEach(a => L.pts.add(ptG(a, 4)));
     goTo(r.bb); busyD(null);
     const inCities = new Set(cities.flatMap(c => c.list.map(a => a.OBJECTID)));
-    panel({ title:r.a.REGIONNAME_AR, sub:"اضغط على أي مدينة للأحياء", pop:r.a.POPULATION, list:r.list,
-      rows: cities.map(c => ({ name:c.a.CITYNAME_AR, s:c.s, go:() => showCity(c) })), childLbl:"المدن",
-      extra: r.list.length - inCities.size > 0 ? `<div class="dnote">${fmt(r.list.length - inCities.size)} منشأة تقع خارج حدود المدن.</div>` : "" });
+    panel({ title:r.a.REGIONNAME_AR, sub:"اضغط على أي محافظة للأحياء", pop:r.a.POPULATION, list:r.list,
+      rows: cities.map(c => ({ name:c.a.GOVERNORATENAME_AR, s:c.s, go:() => showCity(c) })), childLbl:"المحافظات",
+      extra: r.list.length - inCities.size > 0 ? `<div class="dnote">${fmt(r.list.length - inCities.size)} منشأة تقع خارج حدود المحافظات.</div>` : "" });
   }
   const ptG = (a, size) => new G({ geometry:{ type:"point", longitude:a.lon, latitude:a.lat, spatialReference:{wkid:4326} }, attributes:{ lvl:"pt" },
     symbol:{ type:"simple-marker", color:(CAT[a.facilityCategory]||CAT[100]).c, size:size||6, outline:{ color:"#fff", width:0.8 } } });
@@ -602,7 +602,7 @@ const DASH = (() => {
   }
   async function showCity(c, keepDistrict){
     D.level = "city"; D.city = c; D.district = null;
-    busyD("جارٍ تحميل أحياء " + c.a.CITYNAME_AR + "…");
+    busyD("جارٍ تحميل أحياء " + c.a.GOVERNORATENAME_AR + "…");
     if (!c.dists) {
       const [a,b,x,y] = c.bb;
       const ds = await q(10, { where:"1=1", geometry:[a,b,x,y].join(","), geometryType:"esriGeometryEnvelope", inSR:"4326", spatialRel:"esriSpatialRelIntersects",
@@ -626,7 +626,7 @@ const DASH = (() => {
     c.list.forEach(a => L.pts.add(ptG(a, 6)));
     if (!keepDistrict) goTo(c.bb);
     busyD(null);
-    panel({ title:c.a.CITYNAME_AR, sub:"اضغط على أي حي لتفاصيله", pop:c.a.POPULATION, list:c.list, cov:c.cov,
+    panel({ title:c.a.GOVERNORATENAME_AR, sub:"اضغط على أي حي لتفاصيله", pop:c.a.POPULATION, list:c.list, cov:c.cov,
       rows: c.dists.map(d => ({ name:d.a.DISTRICTNAME_AR, s:d.s, go:() => showDistrict(d) })), childLbl:"الأحياء" });
   }
   function showDistrict(d){
@@ -639,14 +639,14 @@ const DASH = (() => {
     L.pts.removeAll(); d.list.forEach(a => L.pts.add(ptG(a, 8)));
     if (d.cov && d.cov.gap) L.gapD.add(new G({ geometry:d.cov.gap, symbol:{ type:"simple-fill", color:[214,32,32,0.55], outline:{ color:[150,10,10,1], width:2 } } }));
     const [a,b,x,y] = d.bb, px = (x-a)*0.3, py = (y-b)*0.3; goTo([a-px,b-py,x+px,y+py]);
-    panel({ title:(d.a.DISTRICTNAME_AR||"").startsWith("حي") ? d.a.DISTRICTNAME_AR : "حي " + d.a.DISTRICTNAME_AR, sub:c.a.CITYNAME_AR, pop:d.a.POPULATION, list:d.list, cov:d.cov,
+    panel({ title:(d.a.DISTRICTNAME_AR||"").startsWith("حي") ? d.a.DISTRICTNAME_AR : "حي " + d.a.DISTRICTNAME_AR, sub:c.a.GOVERNORATENAME_AR, pop:d.a.POPULATION, list:d.list, cov:d.cov,
       rows: d.list.map(a => ({ name:a.facilityName || "بدون اسم", fac:a })), childLbl:"منشآت الحي" });
   }
   // --------- البانل ---------
   function crumbs(){
     const p = [["المملكة", () => showKingdom()]];
     if (D.region) p.push([D.region.a.REGIONNAME_AR, () => showRegion(D.region)]);
-    if (D.city) p.push([D.city.a.CITYNAME_AR, () => showCity(D.city)]);
+    if (D.city) p.push([D.city.a.GOVERNORATENAME_AR, () => showCity(D.city)]);
     if (D.district) p.push([D.district.a.DISTRICTNAME_AR, null]);
     return p;
   }
@@ -761,11 +761,11 @@ const DASH = (() => {
         const r = await view.hitTest(e, { include:L.poly });
         const gs = r.results.map(x => x.graphic);
         const g = gs.find(g => g.attributes && g.attributes.lvl && g.attributes.lvl !== "none");
-        // داخل المنطقة/المدينة الحالية بس مش على حاجة أصغر: زووم عليها
+        // داخل المنطقة/المحافظة الحالية بس مش على حاجة أصغر: زووم عليها
         if (!g) { const cur = gs.find(g => g.attributes && g.attributes.lvl === "none"); if (cur) view.goTo({ target:cur.geometry.extent.clone().expand(1.05) }, { duration:700 }).catch(()=>{}); return; }
         const A = g.attributes;
         if (A.lvl === "region") { const reg = D.cache.reg.find(x => x.a.REGION_ID === A.id); if (reg) showRegion(reg); }
-        else if (A.lvl === "city" && D.region) { const c = D.region.cities.find(x => x.a.CITY_ID === A.id); if (c) showCity(c); }
+        else if (A.lvl === "city" && D.region) { const c = D.region.cities.find(x => x.a.GOVERNORATE_ID === A.id); if (c) showCity(c); }
         else if (A.lvl === "district" && D.city) { const d = D.city.dists.find(x => x.a.DISTRICT_ID === A.id); if (d) showDistrict(d); }
       });
       DATA_READY.then(() => showKingdom().catch(err => { busyD(null); $("dPanel").innerHTML = `<div class="dnote">تعذّر تحميل حدود المناطق: ${esc(err.message)}</div>`; }));
