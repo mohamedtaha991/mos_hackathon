@@ -1383,7 +1383,12 @@ function renderSearch(){
 
 async function select(id){
   const a = ALL.find(x => x.OBJECTID===id); if (!a) return;
-  if (S.panel !== "detail") S.prev = S.panel;
+  if (S.panel !== "detail") {
+    S.prev = S.panel;
+    // نحفظ مكان الخريطة وموضع القائمة عشان نرجع لنفس نتيجة البحث بعد قفل شباك النادي
+    S.prevExt = view && view.extent ? view.extent.clone() : null;
+    S.prevScroll = { side: $("side").scrollTop, list: ($(S.panel === "search" ? "sList" : "list") || {}).scrollTop || 0 };
+  }
   S.sel = id; show("detail");
   paintDetail(a, true);
   G.route(a);
@@ -1424,7 +1429,12 @@ function paintDetail(a, locating, denied){
       ${D.edited ? `<div class="soon" style="background:#EAF6F0;border-color:#9BD3B8;color:#1B8354">✓ حدّث النادي هذه البيانات عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>` : `<div class="soon">كل البيانات أعلاه، عدا الاسم والعنوان، بيانات تجريبية للعرض. يستبدلها النادي ببياناته الحقيقية عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>`}
     </div></div>`;
   startCarousel();
-  $("closeD").onclick = () => show(S.prev === "search" && S.q ? "search" : "main");
+  $("closeD").onclick = () => {
+    const back = S.prev === "search" && S.q ? "search" : "main";
+    show(back);
+    if (S.prevExt && view) view.goTo(S.prevExt, { duration:600 }).catch(() => {});
+    const sc = S.prevScroll; if (sc) requestAnimationFrame(() => { $("side").scrollTop = sc.side; const l = $(back === "search" ? "sList" : "list"); if (l) l.scrollTop = sc.list; });
+  };
   $("shareD").onclick = () => { const t = `${a.facilityName} – https://www.google.com/maps?q=${a.lat},${a.lon}`; if (navigator.share) navigator.share({text:t}).catch(()=>{}); else navigator.clipboard?.writeText(t).then(()=>{$("shareD").title="تم النسخ"; $("shareD").style.background="#fff"; $("shareD").style.color="#1B8354";}); };
 }
 
