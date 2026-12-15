@@ -575,7 +575,7 @@ header .logo{display:none}
 <div class="filters" id="adv" hidden>
 <div class="advHead"><span class="advSeal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div><b>البحث المتقدم</b><small>حدّد معايير البحث للعثور على المنشأة المناسبة</small></div></div>
 <div id="aSum" hidden><span id="aSumT"></span><button id="aEdit" class="lnk">✏️ تعديل البحث</button></div>
-<div><div class="lbl">النطاق</div><div class="arow rbig" id="aRange"></div></div>
+<div hidden><div class="lbl">النطاق</div><div class="arow rbig" id="aRange"></div></div>
 <div class="row" id="aPlace" hidden>
 <select id="aCity" aria-label="المدينة"></select>
 <select id="aDist" aria-label="الحي"></select>
@@ -981,7 +981,7 @@ function renderHood(){
   });
 }
 // ===== البحث المتقدم (كروت بأيقونات) =====
-const ADV = { city:"", dist:"", range:"nb", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
+const ADV = { city:"", dist:"", range:"city", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
 const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف تبديل":"🚿","خزائن":"🔐","كافتيريا":"☕","منطقة أطفال":"🧸","مدرب شخصي":"🧑‍🏫","حصص جماعية":"👥","برامج غذائية":"🥗","تدريب نسائي":"💪","علاج طبيعي":"🩺"};
 // مرفق أو خدمة: «مسبح» تطابق «مسبح أولمبي» و«مسبح تدريب»
 const hasAmen = (D, x) => D.amenities.some(y => y.includes(x)) || D.services.some(y => y.includes(x));
@@ -1019,7 +1019,7 @@ function advDefaults(){
 }
 function paintAdv(){
   // بحث مبسّط: النطاق (قريب مني / في مدينتي)، الجنس، الرياضة. العروض والقطاع صارا تصفية لنتيجة البحث
-  if (ADV.range !== "city") ADV.range = "nb";
+  ADV.range = "city";   // البحث دائماً في كامل مدينة المستخدم (طلب محمد)
   $("aRange").innerHTML = acard("قريب مني", "📍", ADV.range==="nb", 'data-k="range" data-v="nb"') + acard("في مدينتي", "🏙️", ADV.range==="city", 'data-k="range" data-v="city"');
   $("aPlace").hidden = true;
   $("aWho").innerHTML = acard("رجال","👨",ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء","👩",ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال","🧒",ADV.kids,'data-k="kids" data-v="1"');
@@ -1049,7 +1049,7 @@ function buildAdv(){
     else { const m = myPlace(); q.city = m.city; q.dist = m.dist; q.mine = !!S.myDistName; } // النطاقات الثلاثة الأولى: حيّ المستخدم ومدينته
     S.advQ = q; advArea(q); render(true);
     // نطوي النموذج عشان النتائج تاخد المساحة
-    const RL = {dist:"الحي فقط", nb:"قريب مني", city:"في مدينتي"};
+    const RL = {dist:"الحي فقط", nb:"قريب مني", city:"في " + (myPlace().city || "مدينتك")};
     const parts = [ADV.range === "custom" ? (ADV.dist ? "حي " + normD(ADV.dist) : ADV.city || "كل المدن") : RL[ADV.range]];
     if (q.sector) parts.push(q.sector === "gov" ? "حكومي" : "خاص");
     if (q.cat !== null) parts.push({1:"أكاديميات",2:"أندية",3:"مراكز"}[q.cat]);
@@ -1061,7 +1061,7 @@ function buildAdv(){
     $("aSum").hidden = false; $("adv").classList.add("done");
   };
   $("aEdit").onclick = () => { $("adv").classList.remove("done"); $("aSum").hidden = true; };
-  $("aReset").onclick = () => { Object.assign(ADV, { range:"nb", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
+  $("aReset").onclick = () => { Object.assign(ADV, { range:"city", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
 }
 // مراكز الأحياء (متوسط مواقع منشآتها) داخل المدينة
 function distCenters(city){
