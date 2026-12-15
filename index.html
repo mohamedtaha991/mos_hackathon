@@ -528,6 +528,27 @@ header .brand{gap:14px}
 .mossep{width:1px;height:34px;background:rgba(255,255,255,.35);flex:none}
 header .logo{display:none}
 @media (max-width:760px){.moslogo img{height:32px}.mossep{height:26px}}
+
+/* ===== بحث مبسّط وودود (2026-12-15) ===== */
+#adv .rbig{gap:8px}
+#adv .rbig .acard{flex:1 1 0;min-width:0;padding:0 8px;justify-content:center;height:42px;font-size:14px;border-radius:12px}
+#adv .rbig{overflow:visible;padding-bottom:2px}
+#adv .rbig .acard .ai{font-size:17px;filter:none}
+#adv > div.blk{display:block !important;padding:10px 0 8px}
+#adv > div.blk > .lbl{margin-bottom:8px}
+#adv .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:236px;overflow-y:auto;padding:2px 2px 4px;scrollbar-width:thin;scrollbar-color:var(--gold) #EFEADF}
+#adv .sgrid::-webkit-scrollbar{width:6px}#adv .sgrid::-webkit-scrollbar-thumb{background:var(--gold);border-radius:999px}#adv .sgrid::-webkit-scrollbar-track{background:#EFEADF;border-radius:999px}
+#adv .sgrid .acard{flex-direction:column;justify-content:center;gap:6px;height:auto;min-height:78px;padding:10px 6px;border-radius:14px;white-space:normal;text-align:center;font-size:12.5px;line-height:1.25}
+#adv .sgrid .acard .ai{font-size:0}
+#adv .sgrid .acard .ai svg{width:28px !important;height:28px !important;margin:0 !important}
+#adv .sgrid .acard.on::after{position:absolute;top:6px;inset-inline-start:8px}
+#adv .sgrid .acard{position:relative}
+#offerBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#offerBar .fbl{font-size:12px;font-weight:700;color:var(--muted)}
+#offerBar .offbtn{height:32px;padding:0 12px;font-size:13px}
+#offerBar .secbtn{background:#fff;border-color:#D9DDE3;color:#1F2A37}
+#offerBar .secbtn.on{background:linear-gradient(135deg,#1B8354,#074D31);border-color:#074D31;color:#fff;box-shadow:0 4px 12px rgba(7,77,49,.25)}
+@media (max-width:760px){#adv .sgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));max-height:200px}#adv .sgrid .acard{min-height:70px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -554,21 +575,16 @@ header .logo{display:none}
 <div class="filters" id="adv" hidden>
 <div class="advHead"><span class="advSeal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div><b>البحث المتقدم</b><small>حدّد معايير البحث للعثور على المنشأة المناسبة</small></div></div>
 <div id="aSum" hidden><span id="aSumT"></span><button id="aEdit" class="lnk">✏️ تعديل البحث</button></div>
-<div><div class="lbl">النطاق</div><div class="arow" id="aRange"></div></div>
+<div><div class="lbl">النطاق</div><div class="arow rbig" id="aRange"></div></div>
 <div class="row" id="aPlace" hidden>
 <select id="aCity" aria-label="المدينة"></select>
 <select id="aDist" aria-label="الحي"></select>
 </div>
-<div><div class="lbl">نوع القطاع</div><div class="arow" id="aSector"></div></div>
-<div id="aGovWrap" hidden><div class="lbl">الفئة</div><div class="arow" id="aGov"></div></div>
-<div id="aPrivWrap" hidden><div class="lbl">نوع المنشأة</div><div class="arow" id="aCat"></div></div>
-<div><div class="lbl">لمن؟</div><div class="arow" id="aWho"></div></div>
-<div><div class="lbl">العروض</div><div class="arow" id="aOffer"></div></div>
-<div><div class="lbl">الرياضات</div><div class="arow" id="aSports"></div></div>
-<div><div class="lbl">المرافق</div><div class="arow" id="aAmen"></div></div>
+<div><div class="lbl">الجنس</div><div class="arow rbig" id="aWho"></div></div>
+<div class="blk"><div class="lbl">الرياضة</div><div class="sgrid" id="aSports"></div></div>
 <div class="arow2"><button id="aGo" class="btn agobtn">🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
 </div>
-<div id="offerBar"><button id="offBtn" type="button" class="offbtn" aria-pressed="false">🎁 العروض فقط</button></div>
+<div id="offerBar"><span class="fbl">تصفية النتائج:</span><button id="offBtn" type="button" class="offbtn" aria-pressed="false">🎁 العروض</button><button type="button" class="offbtn secbtn" data-s="gov" aria-pressed="false">🏛️ حكومي</button><button type="button" class="offbtn secbtn" data-s="priv" aria-pressed="false">🏢 قطاع خاص</button></div>
 <div class="meta" id="mainMeta"><span id="count">…</span><span id="sortNote">مرتبة حسب الاسم</span></div>
 <div id="list" class="lst"></div>
 </div>
@@ -886,6 +902,7 @@ function initFilters(){
     render();
   };
   $("offBtn").onclick = () => setOffers(!S.offers);
+  document.querySelectorAll("#offerBar .secbtn").forEach(b => b.onclick = () => setSector(b.dataset.s));
   $("q").oninput = e => { S.aiIds = null; S.hoodOnly = false; S.q = e.target.value.trim(); if (S.q) { renderSearch(); show("search"); } else show("main"); };
   $("backSearch").onclick = () => { S.aiIds = null; S.hoodOnly = false; setTimeout(renderHood); S.q = ""; $("q").value = ""; show("main"); };
   $("near").onclick = async () => {
@@ -964,7 +981,7 @@ function renderHood(){
   });
 }
 // ===== البحث المتقدم (كروت بأيقونات) =====
-const ADV = { city:"", dist:"", range:"dist", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
+const ADV = { city:"", dist:"", range:"nb", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
 const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف تبديل":"🚿","خزائن":"🔐","كافتيريا":"☕","منطقة أطفال":"🧸","مدرب شخصي":"🧑‍🏫","حصص جماعية":"👥","برامج غذائية":"🥗","تدريب نسائي":"💪","علاج طبيعي":"🩺"};
 // مرفق أو خدمة: «مسبح» تطابق «مسبح أولمبي» و«مسبح تدريب»
 const hasAmen = (D, x) => D.amenities.some(y => y.includes(x)) || D.services.some(y => y.includes(x));
@@ -1001,17 +1018,13 @@ function advDefaults(){
   paintAdv();
 }
 function paintAdv(){
-  $("aRange").innerHTML = [["dist","الحي فقط"],["nb","مع المجاورة"],["city","المدينة"],["custom","اختيار محدد"]].map(([v,l]) => acard(l,"",ADV.range===v,`data-k="range" data-v="${v}"`)).join("");
-  $("aPlace").hidden = ADV.range !== "custom";
-  $("aSector").innerHTML = acard("حكومي","",ADV.sector==="gov",'data-k="sector" data-v="gov"') + acard("قطاع خاص","",ADV.sector==="priv",'data-k="sector" data-v="priv"');
-  $("aGovWrap").hidden = ADV.sector !== "gov"; $("aPrivWrap").hidden = ADV.sector !== "priv";
-  $("aGov").innerHTML = acard("ذوو الإعاقة","",ADV.gov==="needs",'data-k="gov" data-v="needs"') + acard("الأصحاء","",ADV.gov==="healthy",'data-k="gov" data-v="healthy"');
-  $("aCat").innerHTML = [[1,"أكاديميات","🎓"],[2,"أندية","🏆"],[3,"مراكز","🏋️"]].map(([v,l,i]) => acard(l,"",ADV.cat===v,`data-k="cat" data-v="${v}"`)).join("");
-  $("aWho").innerHTML = acard("رجال","",ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء","",ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال","",ADV.kids,'data-k="kids" data-v="1"');
+  // بحث مبسّط: النطاق (قريب مني / في مدينتي)، الجنس، الرياضة. العروض والقطاع صارا تصفية لنتيجة البحث
+  if (ADV.range !== "city") ADV.range = "nb";
+  $("aRange").innerHTML = acard("قريب مني", "📍", ADV.range==="nb", 'data-k="range" data-v="nb"') + acard("في مدينتي", "🏙️", ADV.range==="city", 'data-k="range" data-v="city"');
+  $("aPlace").hidden = true;
+  $("aWho").innerHTML = acard("رجال","👨",ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء","👩",ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال","🧒",ADV.kids,'data-k="kids" data-v="1"');
   const SP = [...new Set(ALL.flatMap(a => dummyFor(a).sports))].sort((a,b)=>a.localeCompare(b,"ar"));
-  $("aSports").innerHTML = SP.map(x => acard(esc(x), sportIcon(x,16), ADV.sports.has(x), `data-k="sports" data-v="${esc(x)}"`)).join("");
-  $("aOffer").innerHTML = acard("المنشآت التي عليها عرض", "🎁", !!S.offers, 'data-k="offers" data-v="1"');
-  $("aAmen").innerHTML = Object.keys(AMEN_IC).map(x => acard(x, "", ADV.amen.has(x), `data-k="amen" data-v="${x}"`)).join("");
+  $("aSports").innerHTML = SP.map(x => acard(esc(x), sportIcon(x,28), ADV.sports.has(x), `data-k="sports" data-v="${esc(x)}"`)).join("");
   $("adv").querySelectorAll(".acard").forEach(b => b.onclick = () => {
     const k = b.dataset.k, v = b.dataset.v;
     if (k === "sports" || k === "amen") { ADV[k].has(v) ? ADV[k].delete(v) : ADV[k].add(v); }
@@ -1036,19 +1049,19 @@ function buildAdv(){
     else { const m = myPlace(); q.city = m.city; q.dist = m.dist; q.mine = !!S.myDistName; } // النطاقات الثلاثة الأولى: حيّ المستخدم ومدينته
     S.advQ = q; advArea(q); render(true);
     // نطوي النموذج عشان النتائج تاخد المساحة
-    const RL = {dist:"الحي فقط", nb:"الحي والمجاورة", city:"كامل المدينة"};
+    const RL = {dist:"الحي فقط", nb:"قريب مني", city:"في مدينتي"};
     const parts = [ADV.range === "custom" ? (ADV.dist ? "حي " + normD(ADV.dist) : ADV.city || "كل المدن") : RL[ADV.range]];
     if (q.sector) parts.push(q.sector === "gov" ? "حكومي" : "خاص");
     if (q.cat !== null) parts.push({1:"أكاديميات",2:"أندية",3:"مراكز"}[q.cat]);
     if (q.gender !== null) parts.push(q.gender === 1 ? "رجال" : "نساء");
     if (q.kids) parts.push("أطفال");
     if (q.sports.length) parts.push(q.sports.length === 1 ? q.sports[0] : q.sports.length + " رياضات");
-    if (q.amen.length) parts.push(q.amen.length + " مرافق");
+
     $("aSumT").innerHTML = "<b>البحث:</b> " + parts.map(esc).join(" · ");
     $("aSum").hidden = false; $("adv").classList.add("done");
   };
   $("aEdit").onclick = () => { $("adv").classList.remove("done"); $("aSum").hidden = true; };
-  $("aReset").onclick = () => { Object.assign(ADV, { range:"dist", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
+  $("aReset").onclick = () => { Object.assign(ADV, { range:"nb", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
 }
 // مراكز الأحياء (متوسط مواقع منشآتها) داخل المدينة
 function distCenters(city){
@@ -1255,12 +1268,16 @@ function renderAdv(zoom){
     view.goTo({ target:G.ext({xmin:Math.min(...xs)-.01,ymin:Math.min(...ys)-.01,xmax:Math.max(...xs)+.01,ymax:Math.max(...ys)+.01,spatialReference:{wkid:4326}}) }, {duration:700}).catch(()=>{}); }
 }
 // زر «العروض»: يظهر فوق القائمة وداخل البحث المتقدم، والاثنان مرتبطان بنفس الحالة
-const offerOK = a => !S.offers || !!dummyFor(a).offer;
+const offerOK = a => (!S.offers || !!dummyFor(a).offer) && (!S.secF || (S.secF === "gov" ? a.sectorType === 1 : a.sectorType !== 1));
 function setOffers(on){
   S.offers = on;
   $("offBtn").classList.toggle("on", on); $("offBtn").setAttribute("aria-pressed", on);
-  $("offBtn").textContent = on ? "🎁 العروض فقط ✕" : "🎁 العروض فقط";
-  if ($("aOffer")) paintAdv();
+  render(true);
+}
+// تصفية النتيجة حسب القطاع (حكومي / قطاع خاص)
+function setSector(v){
+  S.secF = S.secF === v ? "" : v;
+  document.querySelectorAll("#offerBar .secbtn").forEach(b => { const on = b.dataset.s === S.secF; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   render(true);
 }
 // الشاشة الأساسية: منشآت حيّك أولاً، ثم كل حي مجاور بعنوانه وتحته منشآته
