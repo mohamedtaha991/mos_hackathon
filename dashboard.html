@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة المؤشرات · دليل الأندية الرياضية</title>
+<title>لوحة المؤشرات · أطلس الرياضة</title>
+<link rel="icon" type="image/png" href="sports-atlas-icon.png">
+<link rel="apple-touch-icon" href="sports-atlas-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
 <script src="config.js"></script>
@@ -455,11 +457,18 @@ header .brand{gap:14px}
 .mossep{width:1px;height:34px;background:rgba(255,255,255,.35);flex:none}
 header .logo{display:none}
 @media (max-width:760px){.moslogo img{height:32px}.mossep{height:26px}}
+
+/* ===== هوية أطلس الرياضة ===== */
+.atlaslogo{display:inline-flex;align-items:center;flex:none}
+.atlaslogo img{height:44px;width:auto;display:block}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:760px){.atlaslogo img{height:32px}}
+@media (max-width:420px){.mosproto{display:none}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><a class="moslogo" href="https://www.mos.gov.sa/ar" target="_blank" rel="noopener" title="وزارة الرياضة"><img src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.closest('.moslogo').remove()"></a><span class="mosproto" title="هذا الموقع نموذج أولي غير رسمي أُعدّ لهاكاثون">نموذج أولي – هاكاثون</span><span class="mossep"></span><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><div><h1>دليل الأندية الرياضية</h1><small>اكتشف الأندية والأكاديميات والمراكز القريبة منك</small></div></div>
+<div class="brand"><a class="moslogo" href="https://www.mos.gov.sa/ar" target="_blank" rel="noopener" title="وزارة الرياضة"><img src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.closest('.moslogo').remove()"></a><span class="mosproto" title="هذا الموقع نموذج أولي غير رسمي أُعدّ لهاكاثون">نموذج أولي – هاكاثون</span><span class="mossep"></span><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="3.2"/><path d="M12 6.8v1.4M9.2 9.2l1.2.6M14.8 9.2l-1.2.6"/></svg></div><a class="atlaslogo" href="index.html" title="أطلس الرياضة"><img src="sports-atlas-logo-light.png" alt="أطلس الرياضة – Sports Atlas"></a><h1 class="sr-only">أطلس الرياضة</h1></div>
 <nav>
 <a href="index.html">الخريطة</a>
 <a class="on" href="dashboard.html">لوحة المؤشرات</a>
