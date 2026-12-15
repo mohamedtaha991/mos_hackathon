@@ -567,6 +567,12 @@ header .logo{display:none}
 @media (max-width:760px){.atlaslogo img{height:32px}}
 @media (max-width:420px){.mosproto{display:none}}
 .wtop .wlogo{height:64px;width:auto;display:block;margin:0 auto 10px}
+#adv .acard .ai:has(.gsvg){filter:none;color:var(--green-d);width:30px;height:30px;border-radius:50%;background:#E6F2EB;align-items:center;justify-content:center;flex:none;transition:background .18s,color .18s}
+#adv .acard .ai .gsvg{width:20px;height:20px;fill:currentColor;stroke:none}
+#adv .acard:hover .ai:has(.gsvg){background:#fff}
+#adv .acard.on .ai:has(.gsvg){color:#fff;background:rgba(255,255,255,.18)}
+#adv .rbig .acard:has(.gsvg){gap:8px;padding-inline:6px 12px}
+@media (max-width:760px){#adv .rbig .acard:has(.gsvg){gap:5px;padding-inline:4px 8px;font-size:13px}#adv .acard .ai:has(.gsvg){width:24px;height:24px}#adv .acard .ai .gsvg{width:17px;height:17px}#adv .acard.on:has(.gsvg)::after{display:none}}
 </style>
 </head>
 <body>
@@ -1004,6 +1010,11 @@ const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف �
 // مرفق أو خدمة: «مسبح» تطابق «مسبح أولمبي» و«مسبح تدريب»
 const hasAmen = (D, x) => D.amenities.some(y => y.includes(x)) || D.services.some(y => y.includes(x));
 const normD = s => (s||"").replace(/^حي\s*|^حى\s*/,"").replace(/[ىي]/g,"ي").trim();
+const GICON = {
+  men:   '<svg class="gsvg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2.5"/><path d="M9.2 7.9h5.6a2.2 2.2 0 0 1 2.2 2.2v5.2a.9.9 0 0 1-.9.9H15v5.4a.9.9 0 0 1-.9.9h-1.2v-6.3h-1.8v6.3H9.9a.9.9 0 0 1-.9-.9V16h-1.1a.9.9 0 0 1-.9-.9v-5A2.2 2.2 0 0 1 9.2 7.9z"/></svg>',
+  women: '<svg class="gsvg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2.5"/><path d="M10.4 7.9h3.2a2 2 0 0 1 1.9 1.4l1.9 6.2a.8.8 0 0 1-.8 1H14.6v5.1a.9.9 0 0 1-.9.9h-.8v-6h-1.8v6h-.8a.9.9 0 0 1-.9-.9v-5.1H7.4a.8.8 0 0 1-.8-1l1.9-6.2a2 2 0 0 1 1.9-1.4z"/></svg>',
+  kids:  '<svg class="gsvg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6.2" r="2.7"/><path d="M6.6 10.1h4.8a2.1 2.1 0 0 1 2.1 2.1v3.9a.9.9 0 0 1-.9.9h-.8v4.3a.9.9 0 0 1-.9.9h-1v-4.6H9v4.6H8a.9.9 0 0 1-.9-.9V17h-.8a.9.9 0 0 1-.9-.9v-3.9a2.1 2.1 0 0 1 2.1-2.1z"/><circle cx="18.3" cy="18.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.4 17.6c1.9.6 3.9.6 5.8 0M18.3 15.4v1.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'
+};
 function acard(label, icon, on, attrs){ return `<button class="acard${on?" on":""}" ${attrs}>${icon ? `<span class="ai">${icon}</span>` : ""}${label}</button>`; }
 function userCity(){
   const pool = S.hoodSet && S.hoodSet.size ? ALL.filter(a => S.hoodSet.has(a.OBJECTID)) : (S.me ? ALL.slice().sort((x,y)=>km(S.me,x)-km(S.me,y)).slice(0,5) : []);
@@ -1040,7 +1051,7 @@ function paintAdv(){
   ADV.range = "city";   // البحث دائماً في كامل مدينة المستخدم (طلب محمد)
   $("aRange").innerHTML = acard("قريب مني", "📍", ADV.range==="nb", 'data-k="range" data-v="nb"') + acard("في مدينتي", "🏙️", ADV.range==="city", 'data-k="range" data-v="city"');
   $("aPlace").hidden = true;
-  $("aWho").innerHTML = acard("رجال","👨",ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء","👩",ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال","🧒",ADV.kids,'data-k="kids" data-v="1"');
+  $("aWho").innerHTML = acard("رجال",GICON.men,ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء",GICON.women,ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال",GICON.kids,ADV.kids,'data-k="kids" data-v="1"');
   const SP = [...new Set(ALL.flatMap(a => dummyFor(a).sports))].sort((a,b)=>a.localeCompare(b,"ar"));
   $("aSports").innerHTML = SP.map(x => acard(esc(x), sportIcon(x,28), ADV.sports.has(x), `data-k="sports" data-v="${esc(x)}"`)).join("");
   $("adv").querySelectorAll(".acard").forEach(b => b.onclick = () => {
