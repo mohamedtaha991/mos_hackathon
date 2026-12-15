@@ -551,6 +551,12 @@ header .logo{display:none}
 @media (max-width:760px){#adv .sgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));max-height:200px}#adv .sgrid .acard{min-height:70px;font-size:12px}}
 #aGo[hidden]{display:none !important}
 #adv .arow2{justify-content:space-between}
+
+/* شريط تصفية النتائج في سطر واحد */
+#offerBar{flex-wrap:nowrap !important;gap:5px !important;overflow-x:auto;scrollbar-width:none}
+#offerBar::-webkit-scrollbar{display:none}
+#offerBar .offbtn{flex:none;height:30px !important;padding:0 10px !important;font-size:12.5px !important;gap:4px}
+#offerBar .fbl{flex:none;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -586,7 +592,7 @@ header .logo{display:none}
 <div class="blk"><div class="lbl">الرياضة</div><div class="sgrid" id="aSports"></div></div>
 <div class="arow2"><button id="aGo" class="btn agobtn" hidden>🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
 </div>
-<div id="offerBar"><span class="fbl">تصفية النتائج:</span><button id="offBtn" type="button" class="offbtn" aria-pressed="false">🎁 العروض</button><button type="button" class="offbtn secbtn" data-s="gov" aria-pressed="false">🏛️ حكومي</button><button type="button" class="offbtn secbtn" data-s="priv" aria-pressed="false">🏢 قطاع خاص</button></div>
+<div id="offerBar"><span class="fbl">تصفية:</span><button id="offBtn" type="button" class="offbtn" aria-pressed="false">🎁 العروض</button><button type="button" class="offbtn secbtn" data-s="gov" aria-pressed="false">🏛️ حكومي</button><button type="button" class="offbtn secbtn" data-s="priv" aria-pressed="false">🏢 قطاع خاص</button></div>
 <div class="meta" id="mainMeta"><span id="count">…</span><span id="sortNote">مرتبة حسب الاسم</span></div>
 <div id="list" class="lst"></div>
 </div>
