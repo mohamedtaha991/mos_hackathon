@@ -549,6 +549,8 @@ header .logo{display:none}
 #offerBar .secbtn{background:#fff;border-color:#D9DDE3;color:#1F2A37}
 #offerBar .secbtn.on{background:linear-gradient(135deg,#1B8354,#074D31);border-color:#074D31;color:#fff;box-shadow:0 4px 12px rgba(7,77,49,.25)}
 @media (max-width:760px){#adv .sgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));max-height:200px}#adv .sgrid .acard{min-height:70px;font-size:12px}}
+#aGo[hidden]{display:none !important}
+#adv .arow2{justify-content:space-between}
 </style>
 </head>
 <body>
@@ -582,7 +584,7 @@ header .logo{display:none}
 </div>
 <div><div class="lbl">الجنس</div><div class="arow rbig" id="aWho"></div></div>
 <div class="blk"><div class="lbl">الرياضة</div><div class="sgrid" id="aSports"></div></div>
-<div class="arow2"><button id="aGo" class="btn agobtn">🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
+<div class="arow2"><button id="aGo" class="btn agobtn" hidden>🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
 </div>
 <div id="offerBar"><span class="fbl">تصفية النتائج:</span><button id="offBtn" type="button" class="offbtn" aria-pressed="false">🎁 العروض</button><button type="button" class="offbtn secbtn" data-s="gov" aria-pressed="false">🏛️ حكومي</button><button type="button" class="offbtn secbtn" data-s="priv" aria-pressed="false">🏢 قطاع خاص</button></div>
 <div class="meta" id="mainMeta"><span id="count">…</span><span id="sortNote">مرتبة حسب الاسم</span></div>
@@ -1034,6 +1036,7 @@ function paintAdv(){
     else { const val = (k === "cat" || k === "gender") ? +v : v; ADV[k] = ADV[k] === val ? (k==="cat"||k==="gender" ? null : "") : val;
       if (k === "sector") { ADV.gov = ""; ADV.cat = null; } }
     paintAdv();
+    $("aGo").onclick();   // تفاعل مباشر: النتيجة تتحدّث مع كل اختيار (بدون زر بحث)
   });
 }
 function buildAdv(){
@@ -1044,6 +1047,8 @@ function buildAdv(){
   fillDists(); paintAdv();
   $("aGo").onclick = () => {
     S.distOnly = false;
+    // لا اختيارات: نرجع للعرض الافتراضي (حيّك والأحياء المجاورة)
+    if (ADV.gender === null && !ADV.kids && !ADV.sports.size) { S.advQ = null; render(); return; }
     const q = JSON.parse(JSON.stringify({ ...ADV, sports:[...ADV.sports], amen:[...ADV.amen] }));
     if (q.range === "custom") q.range = q.dist ? "dist" : "city";   // اختيار محدد: المدينة/الحي من القوائم
     else { const m = myPlace(); q.city = m.city; q.dist = m.dist; q.mine = !!S.myDistName; } // النطاقات الثلاثة الأولى: حيّ المستخدم ومدينته
@@ -1058,7 +1063,8 @@ function buildAdv(){
     if (q.sports.length) parts.push(q.sports.length === 1 ? q.sports[0] : q.sports.length + " رياضات");
 
     $("aSumT").innerHTML = "<b>البحث:</b> " + parts.map(esc).join(" · ");
-    $("aSum").hidden = false; $("adv").classList.add("done");
+    // التفاعل مباشر، فلا نطوي النموذج
+    $("aSum").hidden = true;
   };
   $("aEdit").onclick = () => { $("adv").classList.remove("done"); $("aSum").hidden = true; };
   $("aReset").onclick = () => { Object.assign(ADV, { range:"city", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
