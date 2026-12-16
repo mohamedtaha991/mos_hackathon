@@ -623,7 +623,6 @@ header .logo{display:none}
   .rform{max-height:none;overflow:visible}
   .rmapw{height:170px}
 }
-@media (max-width:420px){ .rgrid{grid-template-columns:1fr} }
 
 /* ===== نافذة «تنبيهاتي» ===== */
 #notif{position:fixed;inset:0;background:rgba(7,30,22,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:55;padding:16px}
@@ -677,6 +676,50 @@ header .logo{display:none}
 .rform .tgl[aria-checked="true"] .tk i{right:21px}
 .rform .tgl:focus-visible .tk{box-shadow:var(--ring)}
 #rGen.bad button{border-color:#C0392B}
+
+/* ===== تحسينات شكل الموبايل (2026-12-16) ===== */
+@media (max-width:760px){
+  /* الهيدر: التنبيهات والتسجيل أيقونات في صف الشعار، والتبويبات الثلاثة تاخد العرض كله بدون تمرير */
+  header{position:relative}
+  #bellBtn,#regBtn{position:absolute;top:8px;width:36px;height:36px;padding:0;flex:none;border-radius:50%;justify-content:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+  #regBtn{left:12px}
+  #bellBtn{left:54px}
+  #bellBtn .nbt,#regBtnT{display:none}
+  #bellBtn svg,#regBtn svg{width:18px;height:18px}
+  #bellBtn .bdg{top:-5px;left:-5px}
+  nav{overflow:visible}
+  nav button,nav a{flex:1 1 0;min-width:0;padding:8px 6px;font-size:12.5px}
+  /* نافذة الترحيب والتسجيل: ملء الشاشة، صورة أقصر، زر التسجيل ثابت تحت */
+  #welcome{padding:0;align-items:stretch}
+  .wbox.reg{border-radius:0;max-width:none;min-height:100%;box-shadow:none}
+  .rphoto{min-height:168px}
+  .rphoto .rin{padding:16px 16px 8px}
+  .rphoto .wlogo{height:40px;margin-bottom:6px}
+  .rphoto h2{font-size:19px}
+  .rphoto p{display:none}
+  .rphoto .rcred{padding:0 16px 8px}
+  .rform{padding:16px 16px 0}
+  .rform h3{font-size:17px}
+  .rform .rsub{margin-bottom:12px}
+  .rgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .rf input{font-size:16px;height:44px}
+  .rmapw{height:160px}
+  .rchips button{padding:7px 12px}
+  .rform .wbtn{position:sticky;bottom:0;margin:14px -16px 0;width:calc(100% + 32px);border-radius:0;height:54px;box-shadow:0 -6px 18px rgba(7,77,49,.18);z-index:5}
+  .rform .wskip{margin:10px auto 4px}
+  .rnote{padding-bottom:14px}
+  .rerr{position:sticky;bottom:60px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  /* نافذة التنبيهات: التبويبات في صف واحد بتمرير أفقي */
+  .ntabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ntabs::-webkit-scrollbar{display:none}
+  .ntabs button{flex:none}
+  .nfoot small{flex:1 1 100%}
+  .nfoot .wbtn{width:100%}
+  /* البحث المتقدم: الرياضات في صف واحد بتمرير أفقي عشان القائمة تبان أسرع */
+  #adv .sgrid{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;gap:8px;padding-bottom:6px;scrollbar-width:thin}
+  #adv .sgrid .acard{flex:0 0 78px;min-height:66px}
+}
+@media (max-width:340px){ .rgrid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -686,7 +729,7 @@ header .logo{display:none}
 <button id="tabMap" class="on">الخريطة</button>
 <a href="dashboard.html">لوحة المؤشرات</a>
 <a href="portal.html">بوابة الأندية (نموذج)</a>
-<button id="bellBtn" type="button" title="التنبيهات في نطاقك"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> تنبيهاتي<span class="bdg" id="bellN" hidden></span></button>
+<button id="bellBtn" type="button" title="التنبيهات في نطاقك"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> <span class="nbt">تنبيهاتي</span><span class="bdg" id="bellN" hidden></span></button>
 <button id="regBtn" type="button" title="التسجيل لتنبيهات العروض"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> <span id="regBtnT">تسجيل</span></button>
 </nav>
 </header>
@@ -837,9 +880,9 @@ function regSetGender(g){ R.gender = g; document.querySelectorAll("#rGen button"
 function regSetNeeds(v){ R.needs = !!v; document.getElementById("rNeeds").setAttribute("aria-checked", R.needs ? "true" : "false"); }
 function regSetRadius(r){ R.radius = r; document.querySelectorAll("#rRad button").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); }
 function regBtnLabel(){ const t = document.getElementById("regBtnT"); if (t) t.textContent = REG_SAVED ? (String(REG_SAVED.name||"").split(/\s+/)[0] || "حسابي") : "تسجيل"; if (window.bellCount) bellCount(); }
-function openReg(edit){
+function openReg(edit, fresh){
   R.edit = !!edit;
-  const d = REG_SAVED || {};
+  const d = fresh ? {} : (REG_SAVED || {});
   document.getElementById("rName").value = d.name || "";
   document.getElementById("rPhone").value = d.phone || "";
   document.getElementById("rAge").value = d.age || "";
@@ -964,7 +1007,8 @@ document.getElementById("regForm").onsubmit = ev => {
 document.getElementById("wSkip").onclick = () => {
   document.getElementById("welcome").hidden = true;
   if (R.edit) return;
-  if (R.gps) { S.me = { lat:R.gps.lat, lon:R.gps.lon }; W.ok = true; S.locPending = true; if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…"); }
+  if (REG_SAVED && REG_SAVED.loc) { S.me = { lat:REG_SAVED.loc.lat, lon:REG_SAVED.loc.lon }; W.ok = true; S.locPending = true; if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…"); }
+  else if (R.gps) { S.me = { lat:R.gps.lat, lon:R.gps.lon }; W.ok = true; S.locPending = true; if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…"); }
   else if (W.ready) render();
 };
 let ALL = [], view, layer, lv, G = {};
@@ -976,13 +1020,9 @@ const fmt = n => n.toLocaleString("en-US");
 function km(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 const badName = n => !/[؀-ۿ]/.test((n||"").charAt(0));
 const byName = (x,y) => (badName(x.facilityName)-badName(y.facilityName)) || (x.facilityName||"").localeCompare(y.facilityName||"","ar");
-// عند الفتح: المسجّل يدخل مباشرة على موقعه المسجّل، وغير المسجّل يشوف نافذة الترحيب والتسجيل
+// عند الفتح: نافذة الترحيب والتسجيل تظهر مع كل زيارة (طلب محمد للعرض)، بنموذج فاضي
 regBtnLabel();
-if (REG_SAVED && REG_SAVED.loc) {
-  document.getElementById("welcome").hidden = true;
-  S.me = { lat:REG_SAVED.loc.lat, lon:REG_SAVED.loc.lon }; W.ok = true; S.locPending = true;
-  setTimeout(() => toast(`أهلاً بعودتك يا ${String(REG_SAVED.name||"").split(/\s+/)[0]} 👋 نعرض لك الأندية القريبة من موقعك المسجّل.`), 1200);
-} else openReg(false);
+openReg(false, true);
 
 if (typeof require === "undefined") {
   document.getElementById("loading").innerHTML = "تعذّر تحميل مكتبة الخرائط من js.arcgis.com.<br>نزّل الملف وافتحه في Chrome أو Edge مباشرة (وليس من معاينة الملفات)، وتأكد من الاتصال بالإنترنت.";
