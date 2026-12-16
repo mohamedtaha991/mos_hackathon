@@ -1819,7 +1819,7 @@ function paintDetail(a, locating, denied){
       <div class="sec"><h4>المرافق</h4>${D.amenities.map(x=>`<span class="pill" style="background:var(--chip);color:var(--ink)">✓ ${esc(x)}</span>`).join("")}</div>
       <div class="sec"><h4>الخدمات</h4>${D.services.map(x=>`<span class="pill" style="background:#E8F0FC;color:#1F4E8C">✓ ${esc(x)}</span>`).join("")}</div>
       <div class="sec"><h4>التواصل</h4><div dir="ltr" style="text-align:right">${D.phone}</div><div dir="ltr" style="text-align:right">${D.email}</div></div>
-      ${D.edited ? `<div class="soon" style="background:#EAF6F0;border-color:#9BD3B8;color:#1B8354">✓ حدّث النادي هذه البيانات عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>` : `<div class="soon">كل البيانات أعلاه، عدا الاسم والعنوان، بيانات تجريبية للعرض. يستبدلها النادي ببياناته الحقيقية عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>`}
+      ${D.edited ? `<div class="soon" style="background:#EAF6F0;border-color:#9BD3B8;color:#1B8354">✓ حدّث النادي هذه البيانات عبر <a href="portal.html#fac=${a.OBJECTID}">بوابة الأندية</a>.</div>` : ""}
     </div></div>`;
   startCarousel();
   $("closeD").onclick = () => {
