@@ -668,6 +668,15 @@ header .logo{display:none}
 #adv .tgl[aria-checked="true"] .tk i{right:21px}
 #adv .tgl[aria-checked="true"] .tt{color:var(--green-d)}
 #adv .tgl:focus-visible .tk{box-shadow:var(--ring)}
+
+/* التسجيل: الجنس وذوو الهمم */
+.rform .tgl{display:inline-flex;align-items:center;gap:9px;border:0;background:none;padding:6px 0;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.rform .tgl .tk{position:relative;width:42px;height:24px;border-radius:999px;background:#D9D4C7;transition:background .2s;flex:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.rform .tgl .tk i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .2s}
+.rform .tgl[aria-checked="true"] .tk{background:linear-gradient(135deg,var(--green),var(--green-d))}
+.rform .tgl[aria-checked="true"] .tk i{right:21px}
+.rform .tgl:focus-visible .tk{box-shadow:var(--ring)}
+#rGen.bad button{border-color:#C0392B}
 </style>
 </head>
 <body>
@@ -742,6 +751,8 @@ header .logo{display:none}
         <div class="rf full"><label for="rName">الاسم</label><input id="rName" autocomplete="name" placeholder="مثال: محمد أحمد"></div>
         <div class="rf"><label for="rPhone">رقم الجوال</label><input id="rPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx"></div>
         <div class="rf"><label for="rAge">العمر</label><input id="rAge" type="number" inputmode="numeric" min="6" max="90" placeholder="مثال: 25"></div>
+        <div class="rf"><label>الجنس</label><div class="rchips" id="rGen"><button type="button" data-g="1">ذكر</button><button type="button" data-g="2">أنثى</button></div></div>
+        <div class="rf"><label>ذوو الهمم</label><button type="button" id="rNeeds" class="tgl" role="switch" aria-checked="false"><span class="tk"><i></i></span><span class="tt">من ذوي الهمم</span></button></div>
         <div class="rf full"><label for="rEmail">البريد الإلكتروني</label><input id="rEmail" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div>
         <div class="rf full"><label>موقعك <span style="font-weight:400;color:var(--muted)">(حرّك الخريطة لتغييره)</span></label>
           <div class="rmapw"><div id="regMap"></div>
@@ -807,7 +818,7 @@ function toast(msg){ const t = document.getElementById("toast"); t.textContent =
 // نموذج أولي: البيانات تُحفظ في localStorage على جهاز المستخدم فقط
 const REG_KEY = "atlasReg";
 let REG_SAVED = null; try { REG_SAVED = JSON.parse(localStorage.getItem(REG_KEY) || "null"); } catch (e) { REG_SAVED = null; }
-const R = { lat:24.7136, lon:46.6753, src:"default", radius:10, gps:null, edit:false, dist:"" };
+const R = { lat:24.7136, lon:46.6753, src:"default", radius:10, gps:null, edit:false, dist:"", gender:null, needs:false };
 const toLatin = v => String(v||"").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 function regLocText(){
   const el = document.getElementById("rLocTxt"); if (!el) return;
@@ -822,6 +833,8 @@ function regGps(force){
     if (force || R.src === "default") { R.lat = R.gps.lat; R.lon = R.gps.lon; R.src = "gps"; R.dist = ""; regLocText(); if (G.rv) G.rv.goTo({ center:[R.lon,R.lat], zoom:15 }).catch(()=>{}); else regLocText(); }
   }, () => { if (force) toast("لم نتمكن من تحديد موقعك. اسمح للمتصفح بالوصول للموقع أو حرّك الخريطة."); if (R.src === "default") regLocText(); }, { timeout:15000, maximumAge:300000, enableHighAccuracy:true });
 }
+function regSetGender(g){ R.gender = g; document.querySelectorAll("#rGen button").forEach(b => b.classList.toggle("on", +b.dataset.g === g)); document.getElementById("rGen").classList.remove("bad"); }
+function regSetNeeds(v){ R.needs = !!v; document.getElementById("rNeeds").setAttribute("aria-checked", R.needs ? "true" : "false"); }
 function regSetRadius(r){ R.radius = r; document.querySelectorAll("#rRad button").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); }
 function regBtnLabel(){ const t = document.getElementById("regBtnT"); if (t) t.textContent = REG_SAVED ? (String(REG_SAVED.name||"").split(/\s+/)[0] || "حسابي") : "تسجيل"; if (window.bellCount) bellCount(); }
 function openReg(edit){
@@ -832,7 +845,7 @@ function openReg(edit){
   document.getElementById("rAge").value = d.age || "";
   document.getElementById("rEmail").value = d.email || "";
   document.getElementById("rOk").checked = !!d.consent;
-  regSetRadius(d.radius || 10);
+  regSetRadius(d.radius || 10); regSetGender(d.gender || null); regSetNeeds(d.needs);
   document.getElementById("regH").textContent = edit ? "بيانات التسجيل والتنبيهات" : "سجّل ليصلك كل جديد قريب منك";
   document.getElementById("wOk").textContent = edit ? "حفظ التعديلات" : "سجّل وابدأ التصفح";
   document.getElementById("wSkip").textContent = edit ? "إغلاق" : "تصفّح بدون تسجيل";
@@ -851,6 +864,8 @@ function regErr(msg, id){
 }
 document.getElementById("rRad").onclick = e => { const b = e.target.closest("button[data-r]"); if (b) regSetRadius(+b.dataset.r); };
 document.getElementById("rMe").onclick = () => regGps(true);
+document.getElementById("rGen").onclick = e => { const b = e.target.closest("button[data-g]"); if (b) regSetGender(+b.dataset.g); };
+document.getElementById("rNeeds").onclick = () => regSetNeeds(!R.needs);
 document.querySelectorAll("#regForm input").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
 document.getElementById("regBtn").onclick = () => { document.getElementById("notif").hidden = true; openReg(!!REG_SAVED); };
 // ===== قائمة التنبيهات في نطاق المستخدم (بيانات تجريبية ثابتة لكل منشأة) =====
@@ -866,6 +881,8 @@ function notifItems(){
     if (!(a.lat && a.lon)) return;
     const d = km(c, a); if (d > rad) return;
     const D = window.dummyFor ? dummyFor(a) : {}, id = a.OBJECTID, sp = (D.sports && D.sports[0]) || "";
+    if (REG_SAVED && REG_SAVED.gender && (a.facilityGender === 1 || a.facilityGender === 2) && a.facilityGender !== REG_SAVED.gender) return;  // منشآت جنس المستخدم فقط
+    if (REG_SAVED && REG_SAVED.needs && !D.needs) return;  // ذوو الهمم: المنشآت المهيأة فقط
     const nm = a.facilityName || "منشأة رياضية";
     if (D.offer) { const ago = nHash(id,1) % 21; if (ago <= 13) out.push({ type:"offer", a, d, ago, text:D.offer }); }
     if (nHash(id,2) % 14 === 0) out.push({ type:"open", a, d, ago:nHash(id,3) % 14, text: (a.facilityCategory === 1 ? "افتتاح أكاديمية جديدة" : a.facilityCategory === 3 ? "افتتاح مركز جديد" : "افتتاح فرع جديد") + (sp ? " · " + sp : "") });
@@ -922,11 +939,12 @@ document.getElementById("regForm").onsubmit = ev => {
   if (name.length < 2) return regErr("اكتب اسمك من فضلك.", "rName");
   if (!/^(?:\+?966|00966|0)?5\d{8}$/.test(phone)) return regErr("رقم الجوال غير صحيح. اكتبه بالشكل 05xxxxxxxx.", "rPhone");
   if (!(age >= 6 && age <= 90)) return regErr("اكتب عمرك بالأرقام (من 6 إلى 90).", "rAge");
+  if (!R.gender) { document.getElementById("rGen").classList.add("bad"); return regErr("اختر الجنس."); }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return regErr("البريد الإلكتروني غير صحيح.", "rEmail");
   if (!document.getElementById("rOk").checked) return regErr("وافق على استلام التنبيهات حتى نقدر نبلغك بالعروض.");
   const wasEdit = R.edit, old = REG_SAVED;
   const ph = "05" + phone.slice(-8);
-  REG_SAVED = { name, phone:ph, age, email, radius:R.radius, loc:{ lat:+R.lat.toFixed(6), lon:+R.lon.toFixed(6) }, district:R.dist || "", consent:true, at:(old && old.at) || new Date().toISOString(), updated:new Date().toISOString() };
+  REG_SAVED = { name, phone:ph, age, gender:R.gender, needs:R.needs, email, radius:R.radius, loc:{ lat:+R.lat.toFixed(6), lon:+R.lon.toFixed(6) }, district:R.dist || "", consent:true, at:(old && old.at) || new Date().toISOString(), updated:new Date().toISOString() };
   try { localStorage.setItem(REG_KEY, JSON.stringify(REG_SAVED)); } catch (e) {}
   regBtnLabel();
   document.getElementById("welcome").hidden = true;
@@ -937,7 +955,7 @@ document.getElementById("regForm").onsubmit = ev => {
     if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…");
   }
   DATA_READY.then(() => {
-    const n = ALL.filter(a => window.dummyFor && dummyFor(a).offer && km(REG_SAVED.loc, a) <= REG_SAVED.radius).length;
+    const n = notifItems().filter(x => x.type === "offer").length;
     const first = name.split(/\s+/)[0];
     toast(wasEdit ? `تم حفظ تعديلاتك يا ${first} ✓ نطاق التنبيهات: ${REG_SAVED.radius} كم.`
       : `تم تسجيلك يا ${first} 🎉 ${n ? `فيه ${n} عرض حالياً في نطاق ${REG_SAVED.radius} كم منك، اضغط «العروض فقط» لعرضها.` : `مفيش عروض حالياً في نطاق ${REG_SAVED.radius} كم، وهنبلغك أول ما ينزل عرض جديد.`}`);
