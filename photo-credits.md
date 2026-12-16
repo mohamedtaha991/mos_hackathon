@@ -21,3 +21,6 @@
 - venue (النادي من الخارج): https://commons.wikimedia.org/wiki/File:Prince_Abdullah_bin_Jalawi_Outside_Hall_15_April_2011.JPG | Abodi009 | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
 - venue (الصالة من الداخل): https://commons.wikimedia.org/wiki/File:Prince_Abdullah_bin_Jalawi_inside_Hall_15_April_2011.JPG | Abodi009 | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
 - venue (الملعب): https://commons.wikimedia.org/wiki/File:Prince_Abdullah_bin_Jalawi_Stadium_15_April_2011.JPG | Abodi009 | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+
+## نافذة الترحيب والتسجيل (index.html)
+- welcome/register photo: https://commons.wikimedia.org/wiki/File:Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg | Nenad Stojkovic | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)

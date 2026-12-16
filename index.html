@@ -573,6 +573,57 @@ header .logo{display:none}
 #adv .acard.on .ai:has(.gsvg){color:#fff;background:rgba(255,255,255,.18)}
 #adv .rbig .acard:has(.gsvg){gap:8px;padding-inline:6px 12px}
 @media (max-width:760px){#adv .rbig .acard:has(.gsvg){gap:5px;padding-inline:4px 8px;font-size:13px}#adv .acard .ai:has(.gsvg){width:24px;height:24px}#adv .acard .ai .gsvg{width:17px;height:17px}#adv .acard.on:has(.gsvg)::after{display:none}}
+
+/* ===== نافذة الترحيب والتسجيل (تنبيهات العروض في نطاقك) ===== */
+#welcome{overflow-y:auto}
+.wbox.reg{max-width:900px;display:grid;grid-template-columns:1fr 1.15fr;text-align:right;max-height:calc(100vh - 32px);overflow:hidden}
+.rphoto{position:relative;min-height:100%;background:linear-gradient(160deg,#0B5A3A,#074D31);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.rphoto>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% center}
+.rphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,77,49,.15) 0%,rgba(7,77,49,.55) 45%,rgba(4,40,26,.94) 100%)}
+.rphoto .rin{position:relative;z-index:1;padding:22px 22px 14px}
+.rphoto .wlogo{height:54px;width:auto;display:block;margin:0 0 10px}
+.rphoto h2{margin:0;font-size:22px;line-height:1.35}
+.rphoto p{margin:6px 0 10px;font-size:13px;opacity:.92;line-height:1.6}
+.rphoto ul{list-style:none;padding:0;margin:0;font-size:13px;line-height:1.9}
+.rphoto .rcred{position:relative;z-index:1;font-size:10px;opacity:.7;padding:0 22px 10px}
+.rphoto .rcred a{color:#fff}
+.rform{padding:20px 22px 18px;overflow-y:auto;max-height:calc(100vh - 32px);font-size:14px}
+.rform h3{margin:0;font-size:18px;color:var(--ink)}
+.rform .rsub{margin:4px 0 14px;color:var(--muted);font-size:13px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.rgrid .full{grid-column:1/-1}
+.rf label{display:block;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.rf input{width:100%;box-sizing:border-box;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.rf input:focus{outline:none;border-color:var(--green-2);box-shadow:var(--ring)}
+.rf input.bad{border-color:#C0392B;background:#FFF7F6}
+.rf input[dir=ltr]{text-align:right}
+.rmapw{position:relative;height:190px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#E9EFEA}
+#regMap{position:absolute;inset:0}
+.rpin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.rpin+.rdot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(0,0,0,.25);z-index:1;pointer-events:none}
+.rmeBtn{position:absolute;top:8px;left:8px;z-index:3;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:6px 11px;font:inherit;font-size:12px;font-weight:600;color:var(--green);cursor:pointer}
+.rloc{margin-top:6px;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.rloc b{color:var(--ink)}
+.rchips{display:flex;gap:6px;flex-wrap:wrap}
+.rchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.rchips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.rcons{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+.rcons input{width:17px;height:17px;margin-top:2px;accent-color:var(--green);flex:none}
+.rerr{display:none;background:#FDECEA;color:#A0281C;border-radius:10px;padding:8px 12px;font-size:13px;margin-top:10px}
+.rerr.on{display:block}
+.rform .wbtn{margin-top:12px}
+.rform .wskip{display:block;margin:8px auto 0}
+.rnote{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+#regBtn{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:760px){
+  .wbox.reg{grid-template-columns:1fr;max-height:none;overflow:visible}
+  #welcome{align-items:flex-start}
+  .rphoto{min-height:230px}
+  .rphoto ul{display:none}
+  .rform{max-height:none;overflow:visible}
+  .rmapw{height:170px}
+}
+@media (max-width:420px){ .rgrid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -582,6 +633,7 @@ header .logo{display:none}
 <button id="tabMap" class="on">الخريطة</button>
 <a href="dashboard.html">لوحة المؤشرات</a>
 <a href="portal.html">بوابة الأندية (نموذج)</a>
+<button id="regBtn" type="button" title="بيانات التسجيل والتنبيهات">🔔 <span id="regBtnT">سجّل للتنبيهات</span></button>
 </nav>
 </header>
 
@@ -622,22 +674,47 @@ header .logo{display:none}
 <div id="view"></div>
 <div id="meMark" hidden aria-hidden="true"><span class="meL">موقعي</span><i class="meP"></i><i class="meP d2"></i></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
-  <div class="wbox">
-    <div class="wtop">
-      <img class="wlogo" src="sports-atlas-logo-light.png" alt="أطلس الرياضة – Sports Atlas">
-      <h2 id="wTitle">أهلاً بك في أطلس الرياضة</h2>
-      <p>منصة تجمع الأندية والأكاديميات والمراكز الرياضية الحكومية والخاصة في المملكة</p>
+  <div class="wbox reg">
+    <div class="rphoto">
+      <img class="bg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg/960px-Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg" alt="" onerror="this.remove()">
+      <div class="rin">
+        <img class="wlogo" src="sports-atlas-logo-light.png" alt="أطلس الرياضة – Sports Atlas">
+        <h2 id="wTitle">أهلاً بك في أطلس الرياضة</h2>
+        <p>منصة تجمع الأندية والأكاديميات والمراكز الرياضية الحكومية والخاصة في المملكة</p>
+        <ul>
+          <li>🔎 ابحث عن نادٍ بالاسم أو الرياضة أو الحي</li>
+          <li>🏊 صفِّ النتائج حسب الرياضة والفئة العمرية والجنس وذوي الإعاقة</li>
+          <li>🚗 اعرف المسار والمسافة من مكانك لأي نادي</li>
+          <li>🔔 وصلك العروض والفرص الجديدة في نطاقك أول بأول</li>
+        </ul>
+      </div>
+      <div class="rcred">صورة توضيحية: Nenad Stojkovic · <a href="https://commons.wikimedia.org/wiki/File:Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg" target="_blank" rel="noopener">CC BY 2.0</a></div>
     </div>
-    <div class="wbody">
-      <ul>
-        <li>🔎 ابحث عن نادٍ بالاسم أو الرياضة أو الحي</li>
-        <li>🏊 صفِّ النتائج حسب الرياضة والفئة العمرية والجنس وذوي الإعاقة</li>
-        <li>🚗 اعرف المسار والمسافة من مكانك لأي نادي</li>
-      </ul>
-      <div class="wloc">📍 لعرض الأندية القريبة من حيّك نحتاج إلى معرفة موقعك. موقعك يُستخدم داخل الصفحة فقط ولا يُحفظ.</div>
-      <button class="wbtn" id="wOk">موافق، حدّد موقعي</button>
-      <button class="wskip" id="wSkip">تصفّح بدون تحديد الموقع</button>
-    </div>
+    <form class="rform" id="regForm" novalidate>
+      <h3 id="regH">سجّل ليصلك كل جديد قريب منك</h3>
+      <div class="rsub">عروض وفرص الأندية في نطاقك، تصلك أول بأول.</div>
+      <div class="rgrid">
+        <div class="rf full"><label for="rName">الاسم</label><input id="rName" autocomplete="name" placeholder="مثال: محمد أحمد"></div>
+        <div class="rf"><label for="rPhone">رقم الجوال</label><input id="rPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+        <div class="rf"><label for="rAge">العمر</label><input id="rAge" type="number" inputmode="numeric" min="6" max="90" placeholder="مثال: 25"></div>
+        <div class="rf full"><label for="rEmail">البريد الإلكتروني</label><input id="rEmail" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div>
+        <div class="rf full"><label>موقعك <span style="font-weight:400;color:var(--muted)">(حرّك الخريطة لتغييره)</span></label>
+          <div class="rmapw"><div id="regMap"></div>
+            <svg class="rpin" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43s15-14.2 15-26A15 15 0 0 0 2 17c0 11.8 15 26 15 26z" fill="#1B8354" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="6" fill="#fff"/></svg><i class="rdot"></i>
+            <button type="button" class="rmeBtn" id="rMe">◎ موقعي الحالي</button>
+          </div>
+          <div class="rloc" id="rLocTxt">📍 جارٍ تحديد موقعك الحالي…</div>
+        </div>
+        <div class="rf full"><label>نبّهني بالعروض في نطاق</label>
+          <div class="rchips" id="rRad"><button type="button" data-r="3">3 كم</button><button type="button" data-r="5">5 كم</button><button type="button" data-r="10" class="on">10 كم</button><button type="button" data-r="25">25 كم</button></div>
+        </div>
+        <label class="rcons full"><input type="checkbox" id="rOk"> أوافق على استلام تنبيهات العروض والفرص الرياضية على الجوال والبريد، ويمكنني إلغاؤها في أي وقت.</label>
+      </div>
+      <div class="rerr" id="rErr" role="alert"></div>
+      <button class="wbtn" type="submit" id="wOk">سجّل وابدأ التصفح</button>
+      <button class="wskip" type="button" id="wSkip">تصفّح بدون تسجيل</button>
+      <div class="rnote">نموذج أولي: بيانات التسجيل تُحفظ على جهازك فقط ولا تُرسل لأي جهة.</div>
+    </form>
   </div>
 </div>
 <div id="mapCtl" role="toolbar" aria-label="أدوات الخريطة">
@@ -667,11 +744,97 @@ window.APP_STATE = S; window.APP_ALL = () => ALL; window.APP_KM = (a,b) => km(a,
 window.APP_SELECT = id => select(id);
 window.APP_SHOW_IDS = (ids, label) => { S.hoodOnly = false; S.aiIds = new Set(ids); S.q = label; $("q").value = ""; renderSearch(); show("search"); };
 let dataReadyRes; const DATA_READY = new Promise(r => dataReadyRes = r);
-document.getElementById("wOk").onclick = () => { W.ok = true; S.locPending = true; document.getElementById("welcome").hidden = true; if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…"); };
 // مؤشر التحميل فوق الخريطة
 function busy(msg){ const b = document.getElementById("busy"); if (!msg) { b.hidden = true; return; } b.querySelector("span").textContent = msg; b.hidden = false; }
 function toast(msg){ const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 5000); }
-document.getElementById("wSkip").onclick = () => { document.getElementById("welcome").hidden = true; if (W.ready) render(); };
+
+// ===== التسجيل لتنبيهات العروض في النطاق (بدل نافذة الترحيب) =====
+// نموذج أولي: البيانات تُحفظ في localStorage على جهاز المستخدم فقط
+const REG_KEY = "atlasReg";
+let REG_SAVED = null; try { REG_SAVED = JSON.parse(localStorage.getItem(REG_KEY) || "null"); } catch (e) { REG_SAVED = null; }
+const R = { lat:24.7136, lon:46.6753, src:"default", radius:10, gps:null, edit:false, dist:"" };
+const toLatin = v => String(v||"").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+function regLocText(){
+  const el = document.getElementById("rLocTxt"); if (!el) return;
+  const where = R.dist ? `<b>${R.dist.startsWith("حي") ? "" : "حي "}${esc(R.dist)}</b>` : `<b>${R.lat.toFixed(4)}، ${R.lon.toFixed(4)}</b>`;
+  el.innerHTML = R.src === "gps" ? `📍 موقعك الحالي: ${where}` : R.src === "map" ? `📍 الموقع المختار: ${where}` : R.src === "saved" ? `📍 موقعك المسجّل: ${where}` : `📍 لم نحدد موقعك بعد. حرّك الخريطة أو اضغط «موقعي الحالي».`;
+}
+function regGps(force){
+  if (!navigator.geolocation) { if (force) toast("المتصفح لا يدعم تحديد الموقع."); return; }
+  if (force) document.getElementById("rLocTxt").innerHTML = "📍 جارٍ تحديد موقعك الحالي…";
+  navigator.geolocation.getCurrentPosition(p => {
+    R.gps = { lat:p.coords.latitude, lon:p.coords.longitude };
+    if (force || R.src === "default") { R.lat = R.gps.lat; R.lon = R.gps.lon; R.src = "gps"; R.dist = ""; regLocText(); if (G.rv) G.rv.goTo({ center:[R.lon,R.lat], zoom:15 }).catch(()=>{}); else regLocText(); }
+  }, () => { if (force) toast("لم نتمكن من تحديد موقعك. اسمح للمتصفح بالوصول للموقع أو حرّك الخريطة."); if (R.src === "default") regLocText(); }, { timeout:15000, maximumAge:300000, enableHighAccuracy:true });
+}
+function regSetRadius(r){ R.radius = r; document.querySelectorAll("#rRad button").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); }
+function regBtnLabel(){ const t = document.getElementById("regBtnT"); if (t) t.textContent = REG_SAVED ? "تنبيهاتي" : "سجّل للتنبيهات"; }
+function openReg(edit){
+  R.edit = !!edit;
+  const d = REG_SAVED || {};
+  document.getElementById("rName").value = d.name || "";
+  document.getElementById("rPhone").value = d.phone || "";
+  document.getElementById("rAge").value = d.age || "";
+  document.getElementById("rEmail").value = d.email || "";
+  document.getElementById("rOk").checked = !!d.consent;
+  regSetRadius(d.radius || 10);
+  document.getElementById("regH").textContent = edit ? "بيانات التسجيل والتنبيهات" : "سجّل ليصلك كل جديد قريب منك";
+  document.getElementById("wOk").textContent = edit ? "حفظ التعديلات" : "سجّل وابدأ التصفح";
+  document.getElementById("wSkip").textContent = edit ? "إغلاق" : "تصفّح بدون تسجيل";
+  document.getElementById("rErr").className = "rerr";
+  document.querySelectorAll("#regForm input.bad").forEach(i => i.classList.remove("bad"));
+  if (d.loc) { R.lat = d.loc.lat; R.lon = d.loc.lon; R.src = "saved"; R.dist = d.district || ""; }
+  document.getElementById("welcome").hidden = false;
+  regLocText();
+  if (G.regMap) { G.regMap(); G.rv.goTo({ center:[R.lon,R.lat], zoom: R.src === "default" ? 11 : 15 }).catch(()=>{}); }
+  if (!d.loc) regGps(false);
+}
+function regErr(msg, id){
+  const e = document.getElementById("rErr"); e.textContent = msg; e.className = "rerr on";
+  if (id) { const i = document.getElementById(id); i.classList.add("bad"); i.focus(); }
+  return false;
+}
+document.getElementById("rRad").onclick = e => { const b = e.target.closest("button[data-r]"); if (b) regSetRadius(+b.dataset.r); };
+document.getElementById("rMe").onclick = () => regGps(true);
+document.querySelectorAll("#regForm input").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
+document.getElementById("regBtn").onclick = () => openReg(!!REG_SAVED);
+document.getElementById("regForm").onsubmit = ev => {
+  ev.preventDefault();
+  document.querySelectorAll("#regForm input.bad").forEach(i => i.classList.remove("bad"));
+  const name = document.getElementById("rName").value.trim();
+  const phone = toLatin(document.getElementById("rPhone").value).replace(/[\s\-()]/g, "");
+  const age = +toLatin(document.getElementById("rAge").value);
+  const email = document.getElementById("rEmail").value.trim();
+  if (name.length < 2) return regErr("اكتب اسمك من فضلك.", "rName");
+  if (!/^(?:\+?966|00966|0)?5\d{8}$/.test(phone)) return regErr("رقم الجوال غير صحيح. اكتبه بالشكل 05xxxxxxxx.", "rPhone");
+  if (!(age >= 6 && age <= 90)) return regErr("اكتب عمرك بالأرقام (من 6 إلى 90).", "rAge");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return regErr("البريد الإلكتروني غير صحيح.", "rEmail");
+  if (!document.getElementById("rOk").checked) return regErr("وافق على استلام التنبيهات حتى نقدر نبلغك بالعروض.");
+  const wasEdit = R.edit, old = REG_SAVED;
+  const ph = "05" + phone.slice(-8);
+  REG_SAVED = { name, phone:ph, age, email, radius:R.radius, loc:{ lat:+R.lat.toFixed(6), lon:+R.lon.toFixed(6) }, district:R.dist || "", consent:true, at:(old && old.at) || new Date().toISOString(), updated:new Date().toISOString() };
+  try { localStorage.setItem(REG_KEY, JSON.stringify(REG_SAVED)); } catch (e) {}
+  regBtnLabel();
+  document.getElementById("welcome").hidden = true;
+  const moved = !old || !old.loc || km(old.loc, REG_SAVED.loc) > 0.05;
+  if (moved || !wasEdit) {
+    S.me = { lat:REG_SAVED.loc.lat, lon:REG_SAVED.loc.lon };
+    W.ok = true; S.locPending = true;
+    if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…");
+  }
+  DATA_READY.then(() => {
+    const n = ALL.filter(a => window.dummyFor && dummyFor(a).offer && km(REG_SAVED.loc, a) <= REG_SAVED.radius).length;
+    const first = name.split(/\s+/)[0];
+    toast(wasEdit ? `تم حفظ تعديلاتك يا ${first} ✓ نطاق التنبيهات: ${REG_SAVED.radius} كم.`
+      : `تم تسجيلك يا ${first} 🎉 ${n ? `فيه ${n} عرض حالياً في نطاق ${REG_SAVED.radius} كم منك، اضغط «العروض فقط» لعرضها.` : `مفيش عروض حالياً في نطاق ${REG_SAVED.radius} كم، وهنبلغك أول ما ينزل عرض جديد.`}`);
+  });
+};
+document.getElementById("wSkip").onclick = () => {
+  document.getElementById("welcome").hidden = true;
+  if (R.edit) return;
+  if (R.gps) { S.me = { lat:R.gps.lat, lon:R.gps.lon }; W.ok = true; S.locPending = true; if (G.homeZoom) G.homeZoom(); else busy("جارٍ تحميل الخريطة…"); }
+  else if (W.ready) render();
+};
 let ALL = [], view, layer, lv, G = {};
 
 const $ = id => document.getElementById(id);
@@ -681,6 +844,13 @@ const fmt = n => n.toLocaleString("en-US");
 function km(a,b){const R=6371,t=x=>x*Math.PI/180,dLa=t(b.lat-a.lat),dLo=t(b.lon-a.lon);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 const badName = n => !/[؀-ۿ]/.test((n||"").charAt(0));
 const byName = (x,y) => (badName(x.facilityName)-badName(y.facilityName)) || (x.facilityName||"").localeCompare(y.facilityName||"","ar");
+// عند الفتح: المسجّل يدخل مباشرة على موقعه المسجّل، وغير المسجّل يشوف نافذة الترحيب والتسجيل
+regBtnLabel();
+if (REG_SAVED && REG_SAVED.loc) {
+  document.getElementById("welcome").hidden = true;
+  S.me = { lat:REG_SAVED.loc.lat, lon:REG_SAVED.loc.lon }; W.ok = true; S.locPending = true;
+  setTimeout(() => toast(`أهلاً بعودتك يا ${String(REG_SAVED.name||"").split(/\s+/)[0]} 👋 نعرض لك الأندية القريبة من موقعك المسجّل.`), 1200);
+} else openReg(false);
 
 if (typeof require === "undefined") {
   document.getElementById("loading").innerHTML = "تعذّر تحميل مكتبة الخرائط من js.arcgis.com.<br>نزّل الملف وافتحه في Chrome أو Edge مباشرة (وليس من معاينة الملفات)، وتأكد من الاتصال بالإنترنت.";
@@ -844,6 +1014,26 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
     } finally { G.homeBusy = false; S.locPending = false; if (W.ready) render(); }
   };
   if (W.ok) G.homeZoom();  // لو المستخدم وافق قبل ما مكتبة الخرائط تخلص تحميل
+  // خريطة صغيرة داخل نافذة التسجيل: الدبوس ثابت في المنتصف والمستخدم يحرّك الخريطة
+  G.regMap = () => {
+    if (G.rv) return G.rv;
+    G.rv = new MapView({ container:"regMap",
+      map:new Map({ basemap:new Basemap({baseLayers:[new TileLayer({url:"https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer"})]}) }),
+      center:[R.lon,R.lat], zoom: R.src === "default" ? 11 : 15, ui:{ components:[] }, constraints:{ rotationEnabled:false, minZoom:5 }, popupEnabled:false });
+    G.rv.on("drag", e => { if (e.action === "start") R.src = "map"; });
+    let t = 0;
+    G.rv.watch("stationary", st => {
+      if (!st || !G.rv.center) return;
+      const c = G.rv.center;
+      if (R.src === "map") { R.lat = c.latitude; R.lon = c.longitude; R.dist = ""; }
+      regLocText();
+      clearTimeout(t); const qLat = R.lat, qLon = R.lon;
+      t = setTimeout(() => districts.queryFeatures({ geometry:pt(qLon,qLat), spatialRelationship:"intersects", outFields:["DISTRICTNAME_AR"], returnGeometry:false })
+        .then(r => { if (qLat !== R.lat || qLon !== R.lon) return; R.dist = (r.features[0] && r.features[0].attributes.DISTRICTNAME_AR) || ""; regLocText(); }).catch(() => {}), 250);
+    });
+    return G.rv;
+  };
+  if (!document.getElementById("welcome").hidden) G.regMap();
   const ROUTE_URL = "https://route-api.arcgis.com/arcgis/rest/services/World/Route/NAServer/Route_World";
   const pt = (lon,lat) => ({type:"point",longitude:lon,latitude:lat,spatialReference:{wkid:4326}});
   async function getRoute(a){
