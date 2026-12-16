@@ -658,6 +658,16 @@ header .logo{display:none}
 #bellBtn .bdg{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;border-radius:999px;background:#C0392B;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
 #bellBtn .bdg[hidden]{display:none}
 @media (max-width:760px){ #notif{align-items:flex-end;padding:0} .nbox{max-width:none;border-radius:20px 20px 0 0;max-height:88vh} }
+
+/* زر ذوي الهمم (تشغيل/إيقاف) في البحث المتقدم */
+#adv{padding-top:4px}
+#adv .tgl{display:inline-flex;align-items:center;gap:9px;border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;font-weight:600;color:#2A3530;cursor:pointer}
+#adv .tgl .tk{position:relative;width:42px;height:24px;border-radius:999px;background:#D9D4C7;transition:background .2s;flex:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+#adv .tgl .tk i{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:right .2s}
+#adv .tgl[aria-checked="true"] .tk{background:linear-gradient(135deg,var(--green),var(--green-d))}
+#adv .tgl[aria-checked="true"] .tk i{right:21px}
+#adv .tgl[aria-checked="true"] .tt{color:var(--green-d)}
+#adv .tgl:focus-visible .tk{box-shadow:var(--ring)}
 </style>
 </head>
 <body>
@@ -667,8 +677,8 @@ header .logo{display:none}
 <button id="tabMap" class="on">الخريطة</button>
 <a href="dashboard.html">لوحة المؤشرات</a>
 <a href="portal.html">بوابة الأندية (نموذج)</a>
-<button id="bellBtn" type="button" title="التنبيهات في نطاقك">🔔 تنبيهاتي<span class="bdg" id="bellN" hidden></span></button>
-<button id="regBtn" type="button" title="التسجيل لتنبيهات العروض">👤 <span id="regBtnT">تسجيل</span></button>
+<button id="bellBtn" type="button" title="التنبيهات في نطاقك"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg> تنبيهاتي<span class="bdg" id="bellN" hidden></span></button>
+<button id="regBtn" type="button" title="التسجيل لتنبيهات العروض"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> <span id="regBtnT">تسجيل</span></button>
 </nav>
 </header>
 
@@ -684,7 +694,6 @@ header .logo{display:none}
 </div>
 <div id="mainPanel" class="pv">
 <div class="filters" id="adv" hidden>
-<div class="advHead"><span class="advSeal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div><b>البحث المتقدم</b><small>حدّد معايير البحث للعثور على المنشأة المناسبة</small></div></div>
 <div id="aSum" hidden><span id="aSumT"></span><button id="aEdit" class="lnk">✏️ تعديل البحث</button></div>
 <div hidden><div class="lbl">النطاق</div><div class="arow rbig" id="aRange"></div></div>
 <div class="row" id="aPlace" hidden>
@@ -692,6 +701,7 @@ header .logo{display:none}
 <select id="aDist" aria-label="الحي"></select>
 </div>
 <div><div class="lbl">الجنس</div><div class="arow rbig" id="aWho"></div></div>
+<div><div class="lbl">ذوو الهمم</div><div><button type="button" id="aNeeds" class="tgl" role="switch" aria-checked="false"><span class="tk"><i></i></span><span class="tt">♿ منشآت مهيأة لذوي الهمم فقط</span></button></div></div>
 <div class="blk"><div class="lbl">الرياضة</div><div class="sgrid" id="aSports"></div></div>
 <div class="arow2"><button id="aGo" class="btn agobtn" hidden>🔎 بحث</button><button id="aReset" class="lnk">مسح الاختيارات</button><span class="note" style="margin-inline-start:auto;font-size:11px" title="الرياضات والأعمار والمرافق بيانات تجريبية للعرض">بيانات تجريبية</span></div>
 </div>
@@ -1299,7 +1309,7 @@ function renderHood(){
   });
 }
 // ===== البحث المتقدم (كروت بأيقونات) =====
-const ADV = { city:"", dist:"", range:"city", sector:"", gov:"", cat:null, gender:null, kids:false, sports:new Set(), amen:new Set() };
+const ADV = { city:"", dist:"", range:"city", sector:"", gov:"", cat:null, gender:null, kids:false, needs:false, sports:new Set(), amen:new Set() };
 const AMEN_IC = {"مسبح":"🏊","مواقف سيارات":"🅿️","غرف تبديل":"🚿","خزائن":"🔐","كافتيريا":"☕","منطقة أطفال":"🧸","مدرب شخصي":"🧑‍🏫","حصص جماعية":"👥","برامج غذائية":"🥗","تدريب نسائي":"💪","علاج طبيعي":"🩺"};
 // مرفق أو خدمة: «مسبح» تطابق «مسبح أولمبي» و«مسبح تدريب»
 const hasAmen = (D, x) => D.amenities.some(y => y.includes(x)) || D.services.some(y => y.includes(x));
@@ -1346,6 +1356,8 @@ function paintAdv(){
   $("aRange").innerHTML = acard("قريب مني", "📍", ADV.range==="nb", 'data-k="range" data-v="nb"') + acard("في مدينتي", "🏙️", ADV.range==="city", 'data-k="range" data-v="city"');
   $("aPlace").hidden = true;
   $("aWho").innerHTML = acard("رجال",GICON.men,ADV.gender===1,'data-k="gender" data-v="1"') + acard("نساء",GICON.women,ADV.gender===2,'data-k="gender" data-v="2"') + acard("أطفال",GICON.kids,ADV.kids,'data-k="kids" data-v="1"');
+  $("aNeeds").setAttribute("aria-checked", ADV.needs ? "true" : "false");
+  $("aNeeds").onclick = () => { ADV.needs = !ADV.needs; paintAdv(); $("aGo").onclick(); };
   const SP = [...new Set(ALL.flatMap(a => dummyFor(a).sports))].sort((a,b)=>a.localeCompare(b,"ar"));
   $("aSports").innerHTML = SP.map(x => acard(esc(x), sportIcon(x,28), ADV.sports.has(x), `data-k="sports" data-v="${esc(x)}"`)).join("");
   $("adv").querySelectorAll(".acard").forEach(b => b.onclick = () => {
@@ -1369,7 +1381,7 @@ function buildAdv(){
   $("aGo").onclick = () => {
     S.distOnly = false;
     // لا اختيارات: نرجع للعرض الافتراضي (حيّك والأحياء المجاورة)
-    if (ADV.gender === null && !ADV.kids && !ADV.sports.size) { S.advQ = null; render(); return; }
+    if (ADV.gender === null && !ADV.kids && !ADV.needs && !ADV.sports.size) { S.advQ = null; render(); return; }
     const q = JSON.parse(JSON.stringify({ ...ADV, sports:[...ADV.sports], amen:[...ADV.amen] }));
     if (q.range === "custom") q.range = q.dist ? "dist" : "city";   // اختيار محدد: المدينة/الحي من القوائم
     else { const m = myPlace(); q.city = m.city; q.dist = m.dist; q.mine = !!S.myDistName; } // النطاقات الثلاثة الأولى: حيّ المستخدم ومدينته
@@ -1381,6 +1393,7 @@ function buildAdv(){
     if (q.cat !== null) parts.push({1:"أكاديميات",2:"أندية",3:"مراكز"}[q.cat]);
     if (q.gender !== null) parts.push(q.gender === 1 ? "رجال" : "نساء");
     if (q.kids) parts.push("أطفال");
+    if (q.needs) parts.push("ذوو الهمم");
     if (q.sports.length) parts.push(q.sports.length === 1 ? q.sports[0] : q.sports.length + " رياضات");
 
     $("aSumT").innerHTML = "<b>البحث:</b> " + parts.map(esc).join(" · ");
@@ -1388,7 +1401,7 @@ function buildAdv(){
     $("aSum").hidden = true;
   };
   $("aEdit").onclick = () => { $("adv").classList.remove("done"); $("aSum").hidden = true; };
-  $("aReset").onclick = () => { Object.assign(ADV, { range:"city", sector:"", gov:"", cat:null, gender:null, kids:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
+  $("aReset").onclick = () => { Object.assign(ADV, { range:"city", sector:"", gov:"", cat:null, gender:null, kids:false, needs:false }); ADV.sports.clear(); ADV.amen.clear(); ADV.inited = false; advDefaults(); paintAdv(); S.advQ = null; render(); };
 }
 // مراكز الأحياء (متوسط مواقع منشآتها) داخل المدينة
 function distCenters(city){
@@ -1433,7 +1446,7 @@ function advMatch(a, q){
   if (q.gender !== null && a.facilityGender !== q.gender) return false;
   const D = dummyFor(a);
   if (q.kids && !D.ages.includes("أطفال")) return false;
-  if (q.gov === "needs" && !D.needs) return false;
+  if ((q.gov === "needs" || q.needs) && !D.needs) return false;
   if (q.sports.length && !q.sports.some(x => D.sports.includes(x))) return false;
   if (q.amen.length && !q.amen.every(x => hasAmen(D, x))) return false;
   return true;
