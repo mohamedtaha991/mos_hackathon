@@ -24,3 +24,6 @@
 
 ## نافذة الترحيب والتسجيل (index.html)
 - welcome/register photo: https://commons.wikimedia.org/wiki/File:Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg | Nenad Stojkovic | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+
+## أيقونات الرياضات (dummy.js)
+- Google Material Symbols (Rounded), Apache License 2.0: https://github.com/google/material-design-icons
