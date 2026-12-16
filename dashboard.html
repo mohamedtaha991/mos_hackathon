@@ -707,8 +707,7 @@ const DASH = (() => {
     ];
     const max = Math.max(1, ...rows.map(r => r[1]));
     return `<div class="dsec"><h4>المنشآت حسب الفئة المستفيدة</h4><div class="bchart">${rows.map(([l,v,c,est]) =>
-      `<div class="brow"><span class="bl">${l}${est ? ' <em>تجريبي</em>' : ""}</span><span class="bt"><i style="width:${Math.max(1.5, v/max*100)}%;background:${c}"></i></span><b>${fmt(v)}</b><small>${Math.round(v/n*100)}%</small></div>`).join("")}</div>
-      <div class="dnote">كل الأرقام من طبقة المنشآت. بيانات الجنس فعلية، أما الأعمار والتهيئة لذوي الإعاقة فما زالت تجريبية في الطبقة. وقد تُحتسب المنشأة الواحدة في أكثر من فئة.</div></div>`;
+      `<div class="brow"><span class="bl">${l}${est ? ' <em>تجريبي</em>' : ""}</span><span class="bt"><i style="width:${Math.max(1.5, v/max*100)}%;background:${c}"></i></span><b>${fmt(v)}</b><small>${Math.round(v/n*100)}%</small></div>`).join("")}</div></div>`;
   }
   // رسم بياني: المنشآت الحكومية مقابل القطاع الخاص (بيانات فعلية من حقل sectorType)
   function sectors(list){
