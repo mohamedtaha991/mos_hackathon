@@ -720,6 +720,13 @@ header .logo{display:none}
   #adv .sgrid .acard{flex:0 0 78px;min-height:66px}
 }
 @media (max-width:340px){ .rgrid{grid-template-columns:1fr} }
+
+/* شعار الوزارة في نافذة التسجيل */
+.rphoto .rlogos{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.rphoto .rlogos .wlogo{margin:0}
+.rphoto .rmos{height:50px;width:auto;display:block}
+.rphoto .rsep{width:1px;height:40px;background:rgba(255,255,255,.45)}
+@media (max-width:760px){ .rphoto .rmos{height:38px} .rphoto .rsep{height:30px} .rphoto .rlogos{margin-bottom:6px} }
 </style>
 </head>
 <body>
@@ -775,7 +782,7 @@ header .logo{display:none}
     <div class="rphoto">
       <img class="bg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg/960px-Young_attractive_man_athlete_doing_exercise_with_the_barbell_in_the_gym.jpg" alt="" onerror="this.remove()">
       <div class="rin">
-        <img class="wlogo" src="sports-atlas-logo-light.png" alt="أطلس الرياضة – Sports Atlas">
+        <div class="rlogos"><img class="rmos" src="https://www.mos.gov.sa/media/svg/logo-white.svg" alt="وزارة الرياضة" onerror="this.remove()"><i class="rsep"></i><img class="wlogo" src="sports-atlas-logo-light.png" alt="أطلس الرياضة – Sports Atlas"></div>
         <h2 id="wTitle">أهلاً بك في أطلس الرياضة</h2>
         <p>منصة تجمع الأندية والأكاديميات والمراكز الرياضية الحكومية والخاصة في المملكة</p>
         <ul>
