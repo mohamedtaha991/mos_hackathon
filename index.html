@@ -624,6 +624,40 @@ header .logo{display:none}
   .rmapw{height:170px}
 }
 @media (max-width:420px){ .rgrid{grid-template-columns:1fr} }
+
+/* ===== نافذة «تنبيهاتي» ===== */
+#notif{position:fixed;inset:0;background:rgba(7,30,22,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:55;padding:16px}
+#notif[hidden]{display:none}
+.nbox{background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:100%;max-width:520px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;text-align:right}
+.nhead{background:radial-gradient(500px 160px at 80% -20%,rgba(37,168,107,.6),transparent 60%),linear-gradient(135deg,#074D31,#1B8354);color:#fff;padding:18px 20px 14px;position:relative}
+.nhead h2{margin:0;font-size:19px}.nhead p{margin:4px 0 0;font-size:12.5px;opacity:.9}
+.nclose{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+.ntabs{display:flex;gap:6px;padding:12px 16px 8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.ntabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.ntabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.ntabs button i{font-style:normal;opacity:.75;margin-inline-start:3px}
+.nlist{overflow-y:auto;padding:6px 10px 10px;flex:1}
+.nitem{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid #F0F0EC;padding:12px 8px;cursor:pointer;font:inherit;color:var(--ink);border-radius:12px}
+.nitem:hover{background:#F5FAF7}
+.nico{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.nico.offer{background:#FBF5DC}.nico.open{background:#E6F4EC}.nico.opp{background:#EAF1FB}
+.nbody{flex:1;min-width:0}
+.ntag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-end:6px}
+.ntag.offer{background:#FBF5DC;color:#8A6D0B}.ntag.open{background:#E6F4EC;color:#1B8354}.ntag.opp{background:#EAF1FB;color:#1F5BA8}
+.nbody b{display:block;font-size:14px;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nbody span.t{font-size:13px;color:var(--muted)}
+.nmeta{flex:none;text-align:left;font-size:11.5px;color:var(--muted);line-height:1.7}
+.nmeta .new{display:inline-block;background:#C0392B;color:#fff;border-radius:999px;padding:0 6px;font-size:10px;font-weight:700}
+.nempty{text-align:center;color:var(--muted);padding:30px 16px;font-size:14px}
+.nfoot{border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FAFAF7}
+.nfoot small{color:var(--muted);font-size:11.5px}
+.nfoot .wbtn{width:auto;height:40px;padding:0 18px;font-size:14px}
+.nreg{margin:12px 16px 2px;background:#F1F8F4;border:1px solid #CFE7DA;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}
+.nreg .wbtn{width:auto;height:38px;padding:0 16px;font-size:13.5px;flex:none}
+#bellBtn{position:relative;display:inline-flex;align-items:center;gap:5px}
+#bellBtn .bdg{position:absolute;top:-6px;left:-6px;min-width:18px;height:18px;border-radius:999px;background:#C0392B;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
+#bellBtn .bdg[hidden]{display:none}
+@media (max-width:760px){ #notif{align-items:flex-end;padding:0} .nbox{max-width:none;border-radius:20px 20px 0 0;max-height:88vh} }
 </style>
 </head>
 <body>
@@ -633,7 +667,8 @@ header .logo{display:none}
 <button id="tabMap" class="on">الخريطة</button>
 <a href="dashboard.html">لوحة المؤشرات</a>
 <a href="portal.html">بوابة الأندية (نموذج)</a>
-<button id="regBtn" type="button" title="بيانات التسجيل والتنبيهات">🔔 <span id="regBtnT">سجّل للتنبيهات</span></button>
+<button id="bellBtn" type="button" title="التنبيهات في نطاقك">🔔 تنبيهاتي<span class="bdg" id="bellN" hidden></span></button>
+<button id="regBtn" type="button" title="التسجيل لتنبيهات العروض">👤 <span id="regBtnT">تسجيل</span></button>
 </nav>
 </header>
 
@@ -717,6 +752,16 @@ header .logo{display:none}
     </form>
   </div>
 </div>
+<div id="notif" role="dialog" aria-modal="true" aria-labelledby="nTitle" hidden>
+  <div class="nbox">
+    <div class="nhead"><button class="nclose" id="nClose" type="button" aria-label="إغلاق">×</button>
+      <h2 id="nTitle">🔔 تنبيهاتي</h2><p id="nSub">العروض والافتتاحات والفرص الجديدة في نطاقك</p></div>
+    <div id="nReg"></div>
+    <div class="ntabs" id="nTabs"></div>
+    <div class="nlist" id="nList"></div>
+    <div class="nfoot"><small>بيانات تجريبية للعرض. التنبيهات الحقيقية تأتي من الأندية عبر البوابة.</small><button class="wbtn" type="button" id="nRegBtn">تعديل بياناتي</button></div>
+  </div>
+</div>
 <div id="mapCtl" role="toolbar" aria-label="أدوات الخريطة">
   <button id="cHome" title="حيّك" aria-label="العودة لحيّك"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
   <button id="cMe" title="موقعي" aria-label="موقعي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -768,7 +813,7 @@ function regGps(force){
   }, () => { if (force) toast("لم نتمكن من تحديد موقعك. اسمح للمتصفح بالوصول للموقع أو حرّك الخريطة."); if (R.src === "default") regLocText(); }, { timeout:15000, maximumAge:300000, enableHighAccuracy:true });
 }
 function regSetRadius(r){ R.radius = r; document.querySelectorAll("#rRad button").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); }
-function regBtnLabel(){ const t = document.getElementById("regBtnT"); if (t) t.textContent = REG_SAVED ? "تنبيهاتي" : "سجّل للتنبيهات"; }
+function regBtnLabel(){ const t = document.getElementById("regBtnT"); if (t) t.textContent = REG_SAVED ? (String(REG_SAVED.name||"").split(/\s+/)[0] || "حسابي") : "تسجيل"; if (window.bellCount) bellCount(); }
 function openReg(edit){
   R.edit = !!edit;
   const d = REG_SAVED || {};
@@ -797,7 +842,66 @@ function regErr(msg, id){
 document.getElementById("rRad").onclick = e => { const b = e.target.closest("button[data-r]"); if (b) regSetRadius(+b.dataset.r); };
 document.getElementById("rMe").onclick = () => regGps(true);
 document.querySelectorAll("#regForm input").forEach(i => i.addEventListener("input", () => i.classList.remove("bad")));
-document.getElementById("regBtn").onclick = () => openReg(!!REG_SAVED);
+document.getElementById("regBtn").onclick = () => { document.getElementById("notif").hidden = true; openReg(!!REG_SAVED); };
+// ===== قائمة التنبيهات في نطاق المستخدم (بيانات تجريبية ثابتة لكل منشأة) =====
+const NT = { tab:"all" };
+const NTYPE = { offer:{ n:"عرض", pl:"العروض", ic:"🎁" }, open:{ n:"افتتاح", pl:"افتتاحات", ic:"🎉" }, opp:{ n:"فرصة", pl:"فرص", ic:"📣" } };
+const nHash = (id, k) => { let x = (id * 2654435761 + k * 97531) >>> 0; x ^= x >>> 13; x = Math.imul(x, 0x5bd1e995) >>> 0; x ^= x >>> 15; return x >>> 0; };
+function notifCenter(){ return REG_SAVED && REG_SAVED.loc ? REG_SAVED.loc : S.me; }
+function notifRadius(){ return REG_SAVED ? REG_SAVED.radius : 10; }
+function notifItems(){
+  const c = notifCenter(); if (!c || !ALL.length) return [];
+  const rad = notifRadius(), out = [];
+  ALL.forEach(a => {
+    if (!(a.lat && a.lon)) return;
+    const d = km(c, a); if (d > rad) return;
+    const D = window.dummyFor ? dummyFor(a) : {}, id = a.OBJECTID, sp = (D.sports && D.sports[0]) || "";
+    const nm = a.facilityName || "منشأة رياضية";
+    if (D.offer) { const ago = nHash(id,1) % 21; if (ago <= 13) out.push({ type:"offer", a, d, ago, text:D.offer }); }
+    if (nHash(id,2) % 14 === 0) out.push({ type:"open", a, d, ago:nHash(id,3) % 14, text: (a.facilityCategory === 1 ? "افتتاح أكاديمية جديدة" : a.facilityCategory === 3 ? "افتتاح مركز جديد" : "افتتاح فرع جديد") + (sp ? " · " + sp : "") });
+    if (sp && nHash(id,4) % 9 === 0) { const kinds = ["فتح باب التسجيل في برنامج " + sp, "بطولة " + sp + " مفتوحة للتسجيل", "مخيم " + sp + " للأطفال", "حصص " + sp + " جماعية جديدة"]; out.push({ type:"opp", a, d, ago:nHash(id,5) % 12, text:kinds[nHash(id,6) % kinds.length] }); }
+  });
+  return out.sort((x,y) => x.ago - y.ago || x.d - y.d);
+}
+const agoTxt = n => n === 0 ? "اليوم" : n === 1 ? "أمس" : n === 2 ? "منذ يومين" : n <= 10 ? `منذ ${n} أيام` : `منذ ${n} يوماً`;
+function bellCount(){
+  const b = document.getElementById("bellN"); if (!b) return;
+  const n = notifItems().filter(x => x.ago <= 2).length;
+  b.textContent = n > 99 ? "99+" : n; b.hidden = !n || !!localStorage.getItem("atlasBellSeen" + new Date().toDateString());
+}
+window.bellCount = bellCount;
+function renderNotif(){
+  const items = notifItems(), c = notifCenter();
+  const cnt = k => items.filter(x => k === "all" || x.type === k).length;
+  document.getElementById("nSub").textContent = c ? `في نطاق ${notifRadius()} كم من ${REG_SAVED && REG_SAVED.loc ? "موقعك المسجّل" : "موقعك الحالي"}${REG_SAVED && REG_SAVED.district ? " (حي " + REG_SAVED.district.replace(/^حي\s*/,"") + ")" : ""}` : "العروض والافتتاحات والفرص الجديدة في نطاقك";
+  document.getElementById("nReg").innerHTML = REG_SAVED ? "" : `<div class="nreg"><span>🔔 سجّل عشان توصلك التنبيهات دي على جوالك وبريدك أول بأول.</span><button class="wbtn" type="button" id="nRegNow">سجّل الآن</button></div>`;
+  document.getElementById("nRegBtn").textContent = REG_SAVED ? "تعديل بياناتي" : "تسجيل";
+  document.getElementById("nTabs").innerHTML = [["all","الكل"],["offer","🎁 العروض"],["open","🎉 الافتتاحات"],["opp","📣 الفرص"]]
+    .map(([k,l]) => `<button type="button" data-k="${k}" class="${NT.tab === k ? "on" : ""}">${l}<i>${cnt(k)}</i></button>`).join("");
+  const list = items.filter(x => NT.tab === "all" || x.type === NT.tab).slice(0, 60);
+  document.getElementById("nList").innerHTML = !c ? `<div class="nempty">📍 حدّد موقعك أو سجّل عشان نعرضلك التنبيهات القريبة منك.</div>`
+    : !list.length ? `<div class="nempty">لا توجد تنبيهات حالياً في نطاق ${notifRadius()} كم.<br>هنبلغك أول ما يظهر جديد.</div>`
+    : list.map(x => `<button type="button" class="nitem" data-id="${x.a.OBJECTID}"><span class="nico ${x.type}">${NTYPE[x.type].ic}</span>
+        <span class="nbody"><span class="ntag ${x.type}">${NTYPE[x.type].n}</span><b>${esc(x.a.facilityName || "منشأة رياضية")}</b><span class="t">${esc(x.text)}</span></span>
+        <span class="nmeta">${x.ago <= 2 ? '<span class="new">جديد</span><br>' : ""}${agoTxt(x.ago)}<br>${x.d.toFixed(1)} كم</span></button>`).join("");
+  const rn = document.getElementById("nRegNow"); if (rn) rn.onclick = () => { document.getElementById("notif").hidden = true; openReg(false); };
+}
+function openNotif(){
+  NT.tab = "all";
+  document.getElementById("notif").hidden = false;
+  if (!W.ready) document.getElementById("nList").innerHTML = `<div class="nempty">جارٍ تحميل المنشآت…</div>`;
+  DATA_READY.then(renderNotif);
+  try { localStorage.setItem("atlasBellSeen" + new Date().toDateString(), "1"); } catch (e) {}
+  document.getElementById("bellN").hidden = true;
+}
+document.getElementById("bellBtn").onclick = openNotif;
+document.getElementById("nClose").onclick = () => document.getElementById("notif").hidden = true;
+document.getElementById("notif").onclick = e => { if (e.target.id === "notif") e.target.hidden = true; };
+document.getElementById("nTabs").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { NT.tab = b.dataset.k; renderNotif(); } };
+document.getElementById("nList").onclick = e => { const b = e.target.closest(".nitem"); if (!b) return; document.getElementById("notif").hidden = true; select(+b.dataset.id); };
+document.getElementById("nRegBtn").onclick = () => { document.getElementById("notif").hidden = true; openReg(!!REG_SAVED); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("notif").hidden = true; });
+DATA_READY.then(bellCount);
 document.getElementById("regForm").onsubmit = ev => {
   ev.preventDefault();
   document.querySelectorAll("#regForm input.bad").forEach(i => i.classList.remove("bad"));
@@ -1011,7 +1115,7 @@ require(["esri/Map","esri/Basemap","esri/layers/TileLayer","esri/views/MapView",
       renderHood(); render(); if (S.q) renderSearch();
       busy(null);
       if (d) G.loadNear().then(() => { renderHood(); render(); }).catch(() => {});
-    } finally { G.homeBusy = false; S.locPending = false; if (W.ready) render(); }
+    } finally { G.homeBusy = false; S.locPending = false; if (W.ready) render(); bellCount(); }
   };
   if (W.ok) G.homeZoom();  // لو المستخدم وافق قبل ما مكتبة الخرائط تخلص تحميل
   // خريطة صغيرة داخل نافذة التسجيل: الدبوس ثابت في المنتصف والمستخدم يحرّك الخريطة
